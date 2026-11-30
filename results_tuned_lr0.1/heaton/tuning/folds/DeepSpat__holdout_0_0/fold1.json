@@ -1,0 +1,15 @@
+{
+ "dataset": "heaton",
+ "fold": 1,
+ "n_folds": 5,
+ "lr_scale": "0.1",
+ "metric": "RMSE",
+ "inner": "spatial (cloud-mask folds)",
+ "n_fit": 85249,
+ "n_val": 20320,
+ "host": "gpu-node",
+ "job": "<JOB>",
+ "score": 1.64446204144446,
+ "error": "",
+ "secs": 1796.7
+}

@@ -1,0 +1,215 @@
+{
+ "best": 19,
+ "chosen": {
+  "n_estimators": 200,
+  "learning_rate": 0.1,
+  "num_leaves": 31,
+  "min_child": 50,
+  "feat_frac": 0.8,
+  "rot": 4
+ },
+ "scores": [
+  0.32515799292500136,
+  0.38431931043499173,
+  0.3336249928425534,
+  0.3281710064619425,
+  0.3249059839814186,
+  0.3832563962021593,
+  0.33308019854028525,
+  0.3279075973051277,
+  0.33288305919145145,
+  0.3272220758255789,
+  0.32527828570169587,
+  0.3459153996163052,
+  0.3268985044605209,
+  0.3832582337944786,
+  0.32802998044015375,
+  0.3250332036289073,
+  0.32506254200330653,
+  0.36110854747567644,
+  0.3824422423875814,
+  0.32478290896996553
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "n_estimators": 200,
+   "learning_rate": 0.02,
+   "num_leaves": 63,
+   "min_child": 50,
+   "feat_frac": 0.6,
+   "rot": 1
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.05,
+   "num_leaves": 127,
+   "min_child": 20,
+   "feat_frac": 1.0,
+   "rot": 8
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.02,
+   "num_leaves": 15,
+   "min_child": 5,
+   "feat_frac": 0.8,
+   "rot": 1
+  },
+  {
+   "n_estimators": 200,
+   "learning_rate": 0.02,
+   "num_leaves": 63,
+   "min_child": 10,
+   "feat_frac": 0.8,
+   "rot": 4
+  },
+  {
+   "n_estimators": 1000,
+   "learning_rate": 0.05,
+   "num_leaves": 31,
+   "min_child": 20,
+   "feat_frac": 0.6,
+   "rot": 1
+  },
+  {
+   "n_estimators": 200,
+   "learning_rate": 0.02,
+   "num_leaves": 15,
+   "min_child": 10,
+   "feat_frac": 0.8,
+   "rot": 1
+  },
+  {
+   "n_estimators": 1000,
+   "learning_rate": 0.1,
+   "num_leaves": 15,
+   "min_child": 20,
+   "feat_frac": 0.8,
+   "rot": 8
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.05,
+   "num_leaves": 127,
+   "min_child": 10,
+   "feat_frac": 0.6,
+   "rot": 8
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.05,
+   "num_leaves": 63,
+   "min_child": 5,
+   "feat_frac": 0.6,
+   "rot": 4
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.05,
+   "num_leaves": 15,
+   "min_child": 10,
+   "feat_frac": 1.0,
+   "rot": 4
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.1,
+   "num_leaves": 127,
+   "min_child": 5,
+   "feat_frac": 1.0,
+   "rot": 4
+  },
+  {
+   "n_estimators": 200,
+   "learning_rate": 0.1,
+   "num_leaves": 63,
+   "min_child": 5,
+   "feat_frac": 0.8,
+   "rot": 4
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.05,
+   "num_leaves": 63,
+   "min_child": 50,
+   "feat_frac": 0.6,
+   "rot": 1
+  },
+  {
+   "n_estimators": 200,
+   "learning_rate": 0.05,
+   "num_leaves": 15,
+   "min_child": 50,
+   "feat_frac": 1.0,
+   "rot": 1
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.02,
+   "num_leaves": 31,
+   "min_child": 10,
+   "feat_frac": 0.8,
+   "rot": 4
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.02,
+   "num_leaves": 63,
+   "min_child": 5,
+   "feat_frac": 0.8,
+   "rot": 1
+  },
+  {
+   "n_estimators": 1000,
+   "learning_rate": 0.1,
+   "num_leaves": 127,
+   "min_child": 5,
+   "feat_frac": 1.0,
+   "rot": 8
+  },
+  {
+   "n_estimators": 500,
+   "learning_rate": 0.05,
+   "num_leaves": 15,
+   "min_child": 5,
+   "feat_frac": 0.6,
+   "rot": 1
+  },
+  {
+   "n_estimators": 200,
+   "learning_rate": 0.1,
+   "num_leaves": 31,
+   "min_child": 50,
+   "feat_frac": 0.8,
+   "rot": 4
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 45000,
+ "inner_folds": 5,
+ "secs": 5.791133165359497
+}

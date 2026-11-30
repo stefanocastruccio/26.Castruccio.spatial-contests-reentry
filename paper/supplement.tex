@@ -1,0 +1,804 @@
+\documentclass[11pt]{article}
+\usepackage{array,longtable,placeins}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,graphicx,xcolor}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks,citecolor=blue!50!black,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{./figs/}}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.07}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\renewcommand{\thepage}{S\arabic{page}}\renewcommand{\thetable}{S\arabic{table}}\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thesection}{S\arabic{section}}
+\title{Supporting Information for ``Re-entering Thirty Years of Spatial Prediction Contests and Designing the Next''}
+\author{Stefano Castruccio}\date{}
+
+\begin{document}
+\maketitle
+
+%=====================================================================
+\section{The competitions and the full leaderboards}\label{sec:full}
+%=====================================================================
+\subsection{The competitions}\label{sec:comps}
+\paragraph*{SIC97.}\hspace{0.5em}Participants mapped daily rainfall in Switzerland on 8 May 1986 from 100 stations and were scored on
+367 withheld stations \citep{dubois1998,dubois2003}. Twenty methods were submitted, from kriging, splines and inverse
+distance weighting to neural networks and fuzzy-logic interpolators; the organizers deliberately named no winner, and we
+recovered the scores of fifteen entries from the papers reprinted in \citet{dubois2003}. Besides the station
+coordinates, participants received a digital elevation model of Switzerland. Our entries use the elevation of each
+station read from that model, so they have the same information as the participants.
+
+\paragraph*{SIC2004.}\hspace{0.5em}Participants designed automatic mapping algorithms on ten days of gamma dose rates at 200 German
+monitoring stations and then mapped, without human intervention, a new day from 200 stations onto 808 withheld ones
+\citep{dubois2005,dubois2005intro}. Two versions of that day were released: a routine one and an emergency one, in which a simulated
+release raised nine stations above 600\,nSv/h, seven of them among the withheld ones. Thirty-one submissions were scored by MAE, RMSE and correlation
+\citep[Table 4]{dubois2005}. Participants therefore had, besides the 200 values of the test day, ten earlier days at the
+same stations with which to design and calibrate their algorithms; the emergency winner, for example, used them to set
+the range of its smoothing parameter \citep{timonin2005}. Our entries have the same information: the earlier days enter
+as an optional covariate, their mean at each station, which each predictor may use or ignore, a choice made by
+cross-validation on the training data (main text, Section~3).
+
+\paragraph*{MODIS land-surface temperature.}\hspace{0.5em}\citet{heaton2019} compared large-data spatial methods on
+daytime land-surface temperatures measured by the Terra MODIS instrument on 4 August 2016 over a $500\times300$ grid in
+the south-central United States. Of the 148{,}309 pixels with a recorded temperature, 105{,}569 are for training and the
+42{,}740 pixels hidden by the cloud cover of a different day form the test set, so the test pixels come in large contiguous
+gaps. The only inputs are the coordinates; the location encoders (Section~\ref{sec:families}) use longitude and latitude. \citet{heaton2019} did not declare a winner; we call the entry with the lowest
+RMSE (the SPDE approach of \citealp{lindgren2011spde,rue2009inla}) the best published entry; the other entries included
+nearest-neighbor Gaussian processes \citep{datta2016nngp,finley2019nngp}, LatticeKrig \citep{nychka2015lattice} and the
+nonparametric Gapfill method \citep{gerber2018gapfill}. The organizers asked the teams to use an exponential correlation and a nugget where their method allowed it, and the
+teams used a linear trend in the coordinates, whereas our entries choose their own, so they compete
+under a looser constraint than the original teams. \citet{heaton2019} also released a simulated dataset on the same grid,
+with the same 105{,}569 training pixels: a Gaussian process with constant mean, exponential covariance and nugget, with
+parameters estimated from the MODIS data, and every other pixel (44{,}431) in the test set. The teams were told to fit
+that model, so on this leaderboard the prescribed model is the true one. We re-enter it as a separate leaderboard (the simulated MODIS dataset
+below), with the same predictors and folds as MODIS.
+
+\paragraph*{First KAUST competition.}\hspace{0.5em}The first KAUST Competition on Spatial Statistics for Large Datasets
+(KAUST1 below; \citealp{huang2021}), held in 2020--2021, simulated fields on $[0,1]^2$ with the ExaGeoStat software
+\citep{abdulah2018exageostat}, each with 100{,}000 locations split at random into 90{,}000 training and 10{,}000 test locations. Sub-competition 1a
+asked for estimates of the Mat\'ern parameters of sixteen zero-mean Gaussian fields; 1b for predictions at the test
+locations of the same sixteen fields; 2a for predictions on two non-Gaussian fields, obtained by applying a Tukey
+$g$-and-$h$ transformation \citep{xu2017tukey} to a Gaussian Mat\'ern field, with a moderate (NG1) and a strong (NG2) departure from Gaussianity;
+and 2b for predictions on larger datasets. Prediction entries were ranked by RMSE, and the organizers published the RMSE
+of every submission on every dataset; teams could submit more than one method. We re-enter 2a and all sixteen 1b
+fields (G1--G16 below), stationary Mat\'ern fields that differ in smoothness, range and whether they include a nugget
+(parameters in Table~\ref{tab:kaust1}). We did not enter 1a, which concerns parameter estimation, nor, to limit
+the computing budget, 2b. For 1b the organizers also report the prediction
+with the true model and parameters.
+
+\paragraph*{Second KAUST competition.}\hspace{0.5em}The second KAUST Competition on Spatial Statistics for Large Datasets
+(KAUST2 below; \citealp{abdulah2022}) compared approximations of Gaussian process inference on fields simulated by
+ExaGeoStat. We re-enter
+its spatial prediction sub-competitions whose test values were released: 1a, two univariate fields on $[0,1]^2$ with a
+spatially varying mean (1a-1) or a nonstationary covariance (1a-2); and 3a, three datasets, of which 3a-1 and 3a-2 can be scored, from the bivariate Mat\'ern model \citep{gneiting2010matern}, whose two variables
+(labeled $Z_1$ and $Z_2$ in the tables and figures) are observed together at the training locations. The teams had both variables. Our entries predict each
+variable with the other available as an optional covariate. Neither variable is observed at the test locations, so
+there the covariate is the kriging prediction of the other variable from its training values. Our entries thus use the
+same data as the teams, through a two-stage approximation to cokriging rather than a joint model. In the released solution file the test values of
+3a-3 duplicate those of 3a-2, so 3a-3 cannot be scored. Sub-competitions 1b and 3b repeat 1a and 3a with ten times as
+many training locations; their solution file holds distinct test values for all three 3b datasets, so all are scored,
+and we entered them with every predictor at its default configuration only (KAUST2 1b and 3b below; Table~\ref{tab:kaustb}).
+The other sub-competitions concern parameter estimation or space-time data. For 3a the organizers also report the prediction with the true model and parameters, which is optimal in
+expectation and measures how much room for improvement is left.
+
+\subsection{All leaderboards}
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.82\textheight,keepaspectratio]{figs/leaderboards_all.png}
+\caption{All twenty-nine leaderboards re-entered (the main text shows ten); scores are RMSE, except MAE for SIC2004. Each
+row is a leaderboard; gray ticks are the
+published entries and colored markers the best 2026 entry of each family (baselines omitted), as the ratio of its score to that of the
+original winner, on a logarithmic axis labeled in percent relative to the original winner; values and bars outside $-20\%$ to $+150\%$ are
+drawn at the edges. The black bar under each row is the marginal 95\% block-bootstrap interval of our best entry against
+the original winner's published score (Figure~\ref{fig:bootstrap}).\label{fig:leaderboards_all}}
+\end{figure}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.7\textheight,keepaspectratio]{figs/finishing.png}
+\caption{Rank of our best 2026 entry on each leaderboard had it been added to the competition, with the configuration
+selected on the training data: each row has one cell per entry (the published entries plus ours), from first to last; the
+colored cell is our best entry, in the color of its family, and its name and rank $r/N$ are on the right. Hatched cells
+and `=' mark a tie, at the published precision or, on G16 and 3a-2, by the true-model rule (main text, Section~3). One team: the single method we would have submitted
+entering as one team, the tuned model with the lowest inner cross-validation score (Section~\ref{sec:tune}); where it
+differs from our best entry it is named with the places it loses (``same'' if none), and an outlined cell marks where it
+places; where it is our best entry, nothing is shown. In the places column, $-k$ means that the single method would have
+placed $k$ places lower. A bold rank marks a first place that is not a tie. Scores are RMSE, except MAE for SIC2004. Where no
+winner was named (SIC97, MODIS and its simulated version) and on each field of the first KAUST competition, the original
+winner is the published entry with the lowest score.\label{fig:finishing}}
+\end{figure}
+
+Figures~\ref{fig:leaderboards_all} and \ref{fig:finishing} show all twenty-nine leaderboards, and
+Figures~\ref{fig:sic2004e} and \ref{fig:modis} map the prediction errors in the SIC2004 emergency and on MODIS;
+Tables~\ref{tab:kaust1} and \ref{tab:kaust} give one row per leaderboard of the two KAUST competitions, and
+Table~\ref{tab:kaustb} the larger KAUST2 datasets. The repository
+holds the score of every predictor (\texttt{results\_best/<dataset>/metrics.csv}) and the full ranking of every published
+and 2026 entry on SIC97, SIC2004, MODIS and simulated MODIS (\texttt{paper/figs/rank\_<dataset>.png}). As
+in the main text, each 2026 entry is the configuration selected by cross-validation on the training data, blind to the
+test set (the default for the models that are not tuned); Section~\ref{sec:tuning} compares this choice with the default
+and with the better of the two.
+
+Predictor names are those of the main text (Table~2); GCN-L is the graph network with masked labels. Ranks compare our unrounded scores with the published ones, and ties are as defined in the main text (Section~3). A difference is
+\emph{resolved} when its 95\% block-bootstrap interval excludes zero (Section~\ref{sec:boot}); the label describes the
+sampling variability of our score against a fixed published number and is not a formal test. deepspat failed to fit on
+eleven leaderboards (Section~\ref{sec:settings}) and has no score there. The published
+MODIS entries (SPDE, NNGP, MRA, LAGP, FRK and the others) are described in \citet{heaton2019}.
+
+\paragraph{SIC97.} The scores of the fifteen recovered entries are consistent with the summary of all submissions
+reproduced by \citet{gilardi2003}. The lowest RMSE belongs to a multiquadric (radial basis function) interpolator
+\citep[5.31\,mm;][]{thieken2003}. Our best entry, NN, would place second (5.36\,mm), and so would several others,
+including KED and ordinary kriging. Elevation is an optional covariate: inner
+cross-validation keeps it for seven of the twenty predictors that can use it and drops it for the others; for most
+of them the choice changes the test score by less than 5\%. The only RMSE below the multiquadric's that we are aware of
+is the post-competition mixture of four machine-learning models of \citet{gilardi2003}, 5.18\,mm. At the bottom of the
+field, the ``simple good sense'' entry of \citet{genton2003}, in which Marc Genton estimated the 367 values by eye from the
+100 observations and his knowledge of Swiss topography, did better than our random forest.
+
+
+\paragraph{SIC2004.} On the routine day, twenty-seven of the thirty-one submissions were within 10\% of each other, and so
+are all our entries except deepspat. NN-GLS has our best MAE and would place second, tied at the published precision with
+the second-placed entry. On this day the variograms fitted for KED and regression kriging have little or no spatial
+structure, and the Vecchia GP selects ranges far below the station spacing, so these entries predict essentially the
+linear trend. In the emergency scenario the original winner, a general regression neural network \citep{timonin2005},
+remains unbeaten in MAE, the organizers' ranking score. Our best entry, the Gaussian process with Vecchia approximation
+(Vecchia GP), is second, 1.9\% behind: it maps part of the release, whereas TabPFN, which would also place second on its
+own, shrinks toward
+the background (Figure~\ref{fig:sic2004e}). This result is fragile. It rests on the seven withheld release stations, and its 95\% interval is wide
+(Figure~\ref{fig:bootstrap}). The Gaussian process, which also selects an exponential covariance ($\nu=1/2$) but has a
+different trend and estimation, scores far worse, so the result depends strongly on how the covariance is estimated. The other kriging and Gaussian process entries place between 14th and 23rd of 32.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{sic2004e_maps.png}
+\caption{SIC2004, emergency scenario: gamma dose rate at the 200 stations given to the participants and at the 808
+withheld stations (logarithmic color scale), and the prediction error (prediction minus truth, nSv/h; errors beyond
+$\pm50$ drawn at the ends of the scale) at the withheld stations of the best 2026 entry of each family
+(main text, Section~3), ordered from best to worst test MAE.\label{fig:sic2004e}}
+\end{figure}
+
+\paragraph{MODIS.} Figure~\ref{fig:modis} maps the prediction errors of the best entry of each family. Three of our entries have a lower RMSE than the SPDE approach: GCN-L, TabICL with local context and KED.
+The last two depend on choices made without test scores (Section~\ref{sec:tune}): the local
+context of TabICL, chosen by inner cross-validation (Section~\ref{sec:settings}), and the cloud-mask folds of KED, chosen
+by the rule that uses the locations only. Regression kriging, the method we would have
+submitted entering as one team (Figure~\ref{fig:finishing}), would place third.
+
+\begin{figure}[!htbp]\centering
+\includegraphics[width=\textwidth]{modis_maps.png}
+\caption{MODIS land-surface temperature \citep{heaton2019}: the pixels released to the participants (white: withheld
+under clouds), the truth at the withheld pixels, and the prediction error (prediction minus truth, $^\circ$C; errors beyond
+$\pm3\,^\circ$C drawn at the ends of the scale) at the withheld pixels of the best 2026 entry of each family
+(main text, Section~3), ordered from best to worst test RMSE; gray: pixels
+released to the participants, which are not scored.\label{fig:modis}}
+\end{figure}
+
+\paragraph{Simulated MODIS dataset.} On the simulated version of the MODIS data, a
+stationary Gaussian field with constant mean on the same grid and with the same gaps, the 2019 multi-resolution approximation
+entry has the lowest published RMSE. Five of our entries would place second: NN-GLS, the Gaussian process, the Vecchia GP, and ordinary and regression
+kriging. The three leading entries on the real field fall back, TabICL to sixth, KED to seventh and GCN-L to tenth, the
+same place as diffusion, the best generative model.
+
+
+
+\paragraph{First KAUST competition.} The organizers' assessment sheet \citep{huang2021} lists thirty-one submissions in 1b and
+twenty-three in 2a. On the
+sixteen Gaussian fields of 1b the best submissions are within 0.11\% of the organizers' prediction with the true model and
+parameters, and below it on fourteen of them, as expected of the best of thirty-one submissions scored on a single realization. The winner of 2a overall, which summed
+the ranks on the two non-Gaussian fields, was a Tukey $g$-and-$h$ transformation followed by Gaussian process prediction
+with Vecchia approximation; its bootstrap variant has the lowest RMSE on NG1, and a hierarchical-matrix Gaussian process
+approximation (HMatrix) on NG2; RESSTE is the transformed Vecchia entry. Table~\ref{tab:kaust1} summarizes every field.
+
+On the sixteen Gaussian fields of 1b our best entry is within 0.5\% of the original winner and of the true-model prediction
+on all but G4, and it is a kriging or Gaussian process entry on thirteen of them. On G4, the smoothest field without a nugget, the Vecchia GP is 3.7\% behind the original winner, the only gap the bootstrap resolves
+(Figure~\ref{fig:bootstrap}). The best entry outside kriging and Gaussian processes is close behind on the fields with a nugget or low smoothness and
+far behind on the smooth fields without a nugget (G1, G2, G4, G5 and G7).
+
+On the two non-Gaussian fields of 2a our best entry is the Vecchia GP, without transformation: tenth of 24 on NG1 and
+second on NG2, behind only the hierarchical-matrix submission and ahead of every submission that transformed the data. The other families are behind on both fields, far behind on NG2. The paired bootstrap puts even the closest of them,
+NN-GLS, behind the Vecchia GP. The heavy tails of these fields make the marginal intervals wide.
+
+\paragraph{Second KAUST competition.} Its fields (Table~\ref{tab:kaust}) are Gaussian processes whose covariance class was announced, so the
+teams entered purpose-built Gaussian process approximations. On three of the four 3a leaderboards our best entry is a kriging or Gaussian process entry: KED is first on 3a-1 $Z_1$, by
+a margin the bootstrap resolves, and the Vecchia GP third on 3a-1 $Z_2$; on 3a-2 our best entries, the Gaussian process
+and Trend + DeepKriging, tie the original winners (main text, Section~4.1). Sub-competition 1a is designed to defeat stationary methods: on
+1a-1 our best entry, flow matching, is eighth, while the teams that modeled the varying mean lead; on 1a-2 KED is seventh.
+TabPFN-3.5 is usually the strongest foundation model, but it is never our best entry on these leaderboards.
+Flexible methods depend strongly on
+their configuration: on 3a-1 $Z_2$,
+DeepKriging-P with the authors' default settings has an RMSE more than seven times the original winner's, and only tuning
+on the training data brings it to 33\% above the winner's RMSE.
+
+\paragraph{KAUST2 1b and 3b (larger datasets).} These sub-competitions repeat
+KAUST2 1a and 3a with ten times as many training locations (Table~\ref{tab:kaustb}); they are distinct from the sixteen
+KAUST1 1b fields. We entered every predictor at its default
+configuration, without tuning, so these entries are not comparable with the tuned entries of the twenty-nine leaderboards;
+they check whether the picture changes with the size of the data. It does not: on seven of the eight leaderboards both our
+best entry and our best kriging or Gaussian process entry are within 1\% of the original winner. TabPFN-3.5 scores
+slightly below the original winner on the second variable of 3b-2 and of 3b-3, by margins the bootstrap does not resolve.
+The original winner is ahead of every 2026 entry by a resolved margin only on 3b-1: on its first variable by less than
+1\%, and on the second, a field with very little noise, the two leading teams are about 20\% ahead of every 2026 entry,
+and our best entry places third.
+The fields of 3b-2 and 3b-3 are not independent: listed in the order of the solution file, their test values correlate
+row by row (0.91 and 0.96 for the two variables), although the locations in the two files differ, which suggests a
+shared noise seed.
+
+\input{tables/kaust1}
+\input{tables/kaust}
+\input{tables/kaust_b}
+\clearpage
+
+%=====================================================================
+\FloatBarrier
+\section{Sampling uncertainty, tuning and selection}\label{sec:tuning}
+%=====================================================================
+\subsection{Uncertainty in the scores}\label{sec:boot}
+Each leaderboard is scored on a single test set, and a different but similar test set would give somewhat different
+scores. We measure this with a spatial block bootstrap of the test locations \citep{lahiri2003}. The test locations are
+grouped once into fifty spatially compact blocks by $k$-means clustering of their coordinates. Each bootstrap sample draws fifty of these blocks with replacement and pools their locations;
+whole blocks are drawn, rather than single locations, because errors at nearby locations are correlated: resampling
+single locations would treat them as independent and give intervals that are too narrow. We draw 10{,}000 bootstrap
+samples and report percentile intervals, the 2.5th and 97.5th percentiles of the resampled ratios. The Monte Carlo
+standard error of an interval limit, from ten batches of 1{,}000 resamples, is at most 1.2 percentage points, but much
+smaller for the limits that decide whether a difference is resolved: 0.03 for the upper limit of KED on KAUST2 3a-1
+$Z_1$, 0.05 for the lower limit of the Vecchia GP on KAUST1 G4, and 0.12 and 0.08 for the upper limits of GCN-L against
+the SPDE approach and against KED on MODIS. The
+intervals keep each fitted predictor fixed; they do not include the variability from refitting it.
+
+To compare one of our predictors with the winner, whose predictions are not public, we recompute our score on each
+resample and divide it by the winner's published score: the central 95\% of these ratios is the \emph{marginal}
+interval. It describes the sampling variability of our score against a fixed published number; the winner's own
+variability cannot be included. To compare two of our predictors, we score both on the same resample and divide one
+score by the other: the \emph{paired} interval. Paired intervals are much narrower, because most of the variation cancels
+in the ratio, so a paired comparison with the winners \citep{diebold1995,hering2011}, which would need their predictions,
+would probably be sharper, and a difference that our marginal interval does not resolve might still be real. As in the
+main text, a difference is \emph{resolved} if the 95\% interval of the ratio excludes one; the figures and tables give
+the ratios as percentage differences, whose intervals then exclude zero.
+
+\paragraph{Intervals.} Figure~\ref{fig:bootstrap} gives the marginal intervals of the best kriging or Gaussian process
+entry and of the best entry of any other family, and the paired interval between the two. On SIC97, SIC2004 and MODIS
+the marginal intervals are wide, so a single test set has little power to separate the leading entries from the original
+winners. On the second KAUST competition's fields they are narrow, except on 1a-2, whose covariance varies across the
+domain by design; on the Gaussian fields of the first they are a few percent wide, and on its non-Gaussian 2a fields much
+wider, because of their heavy tails. Paired differences between our entries are usually
+much narrower; the SIC2004 emergency, dominated by seven stations, is the exception.
+
+\paragraph{Number of blocks.} Fifty blocks hold about 7 test stations each on SIC97, 16 on SIC2004, 100 to 200 on the
+KAUST fields and about 850 on MODIS. Resampled blocks are close to independent only if they are wider than the distance
+over which the errors are correlated. For our best entry on each leaderboard, Table~\ref{tab:bootblocks_all} estimates
+that distance from the empirical correlogram of its errors (all pairs within a random subsample of at most 3{,}000 test
+locations; the mean product of the centered errors in 40 distance bins of equal width up to twice the block width,
+divided by their variance) as the shortest distance at which the
+correlation falls below 0.1, and compares it with the median width of the 50 blocks (the width of a block is twice the
+root-mean-square distance of its locations from its centroid). On the KAUST fields the correlation
+falls below 0.1 within the shortest distances resolved, about the spacing of the test locations, so the blocks are at
+least 10 times wider than the correlation distance; on SIC2004 they are 3 to 4 times wider, but on SIC97, MODIS and its
+simulated version only 1.0 to 1.5 times. There neighboring blocks are correlated, the intervals may be somewhat too
+narrow, and more, smaller blocks make them less trustworthy, not more.
+
+The table repeats the marginal interval of our best entry with 25, 50 and 100 blocks, with 100{,}000 resamples each, so
+that Monte Carlo error (at most 0.36 percentage points) no longer matters. Which differences are resolved depends on the
+number of blocks on two leaderboards. On KAUST2 3a-1 $Z_1$ the interval of KED excludes zero with 50 blocks, only just
+with 100 (upper limit $-0.01\%$) and not with 25 ($+0.01\%$). On MODIS that of GCN-L excludes zero only with 100 blocks,
+the setting least to be trusted there, since its blocks are narrower than the correlation distance; with 25 or 50 blocks
+it does not. On KAUST1 G4 the interval excludes zero with every number of blocks, and on twenty-six leaderboards with
+none. On SIC97 and routine SIC2004 the intervals narrow somewhat as the blocks get smaller, but remain far from excluding
+zero; in the SIC2004 emergency the seven withheld release stations fall in three of the fifty blocks (two of 25, four of 100), and the interval stays wide
+with any number of blocks. On MODIS, every interval for KED against the SPDE approach covers zero with 10 to
+100 blocks, while the paired interval of GCN-L against KED excludes zero with 10, 50 and 100 blocks but not with 25
+(\texttt{paper/ADDITIONAL\_RESULTS.md}). We therefore call both comparisons involving GCN-L borderline. Resampling the
+cloud gaps themselves is not usable: one of the 563 gaps holds most of the test pixels.
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figs/bootstrap.png}
+\caption[Sampling uncertainty of the 2026 scores]{\input{tables/bootstrap_caption}\label{fig:bootstrap}}
+\end{figure}
+
+\input{tables/bootblocks_all}
+
+\subsection{Tuning and selection}\label{sec:tune}
+\paragraph{Protocol.} Every tuned predictor is scored on twenty configurations, and the tabular foundation models on thirteen
+(the default and the twelve points of their search space, which include it; see Tuning coverage below). Each variant receives the full budget, so models with more variants are searched more: where a model has an optional covariate,
+a choice of context (the foundation models on the large datasets, local or random; Section~\ref{sec:impl}) or a
+learning-rate scale (deepspat), each variant is tuned with this budget, and the variant with the lowest inner
+cross-validation score enters.
+The twenty are the default and nineteen random draws from a model-specific search space (listed in the repository,
+\texttt{paper/ADDITIONAL\_RESULTS.md}). Several of these search
+spaces are effectively smaller than they appear. On SIC97 and SIC2004, with fewer than 1{,}000 training points, kriging
+and the Gaussian process use all points, so the neighborhood size of kriging and of inverse distance weighting and the
+subsample size and prediction neighbors of the Gaussian process have no effect there (the Gaussian process is then
+tuned over its smoothness only, three distinct configurations).
+
+On the large datasets (MODIS, its simulated version and the KAUST fields), several tuned settings are not used. The
+generative models are trained without dropout and with weight decay $10^{-4}$, so their tuned dropout and weight decay
+have no effect, and the coordinate networks are trained in mini-batches with a separately tuned learning rate, so their
+full-batch learning rate has none. The empirical variogram is computed with fixed lags and cutoff (Section~\ref{sec:settings}), so the tuned number of
+lags and cutoff are not used either. The number of ensemble members
+of TabICL has almost no effect on its inner cross-validation scores (configurations that differ only in it agree to
+within 0.025\% in relative terms on MODIS and the second KAUST competition), so there
+TabICL is tuned effectively over the context size. On these datasets kriging evaluates between 9 and 15
+distinct configurations of its twenty, because only the variogram family and the neighborhood size matter there. Each configuration is
+scored by five-fold cross-validation on the training data only, with the competition metric, and the selected
+configuration is refitted on all training data. On MODIS, where the test set is a set of cloud gaps, the cross-validation folds
+imitate them: each of the five held-out sets is drawn independently, as the training pixels under a copy of the full
+missing-pixel mask of the released image, shifted circularly at random and flipped at random along each axis
+(19--34\% of the training pixels; copies holding out less than 10\% or more than 50\% are redrawn). The held-out sets
+can overlap and need not cover every pixel, so on MODIS the cross-validation ``folds'' are five repeated hold-out sets rather than a
+partition. The design is chosen by the rule of the main text (Section~3), which uses the locations only
+\citep[see][for designs that match the prediction distances]{mila2022}: for each candidate design (random five-fold
+cross-validation; five spatial blocks from $k$-means on the training coordinates; on MODIS and its simulated version, the
+cloud-mask hold-outs), it computes the distance from each held-out point to the nearest point used for fitting, and
+selects the design whose distribution of these distances is closest, in Wasserstein-1 distance divided by the mean
+test distance, to the distribution of the distances from the test locations to the nearest training location. On MODIS
+these relative distances are 0.84 (random), 8.0 ($k$-means blocks) and 0.14 (cloud mask), and on its simulated version
+the cloud-mask hold-outs are again closest (0.12). On SIC97, SIC2004 and the KAUST2 fields random folds are closest
+(0.07 to 0.13, against 3.2 to 67 for $k$-means blocks), and on the KAUST1 fields too (0.09 to 0.12, against 79 to 86;
+\texttt{tools/fold\_match.py}).
+
+
+\paragraph{Results.} Figure~\ref{fig:tuned} compares the tuned and default entries on the ten
+leaderboards of SIC97, SIC2004, MODIS and the second KAUST competition. The same comparison on the eighteen fields of the first KAUST
+competition and on the simulated MODIS dataset, left out of the figure for legibility, is in the repository (the
+summaries in \texttt{results2} and \texttt{results\_tuned}) and is counted in the overall numbers of the main text
+(Section~4). Tuning helps most where the defaults are poorly
+matched to the data: KED on MODIS moves from eighth to first among the published entries, and DeepKriging-P improves by 30\% or more on 1a and 3a-1, almost sixfold on
+3a-1 $Z_2$. Across the 768 combinations of tuned predictor and leaderboard it lowers the test score in 85\% of cases (median change
+over all 768
+$-2.8\%$), and where it raises it the median loss is 0.5\%. It can also make an entry worse, as discussed below. How the cross-validation folds are built matters: tuned on
+$k$-means blocks, KED would select a spherical variogram and score worse on MODIS (RMSE 1.556\,$^\circ$C, against
+1.53\,$^\circ$C for the SPDE approach, which would place it second).
+
+\paragraph{How well inner cross-validation ranks models.} Across the tuned models, the rank correlation between the inner
+cross-validation score of the selected configuration and the test score (Spearman, over the 25 to 29 tuned predictors of each
+leaderboard) is close to one on the second KAUST competition's fields (0.92 to 0.99), high on MODIS with the cloud-mask
+folds (0.73 over its 28 tuned predictors), weak on SIC97 and routine SIC2004 (0.07 and 0.27) and
+moderate in the SIC2004 emergency (0.53). An earlier set of MODIS runs tuned on $k$-means
+blocks gave a negative correlation ($-0.35$ over 19 predictors), and with $k$-means blocks the test RMSE of those 19
+tuned predictors differs from that with the cloud-mask folds by $-18\%$ to $+25\%$ (higher for 11); the two sets of
+runs differ in other respects, so this comparison is indicative only (\texttt{results\_archive/}). Cross-validation folds that
+imitate the task do not make the inner scores reliable estimates of the test error: on MODIS the inner errors are a median
+21\% below the test errors.
+
+\paragraph{When tuning chooses a worse configuration.} Selecting configurations on the training data is the only
+legitimate choice in a competition, but it can pick a configuration that is worse on the test set. On MODIS, even with
+folds built from the cloud masks, six models are worse after tuning, among them TabICL and NN-GLS. In the SIC2004 emergency
+the release is absent from almost all training stations, so the selected configurations help some models and hurt others
+markedly; ordinary kriging, for example, selects a configuration that predicts a constant. Such losses are part of the
+primary, blind analysis; the better of the default and the tuned entry, which uses the test set, is a sensitivity
+analysis only (below).
+
+\begin{figure}[p]\centering
+\includegraphics[width=\textwidth,height=0.76\textheight,keepaspectratio]{figs/tuned.png}
+\caption{Change in test score from tuning: relative change of the test score from the default configuration
+to the configuration selected by tuning, for each predictor (rows, by family) and leaderboard (columns); blue: tuning
+helped, orange: it hurt (colors saturate at $\pm50\%$); --: not run on that leaderboard or failed. Each predictor scores 20
+configurations (13 for the tabular foundation models, of which only 4 are distinct on the small datasets, where every
+context size exceeds the training set, and 12 on MODIS and the second KAUST competition) by five-fold cross-validation on
+the training data only, with folds built from the real cloud masks on MODIS. Scores are RMSE, except MAE for SIC2004. The
+linear trend is not tuned; on SIC97 its change comes from the choice of elevation as a covariate.\label{fig:tuned}}
+\end{figure}
+
+\paragraph{Tuning coverage.} On SIC97 and SIC2004, where every context size exceeds the training set, only the four
+values of the number of ensemble members of the tabular foundation models differ. Every other predictor except the linear trend, deepspat included (Section~\ref{sec:impl}), was tuned on every leaderboard on which it was run, with
+the same budget and rules. The coarser DeepKriging, and the graph networks on MODIS, its simulated version and the KAUST
+fields, were tuned after the other results were known. A configuration still running after 20 hours of wall-clock time (on 16 CPU cores, or on one GPU) was
+recorded as not completed and left out of the selection, and the final refit used the best completed configuration. The
+cap was introduced during the study; applied to the earlier DeepKriging-P runs, it changes no selection. In the tuning runs that entered, the cap
+stopped configurations of DeepKriging-P and Trend + DeepKriging-P (87), of deepspat (58 in the variants that entered,
+72 of the 460 configurations of all its tuning runs, with and without the covariate; Section~\ref{sec:settings}) and of TabPFN-3.5 (one, on G3);
+before the cap existed, one DeepKriging-P configuration on MODIS was stopped by hand, after 49 hours, and recorded in
+the same way. For DeepKriging-P
+the cap mostly removed its costliest configurations (400 epochs or the finest basis), so on the KAUST fields it is selected
+among its cheaper configurations, which may disadvantage it. On MODIS, five of the twenty
+configurations of GeoCLIP first failed on a corrupted read of a shared file; rerun, they leave its selection unchanged. 
+
+\paragraph{Sensitivity to how entries are chosen.} The main text represents every model by the configuration selected on
+the training data, blind to the test set. With every
+model at its default, also blind, the placement of our best entry is the same on thirteen leaderboards, higher on G2, G7
+and G15 and lower on the other thirteen, mostly fields of the first KAUST competition. With the better of the default and
+the tuned configuration, a choice that uses the test set, the placements are identical on twenty-six of the twenty-nine
+leaderboards and higher on G2, G7 and G15.
+
+Figure~\ref{fig:finishing} also shows what we would have achieved entering as one team: the method, as well as
+its configuration, is chosen on the training data, as the tuned model with the lowest inner cross-validation score, and
+only that method is submitted. We would still have won only on 3a-1 $Z_1$, now with NN-GLS, and the placement would drop
+on eleven of the other twenty-eight leaderboards, the most on SIC97 and routine SIC2004, consistent with the weak rank
+correlations between inner and test scores on the small competitions.
+
+
+
+\paragraph{Development-phase additions.} All results come from runs in which every configuration, model variant and
+fold design was selected by the rules of the main text (Section~3), without using test scores. During development we
+added four methods to cover the families (gradient boosting, NN-GLS, the neural process and the Vecchia GP) and adopted
+local context for the foundation models and cross-validation folds shaped like the MODIS cloud gaps; each of these choices is made by those rules, from information available without test values, although the decision to
+add them was taken after a first round of test scores had been seen. We also tried a field-level diffusion model on MODIS; five versions were scored on the test set, all far worse than every
+reported entry, and we dropped it, which changes no placement. It is not among the reported predictors. Two methods, TabPFN-3.5 and
+deepspat, were added after the list of methods had been fixed, the graph networks were run on MODIS, its simulated
+version and the KAUST fields only after the other results were known, and the extra information of the original
+participants was given to all predictors after runs without it had been scored. The scale of deepspat's learning rates
+on SIC97 and SIC2004 was at first set on the SIC97 test set; it is now chosen by inner cross-validation, like the other
+settings (Section~\ref{sec:settings}), and the reported entries come from that choice.
+
+Table~\ref{tab:initial} repeats the placements of our best entry with only the methods of the first scoring, and with
+those methods and the protocol of the first scoring. Without the later methods, our best placement is lower on eight
+leaderboards, because the Vecchia GP is our best entry on six of them (NG1, NG2, G1, G2, G4 and G11), TabPFN-3.5 on
+G15 and NN-GLS in routine SIC2004. With the first-scoring protocol as well, it is lower on two more: no 2026 entry scores
+below the SPDE approach on MODIS, and the one resolved win, on 3a-1 $Z_1$, disappears. That win therefore rests on a choice made after test scores had
+been seen (giving the other variable as a covariate), it does not hold with 25 bootstrap blocks
+(Section~\ref{sec:boot}), and its interval is not adjusted for the many comparisons we make. The later additions thus account for
+our best placements on these leaderboards; without them, the 2026 entries would fall further behind the original winners than reported in the main text.
+
+\input{tables/initial}
+
+%=====================================================================
+\FloatBarrier
+\section{Predictive distributions, calibration and computing time}\label{sec:uq}
+%=====================================================================
+Each method except inverse distance weighting returns 19 predictive quantiles, at levels 0.05, 0.10, \ldots, 0.95; the
+90\% interval runs from the 0.05 to the 0.95 quantile. Each method's predictive quantiles are its own (\emph{native}): from
+the kriging variance, a Gaussian process posterior, quantile regression forests, ensemble spread with an estimated noise
+variance, generative samples or the foundation models' predictive distributions (Section~\ref{sec:impl}).
+
+\paragraph{MODIS: calibration and computing time.} All our entries run in one environment and were timed on the same
+hardware, so their calibration and computing times can be compared directly. \citet{heaton2019} also scored the
+predictive distributions of every team with the continuous ranked probability score (CRPS; \citealp{gneiting2007}), the
+mean over the test pixels of $\int (F(u)-\mathbf{1}\{y\le u\})^2\,du$ for a predictive distribution function $F$ and
+observation $y$, which rewards both calibration and sharpness and is in the units of the data: the lowest CRPS, 0.83\,$^\circ$C, is that of the SPDE approach, whose 95\%
+intervals covered 97\% of the test pixels, followed by NNGP (0.85, 95\%) and LatticeKrig (0.87, 96\%). Our CRPS is
+approximated from the 19 predictive quantiles, as twice the mean quantile score over the levels 0.05 to 0.95, which
+leaves out the tails and so understates the CRPS when observations fall far outside them, as on MODIS, where many observations lie beyond them (see the PIT below); the
+lowest is 0.80\,$^\circ$C (TabICL), followed by KED and GCN-L (0.85). The two sets are therefore not directly comparable,
+and we read them only as showing that the best 2026 predictive distributions are not clearly better than the best
+published ones. Of the published teams, only the three with the lowest CRPS reached the nominal coverage of their 95\% intervals; the
+other nine covered 36\% to 93\% of the test pixels. Most of our entries also under-cover their 90\% intervals (below). The teams'
+computing times were measured on their own hardware and are not comparable with ours.
+
+Figure~\ref{fig:uqcost} places each MODIS predictor by the calibration of its whole predictive distribution and by its
+computing time. Calibration is measured with the PIT, the predictive distribution function evaluated at the observed
+value, which is uniformly distributed when the predictive distributions are calibrated \citep{gneiting2007calibration};
+the calibration score (the distance of the PIT from uniform on the axis of Figure~\ref{fig:uqcost}) is $100\int_0^1|F(u)-u|\,du$, where $F$ is the empirical distribution function of the PIT over the
+test pixels, zero only for calibration at every level. From the 19
+quantiles, the predictive distribution function is taken as linear between consecutive quantiles and, below the 0.05
+and above the 0.95 quantile, as linear with the slope of the outermost interval, clipped to $[0,1]$; observations
+beyond the extrapolated tails thus get a PIT of exactly 0 or 1, from 5\% of the test pixels (KED) to 40\% (gradient
+boosting), median 21\%, itself a sign of overconfidence. No predictor comes close to calibration: the smallest score,
+of the neural process, is 8.9, and the next ones are 13.8 (TabICL) and 15.1 (KED). All underpredict the hot northern gap
+(Figure~\ref{fig:modis}), and this bias dominates the score. The three kriging predictors and the Vecchia GP all rank
+among the six least miscalibrated of the 28 predictors with predictive quantiles, and their 90\% intervals come close to the nominal coverage, but partly
+because they are wide enough to absorb the bias; most other families are both more biased and more overconfident.
+
+The figure also shows that extra computing time does not buy accuracy or calibration: KED and TabICL, among the most
+accurate and, after the neural process, the best calibrated, take one to two minutes; the networks take minutes to hours,
+and the only better calibrated one, the neural process, is far less accurate; and the slowest predictors, deepspat and TabPFN-3.5 (two and eight hours), are neither more accurate nor
+better calibrated. These times are for a single fit with the selected configuration. Tuning repeats such a fit many
+times, for every candidate configuration and every inner cross-validation fold, so it accounts for most of the computing
+cost of every tuned entry.
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.6\textwidth]{figs/uq_cost_modis.png}
+\caption{Calibration of the predictive distributions against computing time on MODIS, for each tuned 2026 predictor.
+The horizontal axis is the area between the distribution function of the PIT over the test pixels and that of the
+uniform; the vertical axis is the time to fit the selected configuration and predict, on 16 CPU cores.
+Letters are family initials (key in the figure); the vertical axis is in minutes, on a logarithmic scale.
+Bold letters mark the best entry of each family, with its test RMSE relative to the SPDE approach, the best published
+entry (no winner was named): TabICL (F, $-3.1\%$), KED (K, $-0.7\%$),
+NN-GLS (N, $+14.9\%$), RF + kriging (T, $+18.1\%$) and diffusion (G, $+59.3\%$). The graph networks, run on GPUs, are
+not shown, among them GCN-L, the entry with the lowest RMSE; inverse distance weighting has no predictive quantiles. The
+timing runs are described in Section~\ref{sec:settings} (Computing).\label{fig:uqcost}}
+\end{figure}
+
+\paragraph{All leaderboards.} Figure~\ref{fig:coverage}
+gives the coverage of the native 90\% intervals on each leaderboard, by family. On MODIS, where the test pixels form large gaps, every family under-covers, kriging and Gaussian processes least; on its
+simulated version, every family except kriging and Gaussian processes. On the other twenty-seven leaderboards, where the test
+locations are interspersed with the training locations, most families are close to the nominal level (the median over
+these leaderboards of each family's coverage is 90--93\%). The generative models under-cover (median 80\%, as low as 15\%), and so
+does deepspat on SIC97 and routine SIC2004 (57\% and 63\%), which the family medians of the figure do not show. On three of the smooth fields
+without a nugget (G1, G4 and G7) the intervals of many predictors over-cover, several reaching full coverage, and some
+families also over-cover on the SIC2004 emergency, NG2, 1a-2 and 3a-1 $Z_2$.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figs/coverage.png}
+\caption{Coverage of the native 90\% predictive intervals on the competition test sets: for each leaderboard, the median
+over the predictors of each family, one marker per family as in Figure~\ref{fig:leaderboards_all}; the line marks the
+nominal 90\% and the band 85--95\%. Baselines (inverse distance
+weighting has no intervals) are omitted. The coverage of every predictor is in \texttt{results\_best/<key>/uq\_metrics.csv}
+in the repository.\label{fig:coverage}}
+\end{figure}
+
+%=====================================================================
+\FloatBarrier
+\section{Implementation details}\label{sec:impl}
+%=====================================================================
+\subsection{The methods}\label{sec:families}
+The \emph{coordinate networks} are NN, Trend + NN and NN-cov, fully connected networks on the coordinates. Labels: ``-cov'' marks a predictor given the optional covariate as an input; ``Trend +'' a network or kriging fitted to
+the residuals of a least-squares trend, the drift of KED (linear in the coordinates, plus the covariate where there is
+one; on SIC97, linear in elevation only); ``RF + kriging'' the random forest with kriged residuals; NN, DeepKriging
+and DeepKriging-P are described below, and the predictor labels are those of the main text (Table~2). The published MODIS
+entries MRA, LAGP and FRK are the multi-resolution approximation, local approximate Gaussian processes and fixed rank
+kriging \citep{heaton2019}. The context of the foundation models and their local version are defined in
+Section~\ref{sec:settings} (Foundation models).
+
+\emph{Kriging and Gaussian processes.} Kriging assumes a stationary and isotropic Gaussian random field, whose
+variogram is fitted by weighted least squares \citep{cressie1993}. Ordinary kriging assumes a constant mean; regression kriging fits a global trend by least squares and kriges its residuals;
+kriging with external drift (KED, universal kriging) instead estimates the trend by generalized least
+squares, accounting for the spatial correlation of the errors. The Gaussian process (GP) has an anisotropic Mat\'ern
+covariance fitted by maximum likelihood. The Vecchia Gaussian process (Vecchia GP) fits the same kind of covariance on all
+training points through the Vecchia approximation of the likelihood. The deep compositional spatial model (deepspat), a
+nonstationary Gaussian process, warps the domain with a composition of learned functions.
+
+\emph{Tree-based methods.} The random forest \citep{breiman2001} splits on the coordinates and any covariate; RFsp
+\citep{hengl2018} uses the distances to the observation locations as features instead of the coordinates.
+Gradient-boosted trees (Gradient boosting; LightGBM, \citealp{friedman2001gbm,ke2017lightgbm}) receive, in addition, rotated
+copies of the coordinates, so that splits are not limited to the east--west and north--south directions.
+
+\emph{Neural networks.} The neural network (NN) is a fully connected network with the coordinates as inputs (NN-cov adds the covariate). DeepKriging \citep{chen2024deepkriging} feeds a
+network with the values at each location of a multi-resolution basis of compactly supported Wendland functions, either
+with the authors' basis and architecture (DeepKriging-P) or with a coarser basis. NN-GLS \citep{zhan2025nngls} is a hybrid: a network for the mean, trained with a
+generalized-least-squares loss under a nearest-neighbor Gaussian process covariance, whose residuals are then
+kriged, so that it is close to regression kriging with a network trend; its results partly reflect its covariance model,
+so they say little about networks without one. The neural process \citep{garnelo2018np,kim2019anp,nguyen2022tnp} predicts
+each location from its nearest observations and is meta-trained on the training data.
+
+\emph{Generative models.} Denoising diffusion \citep{ho2020,han2022card} and flow matching \citep{lipman2023} learn to
+draw samples from a distribution by transforming Gaussian noise. Diffusion trains a network to remove noise added to
+the data in many small steps, and generates by reversing those steps; flow matching trains a network to move noise
+continuously toward the data. Here both model the distribution of the value at a single location given that
+location's inputs (the same basis functions as DeepKriging, and any covariate), separately for each location, and the
+prediction is the mean of the draws.
+
+\emph{Graph neural networks.} Graph convolutional networks \citep{kipf2017} act on a graph linking each location to its
+nearest neighbors. In GCN the input at each node is its coordinates (and covariates) only; in GCN-L each node also
+receives the observed value as an extra input, set to zero, with a flag, at the test locations and, during training, at a
+random half of the training locations, so that the network learns to predict a hidden value from the observed values of
+its neighbors.
+
+\emph{Foundation models.} A foundation model is a large network trained once, in advance, on a vast collection of
+data and then applied to new problems without being refitted. The tabular foundation models TabPFN v2 (TabPFN;
+\citealp{hollmann2025}), TabPFN-3.5 \citep{priorlabs2026tabpfn35} and TabICL v2 (TabICL; \citealp{qu2025tabicl,qu2026tabiclv2})
+were pretrained on large collections of tabular datasets; given the training data of a new problem and the
+test locations, they return the predictions in a single pass, without estimating any parameters on that problem. The
+training points a prediction conditions on, its conditioning set, are called the \emph{context}. The GeoCLIP \citep{vivanco2023geoclip} and SatCLIP \citep{klemmer2023satclip} location encoders are followed by a network.
+
+\subsection{Settings of each method}\label{sec:settings}
+All methods are implemented in Python, except deepspat, the deep compositional spatial model, which runs in R through the
+\texttt{deepspat} package; the code and per-fold predictions of all reported predictors are in the repository
+described in the Data availability statement of the main text, except the predictions on KAUST2 1b and 3b, whose summaries the repository holds.
+
+\paragraph{Kriging.} By default, a spherical model (the family is tuned) is fitted by weighted least squares, with
+weights $N_j/h_j^2$ (as in \texttt{gstat}; \citealp{pebesma2004}), to an empirical variogram with 15 lags up to one third of
+the diagonal of the bounding box of the data. Ordinary kriging assumes a constant mean, regression kriging kriges the
+residuals of an ordinary least-squares trend, and kriging with external drift estimates the trend jointly; where a
+leaderboard has no covariate, the trend of the last two is linear in the coordinates, so that KED there is universal
+kriging. On the large datasets all kriging is local, with the 64 nearest neighbors by default. When there are
+more than 1{,}000 training points (MODIS, its simulated version and the KAUST fields), the empirical variogram is computed differently: with log-spaced
+lags, using every pair of points within 3.2 distance units from the full data and the longer lags from a
+3{,}000-point subsample, up to a fixed cutoff of 60 units (kilometers on MODIS; on the KAUST fields, the unit square is scaled by
+100), with the pair counts in the weights capped at 5{,}000. The number of lags and the cutoff fraction in the search space are not used in this case, so on these datasets the
+tuning of kriging is effectively over the variogram family and the neighborhood size. The Gaussian process
+uses an anisotropic Mat\'ern covariance with nugget (smoothness $\nu=3/2$ by default; tuned), hyperparameters estimated by
+maximum marginal likelihood on a subsample (1{,}000 points by default; tuned) and prediction from the nearest
+neighbors on the large datasets (128 by default; tuned).
+
+\paragraph{Vecchia Gaussian process.} After a linear trend in the coordinates (and covariates, where there are any) is removed by least squares (by default;
+whether to remove it is tuned), the residuals are modeled by an anisotropic Mat\'ern covariance with nugget, with smoothness
+$\nu\in\{0.5,1.5,2.5\}$ fixed per configuration (1.5 by default). Its sill, two range parameters and nugget are estimated
+by maximizing the Vecchia approximation of the likelihood \citep{vecchia1988,katzfuss2021vecchia} on all training
+points, as in GpGp \citep{guinness2018}: the points are ordered coarse to fine (one point per cell of
+successively finer grids, an approximation of the max-min ordering), each point is conditioned on its $m$ nearest
+previous points ($m=30$ by default), and the likelihood is optimized by L-BFGS with automatic differentiation. Prediction
+is simple kriging of the residuals from the $m_{\text{pred}}$ nearest training points under the fitted covariance (60 by
+default), added to the trend; the kriging variance is the native uncertainty.
+
+\paragraph{deepspat.} We use the
+function \texttt{deepspat\_nn\_GP} of the R package \texttt{deepspat} 0.3.5 of \citet{zammitmangion2022}. A linear trend in the
+coordinates (and covariates, where there are any) is first removed by least squares, and the coordinates are rescaled to
+$[-0.5,0.5]^2$. The domain is warped by the composition of two axial warping units (\texttt{AWU}, $r=50$, one per
+coordinate), a radial basis function block (\texttt{RBF\_block(1)}) and a M\"obius transformation (\texttt{LFT}); the
+residual field on the warped domain is a nearest-neighbor Gaussian process with exponential covariance (family
+\texttt{exp\_nonstat}) and $m=25$ neighbors under a max-min ordering, fitted by restricted maximum likelihood with 150
+optimization steps. Prediction uses the 25 nearest training points, and the native uncertainty is the predictive variance
+including measurement error. It is tuned like the other methods: the default and 19 random configurations over the
+warping architecture (with or without the M\"obius transformation, or with a second radial basis block), the axial basis
+size 25, 50 or 100, $m=15$ or 25 neighbors and 150 or 300 optimization steps, each scored by five-fold cross-validation on
+the training data. The scale of its learning rates is also chosen by inner cross-validation: the package defaults or the
+defaults scaled by 0.1 on SIC97 and SIC2004, and the defaults scaled by 0.1 or by 0.03 on the large datasets; a scale at
+which training diverges or does not complete within the 20-hour cap is not a candidate. In its tuning runs on the eighteen
+leaderboards where it fitted (twenty-three runs, as five leaderboards were tuned with and without the covariate), some
+configurations were stopped by the 20-hour cap (72 of 460) or failed numerically (18, all on SIC97), and the selected
+configuration has a lower inner cross-validation score than the default in twenty of the twenty-three runs. A cross-validation fold that failed in training was refitted at a
+learning rate ten times smaller where the selected scale allowed it (on SIC97 and SIC2004 only), and reported as failed if
+it failed again. deepspat failed to fit on eleven leaderboards, the SIC2004 emergency, 1a-1, 1a-2, 3a-1 $Z_2$, NG1, NG2,
+G1, G2, G4, G5 and G7: restricted maximum likelihood drives the nugget toward zero and the single-precision
+nearest-neighbor covariance becomes singular at every learning rate tried. On KAUST1 it thus fitted on eleven of the
+sixteen 1b fields but failed on the other five and on both 2a fields. It also failed on all eight KAUST2 1b and 3b
+leaderboards. We report these as failures and did not modify the package.
+
+\paragraph{Tree-based methods.} Random forests with 500 trees (200 on the large datasets) on coordinates and covariates; RFsp uses the distances to the
+observation locations (to 100 $k$-means reference points on the large datasets) and the covariates as features, without the
+coordinates \citep{hengl2018}; predictive quantiles from quantile regression forests \citep{meinshausen2006}. The random forest
+with kriged residuals uses a Gaussian predictive distribution from the kriging variance of its out-of-bag residuals. Gradient boosting uses LightGBM \citep{ke2017lightgbm}
+with 500 trees, learning rate 0.05, 31 leaves and row subsampling 0.8, on the coordinates, their projections on further directions (at 45, 90 and 135 degrees by default, so that the
+90-degree projection repeats the second coordinate) and the covariates; its predictive quantiles come from one quantile-loss model per level. The minimum leaf size is capped at
+one tenth of the training set, which binds on SIC97.
+
+\paragraph{Neural networks.} Each coordinate network is the average of five fully connected neural networks (three hidden layers of 64, 64
+and 32 units, ReLU, dropout 0.1, weight decay $10^{-3}$, AdamW with learning rate $3\times10^{-3}$, early stopping with
+patience 40 checks every 5 epochs); on the large datasets they are trained in mini-batches of 512 with learning rate $10^{-3}$
+(tuned over $3\times10^{-4}$, $10^{-3}$ and $3\times10^{-3}$, in place of the full-batch learning rate), at most 300 epochs and patience 15. DeepKriging-P follows the published specification \citep[Supplement S2 of][]{chen2024deepkriging}: a
+multi-resolution Wendland basis \citep{wendland1995} with $(9\cdot2^{h-1}+1)^2$ knots at level $h$ and
+$H=1+\lceil\log_2(\sqrt{N}/10)\rceil$ levels, clipped to between 3 and 5 (the bounds are tuned), bandwidth 2.5 times the knot spacing, a three-layer network of width 100 with
+batch normalization and dropout 0.5, trained with Adam for 200 epochs in batches of 64, five members. Native uncertainty
+combines ensemble spread with a validation-based noise variance. Our DeepKriging uses a coarser basis, three levels with
+5, 10 and 15 knots per side (8, 16 and 32 on the large datasets) and the same bandwidth rule, fed to the coordinate
+network described above, but with dropout 0.2 and weight decay $10^{-2}$ by default.
+NN-GLS follows \citet{zhan2025nngls} with three departures: where it has no covariate (MODIS and its simulated version, 1a, the first KAUST
+competition, and the leaderboards on which inner cross-validation dropped the covariate) the network takes the coordinates, so that space enters the mean as well as the error, as in their coordinate-input comparator;
+the covariance parameters come from a weighted-least-squares variogram fit rather than from the likelihood; and the
+Vecchia ordering is random. The mean is a fully connected neural network (two hidden layers of 32 and 16 units, weight
+decay $10^{-2}$) of the covariates, or of the coordinates when a dataset has none; it is trained with a
+generalized-least-squares loss in which the residuals are decorrelated by a nearest-neighbor (Vecchia) approximation with 15
+neighbors of an exponential covariance, estimated first from the residuals of a linear trend and then from the network
+residuals, over two rounds; predictions add kriging of the network residuals, whose variance is the native uncertainty.
+The neural process is a local transformer neural process in the spirit of \citet{kim2019anp} and \citet{nguyen2022tnp},
+without a latent path: for each target, its 32 nearest observations (offset, distance, value and covariates) and a query
+token are encoded jointly by a two-layer transformer (width 64, four heads), which outputs a Gaussian mean and variance
+from the query token; it is meta-trained for up to 4{,}000 steps with early stopping by predicting each training
+point from its nearest other training points with the Gaussian negative log-likelihood, three members.
+
+\paragraph{Generative models.} A conditional denoising diffusion model in the CARD style \citep{ho2020,han2022card} with
+$T=100$ steps and 50 samples per location, sampling through the predicted noise-free value clipped to $\pm5$ training standard
+deviations; and conditional flow matching \citep{lipman2023} integrated with 20 Euler steps, 50 samples per location.
+
+\paragraph{Graph neural networks.} Graph convolutional networks \citep{kipf2017} on an 8-nearest-neighbor graph, four layers of five propagation hops each, three-network ensembles.
+On MODIS, its simulated version and the KAUST fields, where a fit takes hours on a CPU, they were run on GPUs.
+
+\paragraph{Foundation models.} TabPFN v2 \citep{hollmann2025} and TabICL v2 \citep{qu2025tabicl,qu2026tabiclv2} with their released
+checkpoints, on coordinates and covariates. When the training set is larger than the context (10{,}000 rows for TabPFN
+and 20{,}000 for TabICL by default, that is, on MODIS, its simulated version and the KAUST fields), the context is local: the test points are
+split by $k$-means into spatially compact groups of about 4{,}000 points, and each group is predicted from the training
+points closest to any of its members, as many as the context size; a separate in-context fit is made for each group. On these datasets each foundation model is tuned twice,
+with local and with random context, and inner cross-validation chooses between the two. With its default settings on MODIS,
+TabICL scores an RMSE of 1.444\,$^\circ$C with the local context and 1.959\,$^\circ$C with a random 20{,}000-row context. The number of ensemble members and the
+context size are tuned (Section~\ref{sec:tune}); on MODIS TabICL selected a 5{,}000-point context.
+TabPFN-3.5 \citep{priorlabs2026tabpfn35} uses the released
+weights (Hugging Face repository \texttt{Prior-Labs/tabpfn\_3\_5}, TABPFN-3.5 License v1.0, which does not permit commercial use) through the \texttt{tabpfn} package, run locally on one GPU. It is used as TabPFN v2, with local context on the
+large datasets (tuned also with random context, as above, except on the four 3a leaderboards) and 8 ensemble members by default, but with a default context of 50{,}000 rows; on the 3a fields, with 45{,}000
+training points, the default context is the whole training set. These defaults and the search space were fixed before
+any test score of TabPFN-3.5 was seen. It is tuned over the number of ensemble members
+$\in\{4,8,16,32\}$ and the context size $\in\{10{,}000,25{,}000,50{,}000\}$ (12 distinct configurations, the default
+among them; 4 on the small datasets, where the context exceeds the training set). GeoCLIP
+\citep{vivanco2023geoclip} and SatCLIP \citep{klemmer2023satclip} embeddings of longitude and latitude are reduced to 32
+principal components and fed to the average of several fully connected neural networks.
+
+\paragraph{Computing.} Most default runs on the ten leaderboards of SIC97, SIC2004, MODIS and the second KAUST
+competition used one to four CPU threads in a CPU-only container (4 virtual CPUs); those of the other leaderboards, the
+tuning and the DeepKriging ensembles on the large datasets ran on CPU nodes of a university computing cluster with 16
+cores per job. Gradient boosting, NN-GLS, the neural process and the Vecchia Gaussian process, and the local-context runs
+of TabPFN and TabICL ran, including their default configurations, on nodes of the same cluster with 4 or 16 cores per
+job. deepspat ran in R (through the TensorFlow back end of \texttt{deepspat}) on nodes of the same cluster: most of its
+tuning on CPU nodes with 16 cores per job, and part of its runs on the large datasets on one GPU with 4 cores (NVIDIA
+A10, A40 or RTX 6000). TabPFN-3.5 ran on one GPU; on
+MODIS its selected configuration takes 709\,s there, against 8.1 hours on the 16 CPU cores of Figure~\ref{fig:uqcost}.
+The graph networks ran on one GPU each (NVIDIA A10 or A40) on MODIS, its simulated version and the KAUST fields. In all, the study used about
+300{,}000 core-hours and 1{,}250 GPU-hours on the cluster, of which about 280{,}000 and 1{,}230 were for the twenty-nine
+leaderboards, reconstructed from the job logs.
+The times in Figure~\ref{fig:uqcost} come instead from separate timing runs on MODIS: each predictor's selected
+configuration was refitted once on all training pixels on the same node type (16 CPU cores, no GPU), and, for the
+26 predictors refitted (inverse distance weighting and the 25 tuned predictors shown in Figure~\ref{fig:uqcost}, that is,
+all but the graph networks, which ran on GPUs, and the linear trend), the refits give the stored test RMSE identically for 23; the other three are not fully seeded and differ from it by
+0.046 (GeoCLIP), 0.026 (NN-GLS) and 0.001\,$^\circ$C (TabPFN-3.5), at most 3\% of the RMSE. (The 28 predictors
+with predictive quantiles in Section~\ref{sec:uq} are these 25, the two graph networks and the linear trend.) Times are comparable only between entries run on the same hardware.
+
+\providecommand{\bibcommenthead}{}\providecommand{\urlprefix}{}
+
+\FloatBarrier
+
+\section{The precipitation pilot competition}\label{sec:cerra}
+The pilot of the main text (Section~5, Figure~4) was run with a procedure frozen in a design document, together with
+four checks of its conclusions, before any field of 2020 or later was opened: every model was fitted on archives ending
+in 2019, its choices were made on validation days of 2020, and its predictions were scored on the wet days of
+2021--2025, whose fields had been downloaded but not opened (\texttt{explorations/cerra/confirmation/}, design in
+\texttt{DESIGN.md}, record in \texttt{FACTS.md}). The design committed to reporting the results whatever they showed.
+
+\paragraph{Data and tasks.} Daily total precipitation (mm, 24 hours ending at 06 UTC) from the CERRA-Land reanalysis
+\citep{cerraland}, on its 5.5\,km grid, in a 74 by 117 crop over the Alps (about 44 to 47.6$^\circ$N, 6 to
+14.4$^\circ$E), land cells only (land-sea mask at least 0.5; 7{,}670 cells), with the CERRA orography as elevation. The
+test days are all 983 days of 2021--2025 with land-mean precipitation above 2\,mm; the validation days, used for every
+choice, are the first two days of each month of 2020 on which land-mean precipitation exceeded 2\,mm (24 days), few
+enough that the choices made on them (shrinkage factors, the reconstruction from empirical orthogonal functions,
+references and diffusion checkpoints) are themselves uncertain; the data of 2026 and later were never read. On each day,
+a random network of land cells is observed, 2\% (153 cells, a mean spacing of about 40\,km, like a rain-gauge network) or
+0.5\% (38 cells), drawn with a fixed seed per day and task, and every other land cell is predicted. The entrants may train
+on an archive of past daily fields: 3 years (2017--2019), 10 years (2010--2019) or 30 years (1990--2019).
+
+\paragraph{Methods.} (i) Regression kriging on the day alone: a linear trend on elevation and a Mat\'ern Gaussian
+process on the residuals (range, smoothness between 0.2 and 2.5, and nugget estimated by maximum likelihood on the
+observed cells), with prediction from the 150 nearest
+observed cells, that is, all of them with 0.5\% observed and all but three with 2\%. (ii) Simple kriging with the archive covariance: the archive mean and empirical covariance at the land
+cells, over all days of the archive (dry ones included), shrunk toward the diagonal by a factor chosen on the validation
+days. (iii) Reconstruction from the leading
+empirical orthogonal functions (EOFs) of the archive, with the number of functions and a ridge penalty chosen on the validation
+days. (iv) Simple kriging of $\log(1+y)$ with the archive covariance of the transformed fields. (v) Kriging after a
+censored-Gaussian transformation: at each cell the archive gives the probability of a dry day (below 0.1\,mm) and a
+gamma distribution truncated at 0.1\,mm for the wet amounts, which map the rain to a latent Gaussian score; the
+correlation of the latent scores comes from the archive, shrunk toward the identity by a factor chosen on the
+validation days, and the observed dry cells enter as censored values, sampled by Gibbs sampling (univariate truncated
+normals, 100 burn-in sweeps, then 32 draws every 5 sweeps). (vi) TabICL
+v2 \citep{qu2026tabiclv2} with the coordinates, elevation, archive mean and standard deviation and the loadings on the ten
+leading empirical orthogonal functions as features, and the day's observed cells as context (package defaults, \texttt{random\_state} 0); and (vii) the same with
+the prediction of (ii) added as a feature. (viii) A conditional denoising diffusion model \citep{ho2020}, a U-Net that
+generates the whole field in $\log(1+y)$, conditioned on the observed cells, the observation mask, elevation and the
+archive simple-kriging prediction of (ii), but with the shrinkage factor fixed at 0.1 in the design rather than the one
+chosen for (ii) on the validation days (0.01 to 0.03); the U-Net has three levels, 64 base channels and a sinusoidal embedding of the 1{,}000 noise
+steps, of which the sampler uses 250, with the predicted clean field clipped at the
+99.99\% quantile of the training archive's land values on the transformed scale. It is trained on the archive with random sparse networks of both densities (AdamW, learning rate
+$2\times10^{-4}$, weight decay $10^{-4}$, batches of 16 days, an exponential moving average of the weights, 300 passes
+over the archive); the checkpoint with the lowest validation RMSE of the mean of 8 samples is kept, as fixed in the
+design, and 32 samples are drawn per test day; its point prediction is their mean. For the
+scores of predictive distributions each method except (iii) gives 32 values per cell (the quantiles at levels $(k - 0.5)/32$, $k=1,\ldots,32$, for
+the Gaussian and TabICL predictive distributions, the samples for diffusion and for (v)), clipped at zero; the
+probability of exceeding a threshold is the fraction of the 32 values above it.
+
+\paragraph{Scores and references.} RMSE, the CRPS and the Brier score for exceeding 10 and 25\,mm, over all predicted
+cells of the 983 test days. The CRPS is the fair ensemble estimator for the methods whose 32 values are samples,
+diffusion and (v), and the average quantile score over the 32 levels,
+$\frac{2}{32}\sum_k (\mathbf{1}\{y<q_k\}-\tau_k)(q_k-y)$ with $\tau_k=(k-0.5)/32$, for those whose 32 values are
+quantiles; the fair estimator would understate the CRPS of the latter by about 3\%. The primary intervals, fixed in the design, come
+from a paired bootstrap of whole test days: each of the 10{,}000 resamples draws 983 test days with replacement, and a
+method and the reference are scored on the same resample, so the interval is that of their ratio and allows for the
+dependence of the errors within a day. A method beats the reference if the upper 95\% limit is below one, and the reference
+is better if the lower limit is above one. The secondary intervals, also fixed in the design, come from a block
+bootstrap: the predicted cells of each day are grouped into 10 blocks by $k$-means on their coordinates (9{,}830
+blocks per task), resampled with replacement, and a method's score on the resample is divided by the reference's score
+on the test set. They ignore the pairing and are wider. The references are chosen on the validation days: for the RMSE,
+the best of (i), (ii) and (v), which was (ii) for every archive and task; for the CRPS and Brier scores, the better of
+(iv) and (v), which was (v) throughout. The references are kriging methods, so the reconstruction from empirical
+orthogonal functions, (iii), is not among them; for the probabilistic scores only the two kriging methods built for
+skewed, zero-inflated rain, on the log scale and after the censored-Gaussian transformation, are candidates, because the
+Gaussian predictive distributions of (i) and (ii) put mass below zero.
+
+\paragraph{Checks fixed in advance.} The design stated four expected conclusions and how each would be judged,
+under the primary intervals: (C1) diffusion beats the CRPS reference with 10 and 30 years at both densities; (C2) on the
+RMSE, diffusion is at most narrowly ahead of the reference, reported as observed; (C3) the zero-shot diffusion models
+have a higher RMSE than kriging on the day alone, (i), with their CRPS reported as observed; (C4) TabICL on the day alone
+lowers the CRPS relative to (i) with 2\% observed. C1, C3 and C4 are confirmed; C2 is reported under Results.
+
+\paragraph{Deviations and incidents.} Three deviations were recorded before any test score was computed. The
+code loads whole daily fields and writes the withheld values during prediction, so the rule that withheld values are read
+only for scoring was met procedurally: those files were made read-only and opened by nothing until every prediction had
+been written (D1). The design misdescribed the seed of the observation networks, which follows the rule of the
+code unchanged (D2). Instead of committing the 70\,GB of predictions before scoring, their SHA-256 checksums were committed,
+and the scoring script checked every file against them (D3). In addition, a full disk stopped some jobs before any test
+score was computed: the two diffusion models with 30 years of history (with and without the input (ii)) were retrained
+from scratch with unchanged code and seed, where the design allowed a restart, with the next seed, only after a
+divergence; the Carpathian zero-shot model keeps the best of its 12 checkpoints, saved before the failure; and three runs
+of (v) were rerun unchanged. No method failed or was dropped.
+
+\paragraph{Zero-shot.} For prediction without the history of the region, diffusion models with the same architecture,
+but without the input (ii), were trained on 30 years (1990--2019) of two 74 by 117 windows of the Carpathians and the
+Pyrenees, chosen from the land mask and orography alone to resemble the Alps, and applied to the Alpine test days; the
+checkpoint of each was chosen on validation days of that region (2020), so no Alpine data entered their training,
+although the sampler setting, fixed in the design, had been chosen earlier on validation days of all three regions, the
+Alps included.
+Kriging on the day alone was also run with borrowed covariance parameters, the medians of maximum-likelihood fits to 48
+days of 2016--2019 of each region, and TabICL was run on the day's observed cells alone (coordinates and elevation),
+which needs no archive and is zero-shot by construction. The reference is regression kriging on the day alone, (i), as a
+model without Alpine history has no archive.
+
+\paragraph{Results.} Tables~\ref{tab:cerra} and \ref{tab:cerrabrier} give the ratio of every method to the reference,
+and Table~\ref{tab:cerrazero} those of the zero-shot models. With 10 or 30 years of history, diffusion beats the reference
+on the CRPS and on both Brier scores at both densities (C1); with 3 years it beats it with 2\% observed, and with 0.5\%
+observed it is behind on the CRPS and not separated on the Brier scores. On the RMSE it is behind archive kriging with 3
+years at both densities and with 10 years and 0.5\% observed, and ahead with 10 years and 2\% observed and with 30 years
+at both densities, by 2 to 4\% where it is ahead (C2). TabICL is behind archive kriging on the RMSE in every case and
+behind the reference on every score with 0.5\% observed; with 2\% observed it beats the reference on the CRPS only with
+3 years, and on the Brier scores in most cases, in all of them with the archive kriging prediction as a feature.
+Without Alpine history, diffusion is worse than kriging on the day alone in RMSE (5 to 13\%; C3), while its CRPS is 2
+to 7\% lower in three of the four cases (all but the Carpathian model with 0.5\% observed); on the Brier scores the
+Pyrenean model is better for 10\,mm and worse for 25\,mm, and the Carpathian model worse for both. Borrowing the
+covariance of another region changes kriging on the day alone by at most 3\%. TabICL on the day alone lowers the CRPS by
+8\% with 2\% observed (C4) but not with 0.5\%, and it is worse on the RMSE at both densities. The same diffusion model
+trained on the Alps' own 30 years, also without the input (ii), is 17 to 34\% better than kriging on the day alone on
+every score, so the loss comes from the change of region, not from the model. Under the secondary intervals
+(\texttt{paper/ADDITIONAL\_RESULTS.md}) 45 of the differences resolved under the primary ones are no longer resolved,
+among them the RMSE of diffusion with 3 years and 2\% observed and with 10 and 30 years and 0.5\% observed, and the CRPS
+of diffusion with 3 years and 0.5\% observed; no difference changes direction.
+
+\input{tables/cerra}
+
+\FloatBarrier
+\bibliographystyle{sn-basic}
+\bibliography{refs}
+\end{document}

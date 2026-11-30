@@ -1,0 +1,93 @@
+{
+ "best": 4,
+ "chosen": {
+  "n_estimators": 32,
+  "context": 50000
+ },
+ "scores": [
+  0.544778045405667,
+  0.5521719193687663,
+  0.552218727997893,
+  0.544778045405667,
+  0.5445717301515722,
+  0.544688319727336,
+  0.5449367374676426,
+  0.5655126274591349,
+  0.5657143506694924,
+  0.5654431708759272,
+  0.5523518362242539,
+  0.552068543345761,
+  0.5655950672626947
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "n_estimators": 16,
+   "context": 25000
+  },
+  {
+   "n_estimators": 8,
+   "context": 25000
+  },
+  {
+   "n_estimators": 8,
+   "context": 50000
+  },
+  {
+   "n_estimators": 32,
+   "context": 50000
+  },
+  {
+   "n_estimators": 16,
+   "context": 50000
+  },
+  {
+   "n_estimators": 4,
+   "context": 50000
+  },
+  {
+   "n_estimators": 16,
+   "context": 10000
+  },
+  {
+   "n_estimators": 4,
+   "context": 10000
+  },
+  {
+   "n_estimators": 32,
+   "context": 10000
+  },
+  {
+   "n_estimators": 4,
+   "context": 25000
+  },
+  {
+   "n_estimators": 32,
+   "context": 25000
+  },
+  {
+   "n_estimators": 8,
+   "context": 10000
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 90000,
+ "inner_folds": 5,
+ "secs": 479.85660791397095
+}

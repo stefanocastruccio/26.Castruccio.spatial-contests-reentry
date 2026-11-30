@@ -1,0 +1,239 @@
+[
+ {
+  "model": "CoordMLP",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 1.0136237940576662,
+  "candidates": {
+   "results_tuned/heatonsim": 1.0136237940576662
+  }
+ },
+ {
+  "model": "DeepKrigingCoordsOnly",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.905679219614387,
+  "candidates": {
+   "results_tuned/heatonsim": 0.905679219614387
+  }
+ },
+ {
+  "model": "DeepKrigingPaperCoordsOnly",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.9123317829531302,
+  "candidates": {
+   "results_tuned/heatonsim": 0.9123317829531302
+  }
+ },
+ {
+  "model": "DeepSpat",
+  "chosen": "results_dspilot/heatonsim",
+  "inner": 0.8865538088138691,
+  "candidates": {
+   "results_tuned_lr0.03/heatonsim": 0.8991120198781106,
+   "results_tuned_lr0.1/heatonsim": 0.8934188307686167,
+   "results_dspilot/heatonsim": 0.8865538088138691
+  }
+ },
+ {
+  "model": "Diffusion",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 1.0058062423583891,
+  "candidates": {
+   "results_tuned/heatonsim": 1.0058062423583891
+  }
+ },
+ {
+  "model": "FlowMatching",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 1.001567799524806,
+  "candidates": {
+   "results_tuned/heatonsim": 1.001567799524806
+  }
+ },
+ {
+  "model": "GCN",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 1.0842079401208344,
+  "candidates": {
+   "results_tuned/heatonsim": 1.0842079401208344
+  }
+ },
+ {
+  "model": "GCNLabel",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 1.0972654336627534,
+  "candidates": {
+   "results_tuned/heatonsim": 1.0972654336627534
+  }
+ },
+ {
+  "model": "GaussianProcess",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.8152127464376402,
+  "candidates": {
+   "results_tuned/heatonsim": 0.8152127464376402
+  }
+ },
+ {
+  "model": "GeoCLIPOnly",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 1.1635615095849934,
+  "candidates": {
+   "results_tuned/heatonsim": 1.1635615095849934
+  }
+ },
+ {
+  "model": "GradientBoosting",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.914017803858745,
+  "candidates": {
+   "results_tuned/heatonsim": 0.914017803858745
+  }
+ },
+ {
+  "model": "IDW",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.9332808145872751,
+  "candidates": {
+   "results_tuned/heatonsim": 0.9332808145872751
+  }
+ },
+ {
+  "model": "LinearTrend",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 2.2247857743497184,
+  "candidates": {
+   "results_tuned/heatonsim": 2.2247857743497184
+  }
+ },
+ {
+  "model": "NNGLS",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.8317340904804983,
+  "candidates": {
+   "results_tuned/heatonsim": 0.8317340904804983
+  }
+ },
+ {
+  "model": "NeuralProcess",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 1.2266392101345454,
+  "candidates": {
+   "results_tuned/heatonsim": 1.2266392101345454
+  }
+ },
+ {
+  "model": "OrdinaryKriging",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.825855328595474,
+  "candidates": {
+   "results_tuned/heatonsim": 0.825855328595474
+  }
+ },
+ {
+  "model": "RFResidualKriging",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.9268655678717093,
+  "candidates": {
+   "results_tuned/heatonsim": 0.9268655678717093
+  }
+ },
+ {
+  "model": "RFsp",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.8886454201509775,
+  "candidates": {
+   "results_tuned/heatonsim": 0.8886454201509775
+  }
+ },
+ {
+  "model": "RandomForest",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.9594966008885348,
+  "candidates": {
+   "results_tuned/heatonsim": 0.9594966008885348
+  }
+ },
+ {
+  "model": "RegressionKriging",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.829289016108069,
+  "candidates": {
+   "results_tuned/heatonsim": 0.829289016108069
+  }
+ },
+ {
+  "model": "SatCLIPMLP",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.890097518492633,
+  "candidates": {
+   "results_tuned/heatonsim": 0.890097518492633
+  }
+ },
+ {
+  "model": "TabICL",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.9258931351622378,
+  "candidates": {
+   "results_tuned/heatonsim": 0.9258931351622378,
+   "results_tuned_ctxrandom/heatonsim": 0.9382469766310606
+  }
+ },
+ {
+  "model": "TabPFN",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.856432704991929,
+  "candidates": {
+   "results_tuned/heatonsim": 0.856432704991929,
+   "results_tuned_ctxrandom/heatonsim": 0.9516124852340437
+  }
+ },
+ {
+  "model": "TabPFN35",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.8887503105296057,
+  "candidates": {
+   "results_tuned/heatonsim": 0.8887503105296057,
+   "results_tuned_ctxrandom/heatonsim": 0.904117378644378
+  }
+ },
+ {
+  "model": "TrendCoordMLP",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.9830943742527406,
+  "candidates": {
+   "results_tuned/heatonsim": 0.9830943742527406
+  }
+ },
+ {
+  "model": "TrendDeepKriging",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.8896973174554125,
+  "candidates": {
+   "results_tuned/heatonsim": 0.8896973174554125
+  }
+ },
+ {
+  "model": "TrendDeepKrigingPaper",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.8826628888199514,
+  "candidates": {
+   "results_tuned/heatonsim": 0.8826628888199514
+  }
+ },
+ {
+  "model": "UniversalKriging",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.8814608736794576,
+  "candidates": {
+   "results_tuned/heatonsim": 0.8814608736794576
+  }
+ },
+ {
+  "model": "VecchiaGP",
+  "chosen": "results_tuned/heatonsim",
+  "inner": 0.828914990558458,
+  "candidates": {
+   "results_tuned/heatonsim": 0.828914990558458
+  }
+ }
+]

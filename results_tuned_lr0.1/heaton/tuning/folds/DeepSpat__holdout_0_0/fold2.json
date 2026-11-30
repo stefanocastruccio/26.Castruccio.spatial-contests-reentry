@@ -1,0 +1,12 @@
+{
+ "dataset": "heaton",
+ "fold": 2,
+ "lr_scale": "0.1",
+ "score": null,
+ "error": "not completed: stopped by the 20-hour cap",
+ "host": "gpu-node",
+ "job": "<JOB>",
+ "secs": 72000.0,
+ "metric": "RMSE",
+ "inner": "spatial (cloud-mask folds)"
+}

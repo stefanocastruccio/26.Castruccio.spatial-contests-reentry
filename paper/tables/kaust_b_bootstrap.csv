@@ -1,0 +1,33 @@
+key,role,model,family,rmse,winner_rmse,rel_pct,lo_pct,hi_pct,mcse_lo,mcse_hi,paired_vs_kgp_pct,paired_lo_pct,paired_hi_pct,paired_mcse_lo,paired_mcse_hi
+kaust1b1,kgp,Gaussian process (ARD Matern),Kriging & GPs,0.302859,0.30038,0.825361,0.225937,1.47661,0.00968189,0.00689445,,,,,
+kaust1b1,other,TabPFN-3.5 (tabular foundation model),Foundation models,0.301063,0.30038,0.227669,-0.272004,0.702408,0.00739482,0.00390283,-0.592799,-0.91333,-0.395646,0.00479023,0.00111124
+kaust1b1,other_excl_nngls,TabPFN-3.5 (tabular foundation model),Foundation models,0.301063,0.30038,0.227669,-0.272004,0.702408,0.00739482,0.00390283,-0.592799,-0.91333,-0.395646,0.00479023,0.00111124
+kaust1b1,best,TabPFN-3.5 (tabular foundation model),Foundation models,0.301063,0.30038,0.227669,-0.272004,0.702408,0.00739482,0.00390283,,,,,
+kaust1b2,kgp,Universal kriging (KED),Kriging & GPs,0.037518,0.0371572,0.971171,-14.4249,16.3922,0.185053,0.260875,,,,,
+kaust1b2,other,"NN-GLS (network mean, NNGP errors)",Neural networks,0.0375222,0.0371572,0.982212,-14.4126,16.4102,0.185122,0.261382,0.0109354,0.00108221,0.021939,0.000139378,0.000184571
+kaust1b2,other_excl_nngls,TabPFN-3.5 (tabular foundation model),Foundation models,0.0395586,0.0371572,6.46289,-9.61223,22.4004,0.209881,0.271782,5.4389,5.01858,5.91774,0.00503593,0.00558496
+kaust1b2,best,Universal kriging (KED),Kriging & GPs,0.037518,0.0371572,0.971171,-14.4249,16.3922,0.185053,0.260875,,,,,
+kaust3b1z1f,kgp,Universal kriging (KED),Kriging & GPs,0.118549,0.117552,0.847878,0.240522,1.46219,0.00858743,0.00787611,,,,,
+kaust3b1z1f,other,"NN-GLS (network mean, NNGP errors)",Neural networks,0.118513,0.117552,0.817804,0.201737,1.44052,0.00842057,0.00950507,-0.0298215,-0.0930515,0.0328625,0.000826558,0.000733387
+kaust3b1z1f,other_excl_nngls,Neural process (local attentive),Neural networks,0.122059,0.117552,3.83369,3.17341,4.5019,0.00901564,0.00565862,2.96071,2.72984,3.19531,0.00254653,0.00351549
+kaust3b1z1f,best,"NN-GLS (network mean, NNGP errors)",Neural networks,0.118513,0.117552,0.817804,0.201737,1.44052,0.00842057,0.00950507,,,,,
+kaust3b1z2f,kgp,Ordinary kriging,Kriging & GPs,0.0067752,0.005573,21.5718,20.4994,22.6769,0.0144398,0.0156341,,,,,
+kaust3b1z2f,other,"NN-GLS (network mean, NNGP errors)",Neural networks,0.00672841,0.005573,20.7323,19.7586,21.7435,0.010886,0.0114767,-0.690558,-1.16592,-0.207746,0.00671221,0.00799161
+kaust3b1z2f,other_excl_nngls,TabPFN-3.5 (tabular foundation model),Foundation models,0.00910909,0.005573,63.4503,61.7663,65.1644,0.0202134,0.0226002,34.4475,32.7731,36.2649,0.0209941,0.0309053
+kaust3b1z2f,best,"NN-GLS (network mean, NNGP errors)",Neural networks,0.00672841,0.005573,20.7323,19.7586,21.7435,0.010886,0.0114767,,,,,
+kaust3b2z1f,kgp,Gaussian process (ARD Matern),Kriging & GPs,0.320678,0.320575,0.0320513,-0.527048,0.601036,0.00815009,0.00901816,,,,,
+kaust3b2z1f,other,TabPFN-3.5 (tabular foundation model),Foundation models,0.320936,0.320575,0.112553,-0.458737,0.694593,0.0103787,0.00781078,0.0804759,0.0290577,0.132255,0.000611596,0.000642705
+kaust3b2z1f,other_excl_nngls,TabPFN-3.5 (tabular foundation model),Foundation models,0.320936,0.320575,0.112553,-0.458737,0.694593,0.0103787,0.00781078,0.0804759,0.0290577,0.132255,0.000611596,0.000642705
+kaust3b2z1f,best,Gaussian process (ARD Matern),Kriging & GPs,0.320678,0.320575,0.0320513,-0.527048,0.601036,0.00815009,0.00901816,,,,,
+kaust3b2z2f,kgp,"Vecchia GP (Matern, full-data likelihood)",Kriging & GPs,0.659567,0.657893,0.254449,-0.276522,0.769762,0.0073302,0.00679601,,,,,
+kaust3b2z2f,other,TabPFN-3.5 (tabular foundation model),Foundation models,0.657785,0.657893,-0.0164561,-0.539439,0.496985,0.00769627,0.00582243,-0.270217,-0.351829,-0.188489,0.000769132,0.00116136
+kaust3b2z2f,other_excl_nngls,TabPFN-3.5 (tabular foundation model),Foundation models,0.657785,0.657893,-0.0164561,-0.539439,0.496985,0.00769627,0.00582243,-0.270217,-0.351829,-0.188489,0.000769132,0.00116136
+kaust3b2z2f,best,TabPFN-3.5 (tabular foundation model),Foundation models,0.657785,0.657893,-0.0164561,-0.539439,0.496985,0.00769627,0.00582243,,,,,
+kaust3b3z1f,kgp,Gaussian process (ARD Matern),Kriging & GPs,0.238197,0.237513,0.288072,-0.233349,0.8206,0.00790819,0.00867327,,,,,
+kaust3b3z1f,other,DeepKriging (RBF basis + covariates),Neural networks,0.237691,0.237513,0.0747828,-0.448304,0.607064,0.00556574,0.00939451,-0.212677,-0.299474,-0.123179,0.00104902,0.00109439
+kaust3b3z1f,other_excl_nngls,DeepKriging (RBF basis + covariates),Neural networks,0.237691,0.237513,0.0747828,-0.448304,0.607064,0.00556574,0.00939451,-0.212677,-0.299474,-0.123179,0.00104902,0.00109439
+kaust3b3z1f,best,DeepKriging (RBF basis + covariates),Neural networks,0.237691,0.237513,0.0747828,-0.448304,0.607064,0.00556574,0.00939451,,,,,
+kaust3b3z2f,kgp,Gaussian process (ARD Matern),Kriging & GPs,0.521974,0.520832,0.219269,-0.420426,0.857506,0.00739609,0.0109704,,,,,
+kaust3b3z2f,other,TabPFN-3.5 (tabular foundation model),Foundation models,0.519933,0.520832,-0.172691,-0.807316,0.462729,0.0105847,0.0105876,-0.391102,-0.46759,-0.313293,0.000947715,0.00103412
+kaust3b3z2f,other_excl_nngls,TabPFN-3.5 (tabular foundation model),Foundation models,0.519933,0.520832,-0.172691,-0.807316,0.462729,0.0105847,0.0105876,-0.391102,-0.46759,-0.313293,0.000947715,0.00103412
+kaust3b3z2f,best,TabPFN-3.5 (tabular foundation model),Foundation models,0.519933,0.520832,-0.172691,-0.807316,0.462729,0.0105847,0.0105876,,,,,

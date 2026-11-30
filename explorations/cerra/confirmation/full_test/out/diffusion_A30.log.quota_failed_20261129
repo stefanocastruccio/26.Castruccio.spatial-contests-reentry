@@ -1,0 +1,21 @@
+A30: device cuda; S 1.0477; train days 10957; steps 205500; params 5.1M
+step 17125 loss 0.0872 val {'sparse2': 8.2278470993042, 'sparse05': 9.642583847045898} mean 8.935 1248s
+step 34250 loss 0.0743 val {'sparse2': 7.62261438369751, 'sparse05': 8.997014999389648} mean 8.310 2498s
+step 51375 loss 0.0712 val {'sparse2': 7.420654773712158, 'sparse05': 8.944852828979492} mean 8.183 3747s
+step 68500 loss 0.0698 val {'sparse2': 7.388970375061035, 'sparse05': 8.889203071594238} mean 8.139 4999s
+step 85625 loss 0.0690 val {'sparse2': 7.233118534088135, 'sparse05': 8.942960739135742} mean 8.088 6251s
+step 102750 loss 0.0681 val {'sparse2': 7.286247253417969, 'sparse05': 8.63220500946045} mean 7.959 7502s
+step 119875 loss 0.0674 val {'sparse2': 7.271643161773682, 'sparse05': 8.716912269592285} mean 7.994 8754s
+step 137000 loss 0.0668 val {'sparse2': 7.192221641540527, 'sparse05': 8.66860294342041} mean 7.930 10005s
+step 154125 loss 0.0664 val {'sparse2': 7.1529316902160645, 'sparse05': 8.528558731079102} mean 7.841 11256s
+step 171250 loss 0.0659 val {'sparse2': 7.143011093139648, 'sparse05': 8.529906272888184} mean 7.836 12507s
+Traceback (most recent call last):
+  File "<REPO>/full_test/diffusion_scale.py", line 173, in <module>
+    if vm < best or not os.path.exists(CK): best = min(best, vm); torch.save(ema.state_dict(), CK)
+                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CONDA_ENV>/lib/python3.12/site-packages/torch/serialization.py", line 1003, in save
+    with _open_zipfile_writer(f) as opened_zipfile:
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<CONDA_ENV>/lib/python3.12/site-packages/torch/serialization.py", line 835, in __exit__
+    self.file_like.write_end_of_file()
+RuntimeError: basic_ios::clear: iostream error

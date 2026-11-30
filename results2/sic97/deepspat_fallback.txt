@@ -1,0 +1,3 @@
+# DeepSpat per-fold learning-rate record. Columns: fold, lr_scale used (or 'failed').
+# All 1 folds fitted at lr x1 on the first attempt (run before the fallback existed; no fold errored).
+holdout_0_0	1

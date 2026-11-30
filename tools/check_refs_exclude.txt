@@ -1,0 +1,2 @@
+# Records copied as they were written: they name files of the development stages, not in this repository
+explorations/cerra/confirmation/

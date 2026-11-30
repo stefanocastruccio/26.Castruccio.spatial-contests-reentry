@@ -1,0 +1,155 @@
+{
+ "best": 3,
+ "chosen": {
+  "min_leaf": 1,
+  "max_feat": 1.0,
+  "tree_mult": 0.5
+ },
+ "scores": [
+  0.5262134206591953,
+  0.5262134206591953,
+  0.8019725758993357,
+  0.3983324018464841,
+  0.8411050346695884,
+  0.48352219337900976,
+  0.7913541253493934,
+  0.4730694210389662,
+  0.8019725758993357,
+  0.48352219337900976,
+  0.4730694210389662,
+  0.47401511838568144,
+  1.0438129813577266,
+  0.5262134206591953,
+  0.840305542610395,
+  0.4218394337491757,
+  1.0430057095265366,
+  0.5339826304854979,
+  0.5270803173772489,
+  0.6688860857662269
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "min_leaf": 2,
+   "max_feat": 0.75,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 10,
+   "max_feat": 0.75,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 1.0,
+   "tree_mult": 0.5
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 1.0,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.5,
+   "tree_mult": 0.5
+  },
+  {
+   "min_leaf": 10,
+   "max_feat": 0.5,
+   "tree_mult": 0.5
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.75,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 10,
+   "max_feat": 0.2,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.2,
+   "tree_mult": 0.5
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.2,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.75,
+   "tree_mult": 2.0
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.5,
+   "tree_mult": 2.0
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 0.5,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 1.0,
+   "tree_mult": 2.0
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 1.0,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.2,
+   "tree_mult": 0.5
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 0.2,
+   "tree_mult": 0.5
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 1.0,
+   "tree_mult": 1.0
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 0.5,
+   "tree_mult": 1.0
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 90000,
+ "inner_folds": 5,
+ "secs": 25.09578275680542
+}

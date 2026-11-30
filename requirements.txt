@@ -1,0 +1,18 @@
+# Python 3.12 (the study used 3.12.16). Direct dependencies, at the versions used for the paper's runs.
+# Full environment: environment/pip_freeze_cpu.txt; deepspat (R, TensorFlow): environment/deepspat.txt; GPU runs of the
+# graph networks: cluster/gcn_gpu/pip_freeze.txt.
+numpy==2.5.4
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+lightgbm==4.7.0
+torch==2.15.0
+einops==0.8.2
+matplotlib==3.11.2
+pyproj==3.8.0
+PyYAML==6.0.3
+huggingface_hub==1.33.0
+tabpfn==9.2.0
+tabicl==2.2.0
+geoclip==1.3.0

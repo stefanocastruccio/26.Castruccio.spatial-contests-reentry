@@ -1,0 +1,175 @@
+{
+ "best": 5,
+ "chosen": {
+  "min_leaf": 20,
+  "max_feat": 0.5,
+  "tree_mult": 2.0,
+  "vmodel": "exp"
+ },
+ "scores": [
+  0.5495008335915934,
+  0.5289787433987586,
+  0.5668653411595894,
+  0.5288070786006464,
+  0.568492684977218,
+  0.5287000385498637,
+  0.5599750610808236,
+  0.549164685742317,
+  0.5454684740706831,
+  0.5288070798875462,
+  0.5289787428402136,
+  0.5454684750687733,
+  0.5491646868864388,
+  0.5368606239307093,
+  0.5589979510410633,
+  0.5288070786006464,
+  0.5322960541436506,
+  0.5322960550392909,
+  0.5386464796391731,
+  0.5288070791944195
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "min_leaf": 20,
+   "max_feat": 0.33,
+   "tree_mult": 0.5,
+   "vmodel": "exp"
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 1.0,
+   "tree_mult": 2.0,
+   "vmodel": "exp"
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.75,
+   "tree_mult": 1.0,
+   "vmodel": "gau"
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 1.0,
+   "tree_mult": 0.5,
+   "vmodel": "exp"
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.5,
+   "tree_mult": 2.0,
+   "vmodel": "exp"
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 1.0,
+   "tree_mult": 1.0,
+   "vmodel": "gau"
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 0.33,
+   "tree_mult": 2.0,
+   "vmodel": "mat"
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 1.0,
+   "tree_mult": 2.0,
+   "vmodel": "gau"
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.33,
+   "tree_mult": 1.0,
+   "vmodel": "exp"
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.33,
+   "tree_mult": 0.5,
+   "vmodel": "sph"
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 1.0,
+   "tree_mult": 2.0,
+   "vmodel": "sph"
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 0.75,
+   "tree_mult": 2.0,
+   "vmodel": "sph"
+  },
+  {
+   "min_leaf": 10,
+   "max_feat": 1.0,
+   "tree_mult": 2.0,
+   "vmodel": "sph"
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.75,
+   "tree_mult": 1.0,
+   "vmodel": "mat"
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.2,
+   "tree_mult": 1.0,
+   "vmodel": "gau"
+  },
+  {
+   "min_leaf": 10,
+   "max_feat": 0.5,
+   "tree_mult": 1.0,
+   "vmodel": "mat"
+  },
+  {
+   "min_leaf": 10,
+   "max_feat": 0.33,
+   "tree_mult": 1.0,
+   "vmodel": "sph"
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 0.75,
+   "tree_mult": 0.5,
+   "vmodel": "sph"
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.75,
+   "tree_mult": 1.0,
+   "vmodel": "sph"
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 90000,
+ "inner_folds": 5,
+ "secs": 31.301422834396362
+}

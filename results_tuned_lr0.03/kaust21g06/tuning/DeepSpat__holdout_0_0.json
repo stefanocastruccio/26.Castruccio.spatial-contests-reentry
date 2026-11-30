@@ -1,0 +1,18 @@
+{
+ "best": 0,
+ "chosen": {},
+ "scores": [
+  0.15599584701188823
+ ],
+ "errors": [
+  ""
+ ],
+ "configs": [
+  {}
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 90000,
+ "inner_folds": 5,
+ "secs": 33708.698158741
+}

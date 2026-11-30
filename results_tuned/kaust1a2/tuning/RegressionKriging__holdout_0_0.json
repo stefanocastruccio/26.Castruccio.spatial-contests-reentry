@@ -1,0 +1,170 @@
+{
+ "best": 0,
+ "chosen": {},
+ "scores": [
+  0.07792161010090147,
+  0.09562401517086205,
+  0.09251663268656626,
+  0.07827512607662744,
+  0.07792200685288256,
+  0.07792200685288256,
+  0.09251663268656626,
+  0.07792185473411646,
+  0.07792161010090147,
+  0.11971682763616467,
+  0.07827512607662744,
+  0.07792161010090147,
+  0.07793749463459579,
+  0.0779223119023206,
+  0.12213740109358595,
+  0.07827401498664327,
+  0.14395654357302404,
+  0.07793682929382353,
+  0.09538650629175346,
+  0.0779223119023206
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "vmodel": "mat",
+   "n_lags": 15,
+   "cutoff_frac": 0.5,
+   "nmax": 128
+  },
+  {
+   "vmodel": "mat",
+   "n_lags": 15,
+   "cutoff_frac": 0.25,
+   "nmax": 32
+  },
+  {
+   "vmodel": "exp",
+   "n_lags": 15,
+   "cutoff_frac": 0.5,
+   "nmax": 16
+  },
+  {
+   "vmodel": "exp",
+   "n_lags": 30,
+   "cutoff_frac": 0.25,
+   "nmax": 64
+  },
+  {
+   "vmodel": "exp",
+   "n_lags": 30,
+   "cutoff_frac": 0.5,
+   "nmax": 64
+  },
+  {
+   "vmodel": "mat",
+   "n_lags": 10,
+   "cutoff_frac": 0.3333333333333333,
+   "nmax": 32
+  },
+  {
+   "vmodel": "sph",
+   "n_lags": 30,
+   "cutoff_frac": 0.7,
+   "nmax": 128
+  },
+  {
+   "vmodel": "sph",
+   "n_lags": 15,
+   "cutoff_frac": 0.5,
+   "nmax": 64
+  },
+  {
+   "vmodel": "gau",
+   "n_lags": 10,
+   "cutoff_frac": 0.3333333333333333,
+   "nmax": 32
+  },
+  {
+   "vmodel": "exp",
+   "n_lags": 10,
+   "cutoff_frac": 0.25,
+   "nmax": 16
+  },
+  {
+   "vmodel": "sph",
+   "n_lags": 30,
+   "cutoff_frac": 0.7,
+   "nmax": 64
+  },
+  {
+   "vmodel": "exp",
+   "n_lags": 15,
+   "cutoff_frac": 0.7,
+   "nmax": 32
+  },
+  {
+   "vmodel": "exp",
+   "n_lags": 10,
+   "cutoff_frac": 0.25,
+   "nmax": 128
+  },
+  {
+   "vmodel": "gau",
+   "n_lags": 30,
+   "cutoff_frac": 0.3333333333333333,
+   "nmax": 64
+  },
+  {
+   "vmodel": "sph",
+   "n_lags": 30,
+   "cutoff_frac": 0.5,
+   "nmax": 16
+  },
+  {
+   "vmodel": "gau",
+   "n_lags": 30,
+   "cutoff_frac": 0.7,
+   "nmax": 128
+  },
+  {
+   "vmodel": "sph",
+   "n_lags": 10,
+   "cutoff_frac": 0.3333333333333333,
+   "nmax": 32
+  },
+  {
+   "vmodel": "mat",
+   "n_lags": 30,
+   "cutoff_frac": 0.3333333333333333,
+   "nmax": 64
+  },
+  {
+   "vmodel": "exp",
+   "n_lags": 30,
+   "cutoff_frac": 0.7,
+   "nmax": 128
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 90000,
+ "inner_folds": 5,
+ "secs": 4.174654960632324
+}

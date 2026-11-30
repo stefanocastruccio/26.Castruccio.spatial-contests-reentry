@@ -1,0 +1,175 @@
+{
+ "best": 18,
+ "chosen": {
+  "min_leaf": 20,
+  "max_feat": 0.33,
+  "tree_mult": 2.0,
+  "n_ref": 100
+ },
+ "scores": [
+  0.552344924254451,
+  0.5335157473616982,
+  0.5565276403566662,
+  0.5564612407049327,
+  0.553085124900792,
+  0.5445056234849023,
+  0.5536062542352633,
+  0.5453216642511343,
+  0.5566366466819783,
+  0.5323071808056461,
+  0.543827257674064,
+  0.5321663576115675,
+  0.5385285031540938,
+  0.5510013603896441,
+  0.5446858155583831,
+  0.551903580386711,
+  0.5446693735275236,
+  0.5539832595649063,
+  0.5318583034260409,
+  0.5589839068644525
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "min_leaf": 20,
+   "max_feat": 1.0,
+   "tree_mult": 2.0,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.33,
+   "tree_mult": 0.5,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.2,
+   "tree_mult": 2.0,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.75,
+   "tree_mult": 2.0,
+   "n_ref": 200
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 0.33,
+   "tree_mult": 1.0,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.75,
+   "tree_mult": 2.0,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 0.33,
+   "tree_mult": 0.5,
+   "n_ref": 50
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.75,
+   "tree_mult": 0.5,
+   "n_ref": 50
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.33,
+   "tree_mult": 0.5,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 0.33,
+   "tree_mult": 2.0,
+   "n_ref": 200
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.5,
+   "tree_mult": 2.0,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 10,
+   "max_feat": 0.75,
+   "tree_mult": 0.5,
+   "n_ref": 200
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 0.5,
+   "tree_mult": 1.0,
+   "n_ref": 200
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 0.33,
+   "tree_mult": 1.0,
+   "n_ref": 50
+  },
+  {
+   "min_leaf": 2,
+   "max_feat": 0.5,
+   "tree_mult": 0.5,
+   "n_ref": 200
+  },
+  {
+   "min_leaf": 5,
+   "max_feat": 0.2,
+   "tree_mult": 1.0,
+   "n_ref": 50
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.75,
+   "tree_mult": 1.0,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 20,
+   "max_feat": 0.33,
+   "tree_mult": 2.0,
+   "n_ref": 100
+  },
+  {
+   "min_leaf": 1,
+   "max_feat": 0.2,
+   "tree_mult": 2.0,
+   "n_ref": 50
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 90000,
+ "inner_folds": 5,
+ "secs": 869.5448541641235
+}

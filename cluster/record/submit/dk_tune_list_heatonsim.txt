@@ -1,0 +1,2 @@
+heatonsim DeepKrigingCoordsOnly todo
+heatonsim TrendDeepKriging todo

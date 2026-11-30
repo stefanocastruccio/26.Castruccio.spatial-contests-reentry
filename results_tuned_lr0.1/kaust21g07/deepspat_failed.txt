@@ -1,0 +1,6 @@
+deepspat learning-rate run x0.1 on kaust21g07 (blind choice, inner CV of the default configuration): FAILED
+job <JOB> (2026-11-20T12:10:43Z - 2026-11-20T12:54:22Z, rc=1)
+inner fold 1 of 5: deepspat fit failed -> inner score Infinity (tuning/partial/DeepSpat__holdout_0_0/0.json); folds 2-5 not run
+refit on all training points: deepspat fit failed again -> no record, no cache
+error (both fits): tensorflow InvalidArgumentError: Input is not invertible [Op:MatrixInverse] (stage "Measurement-error variance and cov. fn. parameters", after the 150 weight steps)
+reported as failed; no full deepspat tuning on this key

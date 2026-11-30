@@ -1,0 +1,13 @@
+DeepSpat (deepspat 0.3.5, deepspat_nn_GP, family exp_nonstat, REML, m = 25, nsteps = 150, AWU(50,1)+AWU(50,2)+RBF_block(1)+LFT())
+FAILED TO FIT on kaust3a1z2 (n_train = 45000). Recorded as a failure; no nugget patch.
+
+Error (both attempts, GPU, float32):
+  tensorflow.python.framework.errors_impl.InvalidArgumentError: MatrixInverse: Input is not invertible.
+  Raised in the measurement-error-variance / covariance-parameter stage of the REML fit, after the warping stage.
+
+Learning rates tried (init_learn_rates() scaled by):
+  x0.1  -- job <JOB> (the large-dataset default; works on heaton and kaust3a1z1, kaust3a2z1, kaust3a2z2)
+  x0.03 -- job <JOB> (DS_LR_SCALE=0.03)
+The data have no duplicate locations and moderate variance; the restricted likelihood grows without bound as the
+measurement-error variance is driven towards 0 (near noise-free field), so the m x m neighbour covariance becomes singular.
+Logs: cluster_logs/ds_kaust3a1z2.o1713112, cluster_logs/ds_kaust3a1z2.o1713307 (CRC). Date: 2026-11-09.

@@ -1,0 +1,1748 @@
+{
+ "sparse2": {
+  "A3": {
+   "rmse_ref": "skarchive_A3",
+   "rmse_ref_val": {
+    "rk": 6.9038869748697325,
+    "skarchive_A3": 5.2718682395969765,
+    "cgsk_A3": 5.763406839226556
+   },
+   "global_linear_ref": "skarchive_A3",
+   "prob_ref": "cgsk_A3",
+   "prob_ref_val": {
+    "logsk_A3": 2.1764792004300584,
+    "cgsk_A3": 1.9673444904268262
+   },
+   "RMSE": {
+    "rk": {
+     "score": 5.838323801975297,
+     "ratio": 1.1530170921777056,
+     "paired": "1.153 [1.144, 1.162] ref better",
+     "days": "1.153 [1.141, 1.166] ref better"
+    },
+    "skarchive_A3": {
+     "score": 5.063518868526436,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "eof_A3": {
+     "score": 5.1323639958701675,
+     "ratio": 1.013596301135887,
+     "paired": "1.014 [1.012, 1.015] ref better",
+     "days": "1.014 [1.012, 1.015] ref better"
+    },
+    "cgsk_A3": {
+     "score": 5.186434728231097,
+     "ratio": 1.0242747904957312,
+     "paired": "1.024 [1.019, 1.030] ref better",
+     "days": "1.024 [1.018, 1.030] ref better"
+    },
+    "logsk_A3": null,
+    "tabicl_arch_A3": {
+     "score": 5.187084345631893,
+     "ratio": 1.024403084162184,
+     "paired": "1.024 [1.019, 1.030] ref better",
+     "days": "1.024 [1.018, 1.032] ref better"
+    },
+    "tabicl_archsk_A3": {
+     "score": 5.123806854321339,
+     "ratio": 1.011906341688512,
+     "paired": "1.012 [1.006, 1.018] ref better",
+     "days": "1.012 [1.005, 1.019] ref better"
+    },
+    "diffusion_A3": {
+     "score": 5.148510049710835,
+     "ratio": 1.0167850033526453,
+     "paired": "1.017 [1.012, 1.022] ref better",
+     "days": "1.017 [1.011, 1.023] ref better"
+    }
+   },
+   "RMSE_vs_global_linear": {
+    "tabicl_arch_A3": {
+     "score": 5.187084345631893,
+     "ratio": 1.024403084162184,
+     "paired": "1.024 [1.019, 1.030] ref better",
+     "days": "1.024 [1.018, 1.032] ref better"
+    },
+    "tabicl_archsk_A3": {
+     "score": 5.123806854321339,
+     "ratio": 1.011906341688512,
+     "paired": "1.012 [1.006, 1.018] ref better",
+     "days": "1.012 [1.005, 1.019] ref better"
+    },
+    "diffusion_A3": {
+     "score": 5.148510049710835,
+     "ratio": 1.0167850033526453,
+     "paired": "1.017 [1.012, 1.022] ref better",
+     "days": "1.017 [1.011, 1.023] ref better"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 2.403375598444288,
+     "ratio": 1.241910118892341,
+     "paired": "1.242 [1.234, 1.250] ref better",
+     "days": "1.242 [1.232, 1.252] ref better"
+    },
+    "skarchive_A3": {
+     "score": 2.151118864999818,
+     "ratio": 1.1115600437620938,
+     "paired": "1.112 [1.107, 1.117] ref better",
+     "days": "1.112 [1.104, 1.119] ref better"
+    },
+    "eof_A3": null,
+    "cgsk_A3": {
+     "score": 1.9352250713504595,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A3": {
+     "score": 2.130306606794385,
+     "ratio": 1.1008056056796491,
+     "paired": "1.101 [1.096, 1.106] ref better",
+     "days": "1.101 [1.093, 1.108] ref better"
+    },
+    "tabicl_arch_A3": {
+     "score": 1.9051676156798434,
+     "ratio": 0.9844682377695525,
+     "paired": "0.984 [0.981, 0.989] beats ref",
+     "days": "0.984 [0.979, 0.990] beats ref"
+    },
+    "tabicl_archsk_A3": {
+     "score": 1.8930126031869123,
+     "ratio": 0.9781873081387428,
+     "paired": "0.978 [0.974, 0.982] beats ref",
+     "days": "0.978 [0.973, 0.983] beats ref"
+    },
+    "diffusion_A3": {
+     "score": 1.8735716400346003,
+     "ratio": 0.9681414672491632,
+     "paired": "0.968 [0.964, 0.973] beats ref",
+     "days": "0.968 [0.962, 0.974] beats ref"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.07767066783246547,
+     "ratio": 1.1649055223489388,
+     "paired": "1.165 [1.157, 1.173] ref better",
+     "days": "1.165 [1.154, 1.176] ref better"
+    },
+    "skarchive_A3": {
+     "score": 0.067868558711605,
+     "ratio": 1.017893382963362,
+     "paired": "1.018 [1.012, 1.024] ref better",
+     "days": "1.018 [1.009, 1.027] ref better"
+    },
+    "eof_A3": null,
+    "cgsk_A3": {
+     "score": 0.06667550830718767,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A3": {
+     "score": 0.06740439141713675,
+     "ratio": 1.0109317968239697,
+     "paired": "1.011 [1.007, 1.015] ref better",
+     "days": "1.011 [1.006, 1.016] ref better"
+    },
+    "tabicl_arch_A3": {
+     "score": 0.06332036493603647,
+     "ratio": 0.9496795231662372,
+     "paired": "0.950 [0.945, 0.954] beats ref",
+     "days": "0.950 [0.944, 0.956] beats ref"
+    },
+    "tabicl_archsk_A3": {
+     "score": 0.06253196105676066,
+     "ratio": 0.9378550331954449,
+     "paired": "0.938 [0.933, 0.942] beats ref",
+     "days": "0.938 [0.932, 0.944] beats ref"
+    },
+    "diffusion_A3": {
+     "score": 0.06407095991667784,
+     "ratio": 0.9609369548633938,
+     "paired": "0.961 [0.956, 0.966] beats ref",
+     "days": "0.961 [0.954, 0.968] beats ref"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.028976686097642902,
+     "ratio": 1.1131583105594025,
+     "paired": "1.113 [1.101, 1.126] ref better",
+     "days": "1.113 [1.099, 1.128] ref better"
+    },
+    "skarchive_A3": {
+     "score": 0.025502935203222304,
+     "ratio": 0.9797119025088977,
+     "paired": "0.980 [0.972, 0.988] beats ref",
+     "days": "0.980 [0.969, 0.990] beats ref"
+    },
+    "eof_A3": null,
+    "cgsk_A3": {
+     "score": 0.02603105580111158,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A3": {
+     "score": 0.027604442979221665,
+     "ratio": 1.0604426954531325,
+     "paired": "1.060 [1.055, 1.065] ref better",
+     "days": "1.060 [1.055, 1.066] ref better"
+    },
+    "tabicl_arch_A3": {
+     "score": 0.024236346151969068,
+     "ratio": 0.9310550573570714,
+     "paired": "0.931 [0.923, 0.939] beats ref",
+     "days": "0.931 [0.922, 0.941] beats ref"
+    },
+    "tabicl_archsk_A3": {
+     "score": 0.02393100298106929,
+     "ratio": 0.9193251001385578,
+     "paired": "0.919 [0.912, 0.927] beats ref",
+     "days": "0.919 [0.910, 0.929] beats ref"
+    },
+    "diffusion_A3": {
+     "score": 0.02457753220053704,
+     "ratio": 0.9441619421171357,
+     "paired": "0.944 [0.936, 0.952] beats ref",
+     "days": "0.944 [0.935, 0.954] beats ref"
+    }
+   }
+  },
+  "A10": {
+   "rmse_ref": "skarchive_A10",
+   "rmse_ref_val": {
+    "rk": 6.9038869748697325,
+    "skarchive_A10": 4.843654651212761,
+    "cgsk_A10": 5.558887917073366
+   },
+   "global_linear_ref": "skarchive_A10",
+   "prob_ref": "cgsk_A10",
+   "prob_ref_val": {
+    "logsk_A10": 1.9817713625749434,
+    "cgsk_A10": 1.8650092847948034
+   },
+   "RMSE": {
+    "rk": {
+     "score": 5.838323801975297,
+     "ratio": 1.2359061408072234,
+     "paired": "1.236 [1.226, 1.246] ref better",
+     "days": "1.236 [1.223, 1.250] ref better"
+    },
+    "skarchive_A10": {
+     "score": 4.72392167107612,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "eof_A10": {
+     "score": 4.761104903711703,
+     "ratio": 1.0078712635866194,
+     "paired": "1.008 [1.007, 1.009] ref better",
+     "days": "1.008 [1.007, 1.009] ref better"
+    },
+    "cgsk_A10": {
+     "score": 4.8760250666715965,
+     "ratio": 1.03219854311446,
+     "paired": "1.032 [1.027, 1.037] ref better",
+     "days": "1.032 [1.026, 1.038] ref better"
+    },
+    "logsk_A10": null,
+    "tabicl_arch_A10": {
+     "score": 5.107132549256927,
+     "ratio": 1.0811213446927266,
+     "paired": "1.081 [1.075, 1.088] ref better",
+     "days": "1.081 [1.074, 1.089] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 4.940745270474875,
+     "ratio": 1.0458990674477806,
+     "paired": "1.046 [1.041, 1.051] ref better",
+     "days": "1.046 [1.040, 1.052] ref better"
+    },
+    "diffusion_A10": {
+     "score": 4.612756897652035,
+     "ratio": 0.9764676933352365,
+     "paired": "0.976 [0.971, 0.982] beats ref",
+     "days": "0.976 [0.970, 0.983] beats ref"
+    }
+   },
+   "RMSE_vs_global_linear": {
+    "tabicl_arch_A10": {
+     "score": 5.107132549256927,
+     "ratio": 1.0811213446927266,
+     "paired": "1.081 [1.075, 1.088] ref better",
+     "days": "1.081 [1.074, 1.089] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 4.940745270474875,
+     "ratio": 1.0458990674477806,
+     "paired": "1.046 [1.041, 1.051] ref better",
+     "days": "1.046 [1.040, 1.052] ref better"
+    },
+    "diffusion_A10": {
+     "score": 4.612756897652035,
+     "ratio": 0.9764676933352365,
+     "paired": "0.976 [0.971, 0.982] beats ref",
+     "days": "0.976 [0.970, 0.983] beats ref"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 2.403375598444288,
+     "ratio": 1.3196270487080917,
+     "paired": "1.320 [1.312, 1.327] ref better",
+     "days": "1.320 [1.309, 1.330] ref better"
+    },
+    "skarchive_A10": {
+     "score": 1.9623248395886084,
+     "ratio": 1.0774582792423744,
+     "paired": "1.077 [1.073, 1.082] ref better",
+     "days": "1.077 [1.070, 1.085] ref better"
+    },
+    "eof_A10": null,
+    "cgsk_A10": {
+     "score": 1.8212536646601636,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A10": {
+     "score": 1.9607699991190706,
+     "ratio": 1.0766045593571614,
+     "paired": "1.077 [1.072, 1.081] ref better",
+     "days": "1.077 [1.070, 1.083] ref better"
+    },
+    "tabicl_arch_A10": {
+     "score": 1.8745590711824422,
+     "ratio": 1.0292685239605133,
+     "paired": "1.029 [1.025, 1.033] ref better",
+     "days": "1.029 [1.024, 1.035] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 1.823963175865038,
+     "ratio": 1.0014877176405736,
+     "paired": "1.001 [0.998, 1.005] not separated",
+     "days": "1.001 [0.996, 1.007] not separated"
+    },
+    "diffusion_A10": {
+     "score": 1.645205768644532,
+     "ratio": 0.9033369708834704,
+     "paired": "0.903 [0.899, 0.907] beats ref",
+     "days": "0.903 [0.898, 0.909] beats ref"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.07767066783246547,
+     "ratio": 1.234061896992984,
+     "paired": "1.234 [1.226, 1.243] ref better",
+     "days": "1.234 [1.222, 1.246] ref better"
+    },
+    "skarchive_A10": {
+     "score": 0.06176835750905103,
+     "ratio": 0.9813997815260028,
+     "paired": "0.981 [0.976, 0.987] beats ref",
+     "days": "0.981 [0.973, 0.991] beats ref"
+    },
+    "eof_A10": null,
+    "cgsk_A10": {
+     "score": 0.06293903735438568,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A10": {
+     "score": 0.06265795477119444,
+     "ratio": 0.9955340501697132,
+     "paired": "0.996 [0.992, 0.999] beats ref",
+     "days": "0.996 [0.990, 1.001] not separated"
+    },
+    "tabicl_arch_A10": {
+     "score": 0.06227389556226808,
+     "ratio": 0.9894319675025781,
+     "paired": "0.989 [0.985, 0.994] beats ref",
+     "days": "0.989 [0.983, 0.996] beats ref"
+    },
+    "tabicl_archsk_A10": {
+     "score": 0.06021883496551594,
+     "ratio": 0.9567803623440676,
+     "paired": "0.957 [0.952, 0.961] beats ref",
+     "days": "0.957 [0.950, 0.963] beats ref"
+    },
+    "diffusion_A10": {
+     "score": 0.05610654779206975,
+     "ratio": 0.891442738092024,
+     "paired": "0.891 [0.887, 0.896] beats ref",
+     "days": "0.891 [0.885, 0.898] beats ref"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.028976686097642902,
+     "ratio": 1.1823200518238626,
+     "paired": "1.182 [1.170, 1.195] ref better",
+     "days": "1.182 [1.168, 1.197] ref better"
+    },
+    "skarchive_A10": {
+     "score": 0.023476441250586497,
+     "ratio": 0.9578965359427746,
+     "paired": "0.958 [0.950, 0.966] beats ref",
+     "days": "0.958 [0.947, 0.969] beats ref"
+    },
+    "eof_A10": null,
+    "cgsk_A10": {
+     "score": 0.02450832670303027,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A10": {
+     "score": 0.025213920737782423,
+     "ratio": 1.0287899718043547,
+     "paired": "1.029 [1.024, 1.034] ref better",
+     "days": "1.029 [1.023, 1.034] ref better"
+    },
+    "tabicl_arch_A10": {
+     "score": 0.023814572010589154,
+     "ratio": 0.9716931024770721,
+     "paired": "0.972 [0.964, 0.979] beats ref",
+     "days": "0.972 [0.962, 0.981] beats ref"
+    },
+    "tabicl_archsk_A10": {
+     "score": 0.022971636556494326,
+     "ratio": 0.937299263015539,
+     "paired": "0.937 [0.930, 0.944] beats ref",
+     "days": "0.937 [0.928, 0.947] beats ref"
+    },
+    "diffusion_A10": {
+     "score": 0.02142233789300204,
+     "ratio": 0.8740840675325798,
+     "paired": "0.874 [0.867, 0.881] beats ref",
+     "days": "0.874 [0.866, 0.883] beats ref"
+    }
+   }
+  },
+  "A30": {
+   "rmse_ref": "skarchive_A30",
+   "rmse_ref_val": {
+    "rk": 6.9038869748697325,
+    "skarchive_A30": 4.732462557036594,
+    "cgsk_A30": 5.517432967557823
+   },
+   "global_linear_ref": "skarchive_A30",
+   "prob_ref": "cgsk_A30",
+   "prob_ref_val": {
+    "logsk_A30": 1.9508642045030826,
+    "cgsk_A30": 1.8411266358176694
+   },
+   "RMSE": {
+    "rk": {
+     "score": 5.838323801975297,
+     "ratio": 1.282451976885011,
+     "paired": "1.282 [1.273, 1.293] ref better",
+     "days": "1.282 [1.268, 1.298] ref better"
+    },
+    "skarchive_A30": {
+     "score": 4.552469727682272,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "eof_A30": {
+     "score": 4.586384984846258,
+     "ratio": 1.0074498589101553,
+     "paired": "1.007 [1.006, 1.009] ref better",
+     "days": "1.007 [1.006, 1.009] ref better"
+    },
+    "cgsk_A30": {
+     "score": 4.652069409179764,
+     "ratio": 1.0218781644811068,
+     "paired": "1.022 [1.017, 1.027] ref better",
+     "days": "1.022 [1.016, 1.028] ref better"
+    },
+    "logsk_A30": null,
+    "tabicl_arch_A30": {
+     "score": 5.050443029915876,
+     "ratio": 1.109385307760658,
+     "paired": "1.109 [1.103, 1.116] ref better",
+     "days": "1.109 [1.103, 1.116] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 4.8397633594262395,
+     "ratio": 1.0631072031071436,
+     "paired": "1.063 [1.058, 1.069] ref better",
+     "days": "1.063 [1.056, 1.070] ref better"
+    },
+    "diffusion_A30": {
+     "score": 4.354955915022398,
+     "ratio": 0.9566139206903784,
+     "paired": "0.957 [0.952, 0.962] beats ref",
+     "days": "0.957 [0.951, 0.963] beats ref"
+    }
+   },
+   "RMSE_vs_global_linear": {
+    "tabicl_arch_A30": {
+     "score": 5.050443029915876,
+     "ratio": 1.109385307760658,
+     "paired": "1.109 [1.103, 1.116] ref better",
+     "days": "1.109 [1.103, 1.116] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 4.8397633594262395,
+     "ratio": 1.0631072031071436,
+     "paired": "1.063 [1.058, 1.069] ref better",
+     "days": "1.063 [1.056, 1.070] ref better"
+    },
+    "diffusion_A30": {
+     "score": 4.354955915022398,
+     "ratio": 0.9566139206903784,
+     "paired": "0.957 [0.952, 0.962] beats ref",
+     "days": "0.957 [0.951, 0.963] beats ref"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 2.403375598444288,
+     "ratio": 1.3797538313038853,
+     "paired": "1.380 [1.372, 1.388] ref better",
+     "days": "1.380 [1.369, 1.391] ref better"
+    },
+    "skarchive_A30": {
+     "score": 1.8669358229214612,
+     "ratio": 1.0717891353069213,
+     "paired": "1.072 [1.067, 1.076] ref better",
+     "days": "1.072 [1.064, 1.080] ref better"
+    },
+    "eof_A30": null,
+    "cgsk_A30": {
+     "score": 1.741887243881082,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A30": {
+     "score": 1.8598076113945687,
+     "ratio": 1.0676969005472188,
+     "paired": "1.068 [1.064, 1.072] ref better",
+     "days": "1.068 [1.062, 1.074] ref better"
+    },
+    "tabicl_arch_A30": {
+     "score": 1.8504489192697986,
+     "ratio": 1.0623241692423393,
+     "paired": "1.062 [1.058, 1.066] ref better",
+     "days": "1.062 [1.057, 1.068] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 1.7764295266411787,
+     "ratio": 1.0198303781610647,
+     "paired": "1.020 [1.016, 1.024] ref better",
+     "days": "1.020 [1.014, 1.026] ref better"
+    },
+    "diffusion_A30": {
+     "score": 1.532275385946511,
+     "ratio": 0.8796639342351823,
+     "paired": "0.880 [0.876, 0.883] beats ref",
+     "days": "0.880 [0.874, 0.885] beats ref"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.07767066783246547,
+     "ratio": 1.2893899138716134,
+     "paired": "1.289 [1.281, 1.298] ref better",
+     "days": "1.289 [1.277, 1.302] ref better"
+    },
+    "skarchive_A30": {
+     "score": 0.05853114076979937,
+     "ratio": 0.9716597611696277,
+     "paired": "0.972 [0.966, 0.978] beats ref",
+     "days": "0.972 [0.963, 0.981] beats ref"
+    },
+    "eof_A30": null,
+    "cgsk_A30": {
+     "score": 0.06023830882874369,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A30": {
+     "score": 0.05957147577753058,
+     "ratio": 0.9889300834605284,
+     "paired": "0.989 [0.985, 0.993] beats ref",
+     "days": "0.989 [0.983, 0.995] beats ref"
+    },
+    "tabicl_arch_A30": {
+     "score": 0.06132651742499132,
+     "ratio": 1.0180650588870512,
+     "paired": "1.018 [1.014, 1.023] ref better",
+     "days": "1.018 [1.012, 1.024] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 0.05842257560127191,
+     "ratio": 0.9698574999402146,
+     "paired": "0.970 [0.965, 0.974] beats ref",
+     "days": "0.970 [0.963, 0.977] beats ref"
+    },
+    "diffusion_A30": {
+     "score": 0.05237786241974109,
+     "ratio": 0.8695108385039545,
+     "paired": "0.870 [0.865, 0.874] beats ref",
+     "days": "0.870 [0.863, 0.876] beats ref"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.028976686097642902,
+     "ratio": 1.244296556152475,
+     "paired": "1.244 [1.232, 1.257] ref better",
+     "days": "1.244 [1.230, 1.259] ref better"
+    },
+    "skarchive_A30": {
+     "score": 0.022417457986845617,
+     "ratio": 0.9626347773769004,
+     "paired": "0.963 [0.954, 0.971] beats ref",
+     "days": "0.963 [0.951, 0.974] beats ref"
+    },
+    "eof_A30": null,
+    "cgsk_A30": {
+     "score": 0.023287604513864878,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A30": {
+     "score": 0.023637563250367664,
+     "ratio": 1.0150276829157945,
+     "paired": "1.015 [1.010, 1.020] ref better",
+     "days": "1.015 [1.009, 1.021] ref better"
+    },
+    "tabicl_arch_A30": {
+     "score": 0.023407810651654825,
+     "ratio": 1.0051618077642284,
+     "paired": "1.005 [0.998, 1.012] not separated",
+     "days": "1.005 [0.996, 1.015] not separated"
+    },
+    "tabicl_archsk_A30": {
+     "score": 0.022298719624590162,
+     "ratio": 0.9575359978014932,
+     "paired": "0.958 [0.951, 0.965] beats ref",
+     "days": "0.958 [0.948, 0.968] beats ref"
+    },
+    "diffusion_A30": {
+     "score": 0.01982044407168438,
+     "ratio": 0.8511156250478131,
+     "paired": "0.851 [0.845, 0.858] beats ref",
+     "days": "0.851 [0.842, 0.860] beats ref"
+    }
+   }
+  },
+  "Z": {
+   "RMSE": {
+    "rk": {
+     "score": 5.838323801975297,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 5.902534935346812,
+     "ratio": 1.010998213793793,
+     "paired": "1.011 [1.008, 1.014] ref better",
+     "days": "1.011 [1.008, 1.014] ref better"
+    },
+    "rkb_pyrenees": {
+     "score": 5.871091808661459,
+     "ratio": 1.0056125709702974,
+     "paired": "1.006 [1.003, 1.009] ref better",
+     "days": "1.006 [1.003, 1.009] ref better"
+    },
+    "tabicl": {
+     "score": 6.011680885584118,
+     "ratio": 1.0296929546028553,
+     "paired": "1.030 [1.024, 1.035] ref better",
+     "days": "1.030 [1.024, 1.036] ref better"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 6.622360196668724,
+     "ratio": 1.1342913516424291,
+     "paired": "1.134 [1.118, 1.151] ref better",
+     "days": "1.134 [1.111, 1.159] ref better"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 6.2039419925827435,
+     "ratio": 1.062623828860562,
+     "paired": "1.063 [1.053, 1.073] ref better",
+     "days": "1.063 [1.051, 1.074] ref better"
+    },
+    "diffusion_A30_nosk": {
+     "score": 4.501696940641573,
+     "ratio": 0.7710598269863863,
+     "paired": "0.771 [0.765, 0.777] beats ref",
+     "days": "0.771 [0.762, 0.780] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 5.063518868526436,
+     "ratio": 0.8672898318543554,
+     "paired": "0.867 [0.860, 0.874] beats ref",
+     "days": "0.867 [0.858, 0.876] beats ref"
+    },
+    "logsk_A3": null,
+    "cgsk_A3": {
+     "score": 5.186434728231097,
+     "ratio": 0.8883431108216978,
+     "paired": "0.888 [0.881, 0.896] beats ref",
+     "days": "0.888 [0.879, 0.897] beats ref"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 2.403375598444288,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 2.4023127255397196,
+     "ratio": 0.9995577583024242,
+     "paired": "1.000 [0.997, 1.002] not separated",
+     "days": "1.000 [0.997, 1.002] not separated"
+    },
+    "rkb_pyrenees": {
+     "score": 2.392353674028268,
+     "ratio": 0.9954139817250559,
+     "paired": "0.995 [0.993, 0.997] beats ref",
+     "days": "0.995 [0.993, 0.998] beats ref"
+    },
+    "tabicl": {
+     "score": 2.2010057801098153,
+     "ratio": 0.9157976728791508,
+     "paired": "0.916 [0.911, 0.920] beats ref",
+     "days": "0.916 [0.910, 0.922] beats ref"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 2.360553875122406,
+     "ratio": 0.9821826753381366,
+     "paired": "0.982 [0.974, 0.991] beats ref",
+     "days": "0.982 [0.969, 0.996] beats ref"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 2.2279078605367846,
+     "ratio": 0.9269911294676187,
+     "paired": "0.927 [0.921, 0.933] beats ref",
+     "days": "0.927 [0.918, 0.936] beats ref"
+    },
+    "diffusion_A30_nosk": {
+     "score": 1.5800464221152122,
+     "ratio": 0.657428003820119,
+     "paired": "0.657 [0.653, 0.662] beats ref",
+     "days": "0.657 [0.651, 0.664] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 2.151118864999818,
+     "ratio": 0.8950406529850113,
+     "paired": "0.895 [0.890, 0.900] beats ref",
+     "days": "0.895 [0.887, 0.902] beats ref"
+    },
+    "logsk_A3": {
+     "score": 2.130306606794385,
+     "ratio": 0.8863810584468523,
+     "paired": "0.886 [0.879, 0.893] beats ref",
+     "days": "0.886 [0.877, 0.896] beats ref"
+    },
+    "cgsk_A3": {
+     "score": 1.9352250713504595,
+     "ratio": 0.8052112506272995,
+     "paired": "0.805 [0.800, 0.810] beats ref",
+     "days": "0.805 [0.799, 0.812] beats ref"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.07767066783246547,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 0.07868960498307093,
+     "ratio": 1.0131186866167199,
+     "paired": "1.013 [1.010, 1.016] ref better",
+     "days": "1.013 [1.009, 1.017] ref better"
+    },
+    "rkb_pyrenees": {
+     "score": 0.07823726315405156,
+     "ratio": 1.0072948429233057,
+     "paired": "1.007 [1.004, 1.010] ref better",
+     "days": "1.007 [1.004, 1.011] ref better"
+    },
+    "tabicl": {
+     "score": 0.07320600179775621,
+     "ratio": 0.9425179909056598,
+     "paired": "0.943 [0.937, 0.948] beats ref",
+     "days": "0.943 [0.935, 0.950] beats ref"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 0.0800794937872511,
+     "ratio": 1.0310133287379661,
+     "paired": "1.031 [1.024, 1.039] ref better",
+     "days": "1.031 [1.020, 1.042] ref better"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 0.07620690390058221,
+     "ratio": 0.9811542249766595,
+     "paired": "0.981 [0.975, 0.987] beats ref",
+     "days": "0.981 [0.972, 0.990] beats ref"
+    },
+    "diffusion_A30_nosk": {
+     "score": 0.05409785758926088,
+     "ratio": 0.6965030570607323,
+     "paired": "0.697 [0.692, 0.701] beats ref",
+     "days": "0.697 [0.690, 0.703] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 0.067868558711605,
+     "ratio": 0.8737990879387896,
+     "paired": "0.874 [0.867, 0.880] beats ref",
+     "days": "0.874 [0.865, 0.883] beats ref"
+    },
+    "logsk_A3": {
+     "score": 0.06740439141713675,
+     "ratio": 0.8678229928771446,
+     "paired": "0.868 [0.861, 0.875] beats ref",
+     "days": "0.868 [0.859, 0.877] beats ref"
+    },
+    "cgsk_A3": {
+     "score": 0.06667550830718767,
+     "ratio": 0.858438715256135,
+     "paired": "0.858 [0.852, 0.864] beats ref",
+     "days": "0.858 [0.850, 0.867] beats ref"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.028976686097642902,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 0.029511914027847492,
+     "ratio": 1.0184709848600708,
+     "paired": "1.018 [1.014, 1.023] ref better",
+     "days": "1.018 [1.013, 1.024] ref better"
+    },
+    "rkb_pyrenees": {
+     "score": 0.02929684024176431,
+     "ratio": 1.0110486804130252,
+     "paired": "1.011 [1.007, 1.016] ref better",
+     "days": "1.011 [1.006, 1.016] ref better"
+    },
+    "tabicl": {
+     "score": 0.02889566319648336,
+     "ratio": 0.9972038589614244,
+     "paired": "0.997 [0.989, 1.005] not separated",
+     "days": "0.997 [0.987, 1.007] not separated"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 0.0320507036690893,
+     "ratio": 1.1060858912950866,
+     "paired": "1.106 [1.093, 1.119] ref better",
+     "days": "1.106 [1.088, 1.124] ref better"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 0.030694640707622574,
+     "ratio": 1.05928747698031,
+     "paired": "1.059 [1.048, 1.071] ref better",
+     "days": "1.059 [1.046, 1.073] ref better"
+    },
+    "diffusion_A30_nosk": {
+     "score": 0.02065252200450596,
+     "ratio": 0.7127289136829879,
+     "paired": "0.713 [0.705, 0.720] beats ref",
+     "days": "0.713 [0.704, 0.722] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 0.025502935203222304,
+     "ratio": 0.8801191108356877,
+     "paired": "0.880 [0.870, 0.891] beats ref",
+     "days": "0.880 [0.867, 0.893] beats ref"
+    },
+    "logsk_A3": {
+     "score": 0.027604442979221665,
+     "ratio": 0.9526432003370854,
+     "paired": "0.953 [0.941, 0.965] beats ref",
+     "days": "0.953 [0.939, 0.966] beats ref"
+    },
+    "cgsk_A3": {
+     "score": 0.02603105580111158,
+     "ratio": 0.8983448180856357,
+     "paired": "0.898 [0.888, 0.909] beats ref",
+     "days": "0.898 [0.887, 0.910] beats ref"
+    }
+   }
+  }
+ },
+ "sparse05": {
+  "A3": {
+   "rmse_ref": "skarchive_A3",
+   "rmse_ref_val": {
+    "rk": 9.696626172505406,
+    "skarchive_A3": 7.422514075604878,
+    "cgsk_A3": 7.7367169545333745
+   },
+   "global_linear_ref": "eof_A3",
+   "prob_ref": "cgsk_A3",
+   "prob_ref_val": {
+    "logsk_A3": 2.8769126242753518,
+    "cgsk_A3": 2.6490932913536733
+   },
+   "RMSE": {
+    "rk": {
+     "score": 7.997749708992455,
+     "ratio": 1.1879455952487508,
+     "paired": "1.188 [1.175, 1.201] ref better",
+     "days": "1.188 [1.170, 1.207] ref better"
+    },
+    "skarchive_A3": {
+     "score": 6.732420862520863,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "eof_A3": {
+     "score": 6.81811935345031,
+     "ratio": 1.0127292236595795,
+     "paired": "1.013 [1.010, 1.016] ref better",
+     "days": "1.013 [1.010, 1.016] ref better"
+    },
+    "cgsk_A3": {
+     "score": 6.804473229303094,
+     "ratio": 1.010702296878578,
+     "paired": "1.011 [1.004, 1.018] ref better",
+     "days": "1.011 [1.002, 1.019] ref better"
+    },
+    "logsk_A3": null,
+    "tabicl_arch_A3": {
+     "score": 7.553658728354664,
+     "ratio": 1.1219825502005678,
+     "paired": "1.122 [1.111, 1.133] ref better",
+     "days": "1.122 [1.107, 1.137] ref better"
+    },
+    "tabicl_archsk_A3": {
+     "score": 7.62630130334303,
+     "ratio": 1.1327725136434006,
+     "paired": "1.133 [1.122, 1.144] ref better",
+     "days": "1.133 [1.119, 1.148] ref better"
+    },
+    "diffusion_A3": {
+     "score": 6.9486998462075045,
+     "ratio": 1.032124994575229,
+     "paired": "1.032 [1.027, 1.037] ref better",
+     "days": "1.032 [1.025, 1.039] ref better"
+    }
+   },
+   "RMSE_vs_global_linear": {
+    "tabicl_arch_A3": {
+     "score": 7.553658728354664,
+     "ratio": 1.1078800966621587,
+     "paired": "1.108 [1.098, 1.118] ref better",
+     "days": "1.108 [1.094, 1.123] ref better"
+    },
+    "tabicl_archsk_A3": {
+     "score": 7.62630130334303,
+     "ratio": 1.1185344386034748,
+     "paired": "1.119 [1.109, 1.129] ref better",
+     "days": "1.119 [1.105, 1.133] ref better"
+    },
+    "diffusion_A3": {
+     "score": 6.9486998462075045,
+     "ratio": 1.0191519810651473,
+     "paired": "1.019 [1.013, 1.025] ref better",
+     "days": "1.019 [1.012, 1.027] ref better"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 3.3811390186210772,
+     "ratio": 1.3102236409979227,
+     "paired": "1.310 [1.299, 1.321] ref better",
+     "days": "1.310 [1.295, 1.326] ref better"
+    },
+    "skarchive_A3": {
+     "score": 2.8730038428381817,
+     "ratio": 1.1133164104857314,
+     "paired": "1.113 [1.107, 1.120] ref better",
+     "days": "1.113 [1.104, 1.123] ref better"
+    },
+    "eof_A3": null,
+    "cgsk_A3": {
+     "score": 2.5805815990664436,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A3": {
+     "score": 2.757458808249055,
+     "ratio": 1.0685416067628317,
+     "paired": "1.069 [1.064, 1.073] ref better",
+     "days": "1.069 [1.062, 1.076] ref better"
+    },
+    "tabicl_arch_A3": {
+     "score": 2.953286174124929,
+     "ratio": 1.144426580114078,
+     "paired": "1.144 [1.136, 1.153] ref better",
+     "days": "1.144 [1.133, 1.156] ref better"
+    },
+    "tabicl_archsk_A3": {
+     "score": 2.9993018195322465,
+     "ratio": 1.1622580819057533,
+     "paired": "1.162 [1.154, 1.171] ref better",
+     "days": "1.162 [1.151, 1.174] ref better"
+    },
+    "diffusion_A3": {
+     "score": 2.609149080221944,
+     "ratio": 1.0110701716100878,
+     "paired": "1.011 [1.005, 1.017] ref better",
+     "days": "1.011 [1.002, 1.020] ref better"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.11446964435389502,
+     "ratio": 1.272007143410446,
+     "paired": "1.272 [1.260, 1.284] ref better",
+     "days": "1.272 [1.255, 1.289] ref better"
+    },
+    "skarchive_A3": {
+     "score": 0.09383084443199485,
+     "ratio": 1.0426651105924445,
+     "paired": "1.043 [1.035, 1.050] ref better",
+     "days": "1.043 [1.032, 1.054] ref better"
+    },
+    "eof_A3": null,
+    "cgsk_A3": {
+     "score": 0.08999135338735942,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A3": {
+     "score": 0.09145380072278425,
+     "ratio": 1.0162509761257825,
+     "paired": "1.016 [1.012, 1.021] ref better",
+     "days": "1.016 [1.010, 1.022] ref better"
+    },
+    "tabicl_arch_A3": {
+     "score": 0.09670402965704583,
+     "ratio": 1.074592458241986,
+     "paired": "1.075 [1.067, 1.083] ref better",
+     "days": "1.075 [1.065, 1.085] ref better"
+    },
+    "tabicl_archsk_A3": {
+     "score": 0.09896632676224325,
+     "ratio": 1.0997315079400116,
+     "paired": "1.100 [1.092, 1.108] ref better",
+     "days": "1.100 [1.089, 1.110] ref better"
+    },
+    "diffusion_A3": {
+     "score": 0.09053618286202844,
+     "ratio": 1.0060542424817622,
+     "paired": "1.006 [1.000, 1.012] not separated",
+     "days": "1.006 [0.997, 1.015] not separated"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.041908673558493606,
+     "ratio": 1.203398822405426,
+     "paired": "1.203 [1.187, 1.220] ref better",
+     "days": "1.203 [1.182, 1.226] ref better"
+    },
+    "skarchive_A3": {
+     "score": 0.035884889939689475,
+     "ratio": 1.0304271318751532,
+     "paired": "1.030 [1.021, 1.040] ref better",
+     "days": "1.030 [1.018, 1.043] ref better"
+    },
+    "eof_A3": null,
+    "cgsk_A3": {
+     "score": 0.034825257244912394,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A3": {
+     "score": 0.03559208608800473,
+     "ratio": 1.0220193303296952,
+     "paired": "1.022 [1.017, 1.027] ref better",
+     "days": "1.022 [1.016, 1.028] ref better"
+    },
+    "tabicl_arch_A3": {
+     "score": 0.03954446426993927,
+     "ratio": 1.1355110456712074,
+     "paired": "1.136 [1.120, 1.151] ref better",
+     "days": "1.136 [1.115, 1.158] ref better"
+    },
+    "tabicl_archsk_A3": {
+     "score": 0.039997515231793276,
+     "ratio": 1.1485203095703334,
+     "paired": "1.149 [1.133, 1.164] ref better",
+     "days": "1.149 [1.128, 1.171] ref better"
+    },
+    "diffusion_A3": {
+     "score": 0.03472627334739377,
+     "ratio": 0.9971576980229461,
+     "paired": "0.997 [0.987, 1.008] not separated",
+     "days": "0.997 [0.984, 1.010] not separated"
+    }
+   }
+  },
+  "A10": {
+   "rmse_ref": "skarchive_A10",
+   "rmse_ref_val": {
+    "rk": 9.696626172505406,
+    "skarchive_A10": 7.1531176329072235,
+    "cgsk_A10": 7.909542471833096
+   },
+   "global_linear_ref": "eof_A10",
+   "prob_ref": "cgsk_A10",
+   "prob_ref_val": {
+    "logsk_A10": 2.7908092140794407,
+    "cgsk_A10": 2.64364865384466
+   },
+   "RMSE": {
+    "rk": {
+     "score": 7.997749708992455,
+     "ratio": 1.2221172373061044,
+     "paired": "1.222 [1.210, 1.235] ref better",
+     "days": "1.222 [1.204, 1.241] ref better"
+    },
+    "skarchive_A10": {
+     "score": 6.544175521672356,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "eof_A10": {
+     "score": 6.591654150723796,
+     "ratio": 1.0072550971309076,
+     "paired": "1.007 [1.006, 1.009] ref better",
+     "days": "1.007 [1.005, 1.009] ref better"
+    },
+    "cgsk_A10": {
+     "score": 6.684916615867212,
+     "ratio": 1.0215063140847558,
+     "paired": "1.022 [1.015, 1.028] ref better",
+     "days": "1.022 [1.013, 1.030] ref better"
+    },
+    "logsk_A10": null,
+    "tabicl_arch_A10": {
+     "score": 7.488735727298966,
+     "ratio": 1.1443360133753302,
+     "paired": "1.144 [1.132, 1.157] ref better",
+     "days": "1.144 [1.128, 1.162] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 7.5565074629569455,
+     "ratio": 1.1546920521816764,
+     "paired": "1.155 [1.143, 1.167] ref better",
+     "days": "1.155 [1.139, 1.172] ref better"
+    },
+    "diffusion_A10": {
+     "score": 6.662442767426987,
+     "ratio": 1.0180721384019982,
+     "paired": "1.018 [1.013, 1.023] ref better",
+     "days": "1.018 [1.012, 1.025] ref better"
+    }
+   },
+   "RMSE_vs_global_linear": {
+    "tabicl_arch_A10": {
+     "score": 7.488735727298966,
+     "ratio": 1.1360935443611928,
+     "paired": "1.136 [1.124, 1.149] ref better",
+     "days": "1.136 [1.121, 1.153] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 7.5565074629569455,
+     "ratio": 1.1463749902787608,
+     "paired": "1.146 [1.135, 1.159] ref better",
+     "days": "1.146 [1.131, 1.163] ref better"
+    },
+    "diffusion_A10": {
+     "score": 6.662442767426987,
+     "ratio": 1.0107391278553985,
+     "paired": "1.011 [1.006, 1.016] ref better",
+     "days": "1.011 [1.004, 1.017] ref better"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 3.3811390186210772,
+     "ratio": 1.3347462974220536,
+     "paired": "1.335 [1.324, 1.346] ref better",
+     "days": "1.335 [1.320, 1.351] ref better"
+    },
+    "skarchive_A10": {
+     "score": 2.774090827447943,
+     "ratio": 1.0951065425753155,
+     "paired": "1.095 [1.089, 1.101] ref better",
+     "days": "1.095 [1.087, 1.104] ref better"
+    },
+    "eof_A10": null,
+    "cgsk_A10": {
+     "score": 2.5331698054914655,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A10": {
+     "score": 2.6811462859466446,
+     "ratio": 1.0584155393508923,
+     "paired": "1.058 [1.054, 1.063] ref better",
+     "days": "1.058 [1.052, 1.065] ref better"
+    },
+    "tabicl_arch_A10": {
+     "score": 2.922542444082329,
+     "ratio": 1.1537096477886213,
+     "paired": "1.154 [1.145, 1.163] ref better",
+     "days": "1.154 [1.142, 1.166] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 2.9741212019135013,
+     "ratio": 1.174070998109219,
+     "paired": "1.174 [1.165, 1.183] ref better",
+     "days": "1.174 [1.162, 1.187] ref better"
+    },
+    "diffusion_A10": {
+     "score": 2.4733378570393576,
+     "ratio": 0.9763806009678456,
+     "paired": "0.976 [0.970, 0.982] beats ref",
+     "days": "0.976 [0.968, 0.985] beats ref"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.11446964435389502,
+     "ratio": 1.2936139546790744,
+     "paired": "1.294 [1.281, 1.306] ref better",
+     "days": "1.294 [1.277, 1.311] ref better"
+    },
+    "skarchive_A10": {
+     "score": 0.09028694897741427,
+     "ratio": 1.0203268978585456,
+     "paired": "1.020 [1.013, 1.028] ref better",
+     "days": "1.020 [1.010, 1.031] ref better"
+    },
+    "eof_A10": null,
+    "cgsk_A10": {
+     "score": 0.08848825721139748,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A10": {
+     "score": 0.08963890705946484,
+     "ratio": 1.0130034185815013,
+     "paired": "1.013 [1.009, 1.017] ref better",
+     "days": "1.013 [1.007, 1.019] ref better"
+    },
+    "tabicl_arch_A10": {
+     "score": 0.09564979976418926,
+     "ratio": 1.0809321234080012,
+     "paired": "1.081 [1.073, 1.089] ref better",
+     "days": "1.081 [1.071, 1.091] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 0.09831580694381296,
+     "ratio": 1.1110604959586623,
+     "paired": "1.111 [1.103, 1.119] ref better",
+     "days": "1.111 [1.100, 1.122] ref better"
+    },
+    "diffusion_A10": {
+     "score": 0.0860294930316211,
+     "ratio": 0.972213667019089,
+     "paired": "0.972 [0.966, 0.978] beats ref",
+     "days": "0.972 [0.964, 0.981] beats ref"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.041908673558493606,
+     "ratio": 1.2245967050167095,
+     "paired": "1.225 [1.208, 1.242] ref better",
+     "days": "1.225 [1.203, 1.247] ref better"
+    },
+    "skarchive_A10": {
+     "score": 0.03473800887984561,
+     "ratio": 1.0150655604435985,
+     "paired": "1.015 [1.005, 1.025] ref better",
+     "days": "1.015 [1.002, 1.028] ref better"
+    },
+    "eof_A10": null,
+    "cgsk_A10": {
+     "score": 0.03422242881008059,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A10": {
+     "score": 0.03468949547788525,
+     "ratio": 1.0136479695931775,
+     "paired": "1.014 [1.009, 1.018] ref better",
+     "days": "1.014 [1.008, 1.020] ref better"
+    },
+    "tabicl_arch_A10": {
+     "score": 0.03895445580698492,
+     "ratio": 1.1382726814383923,
+     "paired": "1.138 [1.122, 1.154] ref better",
+     "days": "1.138 [1.118, 1.160] ref better"
+    },
+    "tabicl_archsk_A10": {
+     "score": 0.03952512920051149,
+     "ratio": 1.1549481020139905,
+     "paired": "1.155 [1.139, 1.171] ref better",
+     "days": "1.155 [1.134, 1.177] ref better"
+    },
+    "diffusion_A10": {
+     "score": 0.03320159004504778,
+     "ratio": 0.9701704758976045,
+     "paired": "0.970 [0.960, 0.981] beats ref",
+     "days": "0.970 [0.957, 0.984] beats ref"
+    }
+   }
+  },
+  "A30": {
+   "rmse_ref": "skarchive_A30",
+   "rmse_ref_val": {
+    "rk": 9.696626172505406,
+    "skarchive_A30": 7.014694623589674,
+    "cgsk_A30": 7.948292116594792
+   },
+   "global_linear_ref": "eof_A30",
+   "prob_ref": "cgsk_A30",
+   "prob_ref_val": {
+    "logsk_A30": 2.7784738107724265,
+    "cgsk_A30": 2.6413475896352057
+   },
+   "RMSE": {
+    "rk": {
+     "score": 7.997749708992455,
+     "ratio": 1.2385131988253033,
+     "paired": "1.239 [1.226, 1.251] ref better",
+     "days": "1.239 [1.220, 1.257] ref better"
+    },
+    "skarchive_A30": {
+     "score": 6.457540958447683,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "eof_A30": {
+     "score": 6.494681934108947,
+     "ratio": 1.0057515664089867,
+     "paired": "1.006 [1.004, 1.007] ref better",
+     "days": "1.006 [1.004, 1.008] ref better"
+    },
+    "cgsk_A30": {
+     "score": 6.549763962145488,
+     "ratio": 1.0142814430897509,
+     "paired": "1.014 [1.008, 1.021] ref better",
+     "days": "1.014 [1.006, 1.023] ref better"
+    },
+    "logsk_A30": null,
+    "tabicl_arch_A30": {
+     "score": 7.435909704595535,
+     "ratio": 1.1515079427979409,
+     "paired": "1.152 [1.138, 1.166] ref better",
+     "days": "1.152 [1.134, 1.171] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 7.517614436191346,
+     "ratio": 1.164160550365056,
+     "paired": "1.164 [1.151, 1.178] ref better",
+     "days": "1.164 [1.148, 1.183] ref better"
+    },
+    "diffusion_A30": {
+     "score": 6.3526195989815,
+     "ratio": 0.9837521186251361,
+     "paired": "0.984 [0.980, 0.987] beats ref",
+     "days": "0.984 [0.979, 0.988] beats ref"
+    }
+   },
+   "RMSE_vs_global_linear": {
+    "tabicl_arch_A30": {
+     "score": 7.435909704595535,
+     "ratio": 1.1449228430330705,
+     "paired": "1.145 [1.132, 1.159] ref better",
+     "days": "1.145 [1.128, 1.164] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 7.517614436191346,
+     "ratio": 1.1575030944487266,
+     "paired": "1.158 [1.145, 1.171] ref better",
+     "days": "1.158 [1.141, 1.176] ref better"
+    },
+    "diffusion_A30": {
+     "score": 6.3526195989815,
+     "ratio": 0.9781263599097347,
+     "paired": "0.978 [0.974, 0.982] beats ref",
+     "days": "0.978 [0.974, 0.982] beats ref"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 3.3811390186210772,
+     "ratio": 1.3639406684483697,
+     "paired": "1.364 [1.353, 1.375] ref better",
+     "days": "1.364 [1.348, 1.381] ref better"
+    },
+    "skarchive_A30": {
+     "score": 2.723156589867121,
+     "ratio": 1.098512660679568,
+     "paired": "1.099 [1.093, 1.104] ref better",
+     "days": "1.099 [1.090, 1.107] ref better"
+    },
+    "eof_A30": null,
+    "cgsk_A30": {
+     "score": 2.4789487525637677,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A30": {
+     "score": 2.616132990244388,
+     "ratio": 1.0553396828146375,
+     "paired": "1.055 [1.052, 1.059] ref better",
+     "days": "1.055 [1.050, 1.061] ref better"
+    },
+    "tabicl_arch_A30": {
+     "score": 2.9037694118070405,
+     "ratio": 1.1713712955154545,
+     "paired": "1.171 [1.162, 1.181] ref better",
+     "days": "1.171 [1.159, 1.185] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 2.9631327245447494,
+     "ratio": 1.1953182660513781,
+     "paired": "1.195 [1.186, 1.205] ref better",
+     "days": "1.195 [1.183, 1.209] ref better"
+    },
+    "diffusion_A30": {
+     "score": 2.3527771233450006,
+     "ratio": 0.9491027682245232,
+     "paired": "0.949 [0.944, 0.954] beats ref",
+     "days": "0.949 [0.942, 0.956] beats ref"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.11446964435389502,
+     "ratio": 1.3213211770683961,
+     "paired": "1.321 [1.309, 1.334] ref better",
+     "days": "1.321 [1.304, 1.339] ref better"
+    },
+    "skarchive_A30": {
+     "score": 0.08840912749799028,
+     "ratio": 1.0205050698688534,
+     "paired": "1.021 [1.013, 1.028] ref better",
+     "days": "1.021 [1.010, 1.031] ref better"
+    },
+    "eof_A30": null,
+    "cgsk_A30": {
+     "score": 0.0866327175712629,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A30": {
+     "score": 0.08771925246031827,
+     "ratio": 1.0125418539267408,
+     "paired": "1.013 [1.008, 1.017] ref better",
+     "days": "1.013 [1.007, 1.018] ref better"
+    },
+    "tabicl_arch_A30": {
+     "score": 0.09530066155579568,
+     "ratio": 1.1000539314422713,
+     "paired": "1.100 [1.092, 1.108] ref better",
+     "days": "1.100 [1.090, 1.111] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 0.09828614776633522,
+     "ratio": 1.1345153484939032,
+     "paired": "1.135 [1.126, 1.143] ref better",
+     "days": "1.135 [1.123, 1.146] ref better"
+    },
+    "diffusion_A30": {
+     "score": 0.08197254851678115,
+     "ratio": 0.9462077470829845,
+     "paired": "0.946 [0.941, 0.951] beats ref",
+     "days": "0.946 [0.939, 0.953] beats ref"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.041908673558493606,
+     "ratio": 1.259020391735156,
+     "paired": "1.259 [1.242, 1.276] ref better",
+     "days": "1.259 [1.237, 1.282] ref better"
+    },
+    "skarchive_A30": {
+     "score": 0.03386317658669106,
+     "ratio": 1.0173175677360908,
+     "paired": "1.017 [1.008, 1.027] ref better",
+     "days": "1.017 [1.005, 1.030] ref better"
+    },
+    "eof_A30": null,
+    "cgsk_A30": {
+     "score": 0.03328673136162309,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "logsk_A30": {
+     "score": 0.033675324238510725,
+     "ratio": 1.0116741073993119,
+     "paired": "1.012 [1.007, 1.017] ref better",
+     "days": "1.012 [1.005, 1.018] ref better"
+    },
+    "tabicl_arch_A30": {
+     "score": 0.03868274613100546,
+     "ratio": 1.162107078365872,
+     "paired": "1.162 [1.146, 1.179] ref better",
+     "days": "1.162 [1.141, 1.185] ref better"
+    },
+    "tabicl_archsk_A30": {
+     "score": 0.03933724313851394,
+     "ratio": 1.181769477788576,
+     "paired": "1.182 [1.165, 1.199] ref better",
+     "days": "1.182 [1.159, 1.205] ref better"
+    },
+    "diffusion_A30": {
+     "score": 0.031185141905148265,
+     "ratio": 0.9368640485109995,
+     "paired": "0.937 [0.929, 0.945] beats ref",
+     "days": "0.937 [0.926, 0.948] beats ref"
+    }
+   }
+  },
+  "Z": {
+   "RMSE": {
+    "rk": {
+     "score": 7.997749708992455,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 7.807950659954221,
+     "ratio": 0.9762684435066993,
+     "paired": "0.976 [0.971, 0.982] beats ref",
+     "days": "0.976 [0.970, 0.982] beats ref"
+    },
+    "rkb_pyrenees": {
+     "score": 7.792088910805106,
+     "ratio": 0.9742851669943973,
+     "paired": "0.974 [0.968, 0.980] beats ref",
+     "days": "0.974 [0.968, 0.981] beats ref"
+    },
+    "tabicl": {
+     "score": 8.66066072205071,
+     "ratio": 1.0828871916700389,
+     "paired": "1.083 [1.073, 1.094] ref better",
+     "days": "1.083 [1.070, 1.096] ref better"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 8.856828903835986,
+     "ratio": 1.1074151137635135,
+     "paired": "1.107 [1.092, 1.123] ref better",
+     "days": "1.107 [1.086, 1.129] ref better"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 8.367113123193246,
+     "ratio": 1.0461834175412477,
+     "paired": "1.046 [1.034, 1.058] ref better",
+     "days": "1.046 [1.031, 1.061] ref better"
+    },
+    "diffusion_A30_nosk": {
+     "score": 6.631292620887439,
+     "ratio": 0.8291448047481896,
+     "paired": "0.829 [0.819, 0.840] beats ref",
+     "days": "0.829 [0.815, 0.843] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 6.732420862520863,
+     "ratio": 0.8417893917024073,
+     "paired": "0.842 [0.833, 0.851] beats ref",
+     "days": "0.842 [0.829, 0.855] beats ref"
+    },
+    "logsk_A3": null,
+    "cgsk_A3": {
+     "score": 6.804473229303094,
+     "ratio": 0.850798471681644,
+     "paired": "0.851 [0.842, 0.860] beats ref",
+     "days": "0.851 [0.839, 0.863] beats ref"
+    }
+   },
+   "CRPS": {
+    "rk": {
+     "score": 3.3811390186210772,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 3.2868533793059656,
+     "ratio": 0.9721142375998595,
+     "paired": "0.972 [0.968, 0.976] beats ref",
+     "days": "0.972 [0.968, 0.976] beats ref"
+    },
+    "rkb_pyrenees": {
+     "score": 3.2833513742485168,
+     "ratio": 0.9710784904631218,
+     "paired": "0.971 [0.967, 0.975] beats ref",
+     "days": "0.971 [0.967, 0.975] beats ref"
+    },
+    "tabicl": {
+     "score": 3.3795687829647183,
+     "ratio": 0.9995355897383363,
+     "paired": "1.000 [0.992, 1.007] not separated",
+     "days": "1.000 [0.989, 1.010] not separated"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 3.3808086142396516,
+     "ratio": 0.9999022801548219,
+     "paired": "1.000 [0.989, 1.011] not separated",
+     "days": "1.000 [0.983, 1.017] not separated"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 3.1774690929780807,
+     "ratio": 0.9397629247063438,
+     "paired": "0.940 [0.931, 0.948] beats ref",
+     "days": "0.940 [0.929, 0.951] beats ref"
+    },
+    "diffusion_A30_nosk": {
+     "score": 2.4254714318237283,
+     "ratio": 0.7173533588728047,
+     "paired": "0.717 [0.711, 0.724] beats ref",
+     "days": "0.717 [0.708, 0.726] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 2.8730038428381817,
+     "ratio": 0.8497147934514306,
+     "paired": "0.850 [0.843, 0.857] beats ref",
+     "days": "0.850 [0.840, 0.860] beats ref"
+    },
+    "logsk_A3": {
+     "score": 2.757458808249055,
+     "ratio": 0.815541387994636,
+     "paired": "0.816 [0.808, 0.824] beats ref",
+     "days": "0.816 [0.804, 0.827] beats ref"
+    },
+    "cgsk_A3": {
+     "score": 2.5805815990664436,
+     "ratio": 0.7632284815425533,
+     "paired": "0.763 [0.757, 0.770] beats ref",
+     "days": "0.763 [0.754, 0.772] beats ref"
+    }
+   },
+   "Brier>10": {
+    "rk": {
+     "score": 0.11446964435389502,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 0.11194254578118736,
+     "ratio": 0.9779234172782535,
+     "paired": "0.978 [0.974, 0.982] beats ref",
+     "days": "0.978 [0.972, 0.984] beats ref"
+    },
+    "rkb_pyrenees": {
+     "score": 0.11180990052463052,
+     "ratio": 0.9767646362118361,
+     "paired": "0.977 [0.973, 0.981] beats ref",
+     "days": "0.977 [0.971, 0.983] beats ref"
+    },
+    "tabicl": {
+     "score": 0.1119189858107348,
+     "ratio": 0.977717598778637,
+     "paired": "0.978 [0.969, 0.987] beats ref",
+     "days": "0.978 [0.965, 0.990] beats ref"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 0.11898731122095141,
+     "ratio": 1.0394660688652928,
+     "paired": "1.039 [1.027, 1.052] ref better",
+     "days": "1.039 [1.021, 1.058] ref better"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 0.11148175261693782,
+     "ratio": 0.9738979556211443,
+     "paired": "0.974 [0.965, 0.983] beats ref",
+     "days": "0.974 [0.962, 0.986] beats ref"
+    },
+    "diffusion_A30_nosk": {
+     "score": 0.08447054581710987,
+     "ratio": 0.7379296606876863,
+     "paired": "0.738 [0.731, 0.745] beats ref",
+     "days": "0.738 [0.728, 0.748] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 0.09383084443199485,
+     "ratio": 0.8197006722752355,
+     "paired": "0.820 [0.812, 0.828] beats ref",
+     "days": "0.820 [0.809, 0.830] beats ref"
+    },
+    "logsk_A3": {
+     "score": 0.09145380072278425,
+     "ratio": 0.7989349599099403,
+     "paired": "0.799 [0.790, 0.808] beats ref",
+     "days": "0.799 [0.786, 0.811] beats ref"
+    },
+    "cgsk_A3": {
+     "score": 0.08999135338735942,
+     "ratio": 0.7861591070305209,
+     "paired": "0.786 [0.779, 0.794] beats ref",
+     "days": "0.786 [0.776, 0.797] beats ref"
+    }
+   },
+   "Brier>25": {
+    "rk": {
+     "score": 0.041908673558493606,
+     "paired": "reference",
+     "days": "reference"
+    },
+    "rkb_carpathians": {
+     "score": 0.04103145174973035,
+     "ratio": 0.9790682516463118,
+     "paired": "0.979 [0.973, 0.986] beats ref",
+     "days": "0.979 [0.971, 0.987] beats ref"
+    },
+    "rkb_pyrenees": {
+     "score": 0.040852257474285066,
+     "ratio": 0.9747924237512777,
+     "paired": "0.975 [0.968, 0.981] beats ref",
+     "days": "0.975 [0.967, 0.983] beats ref"
+    },
+    "tabicl": {
+     "score": 0.04587718959449497,
+     "ratio": 1.094694384217681,
+     "paired": "1.095 [1.080, 1.110] ref better",
+     "days": "1.095 [1.076, 1.114] ref better"
+    },
+    "diffusion_carpathians_nosk": {
+     "score": 0.04554815770791146,
+     "ratio": 1.0868432198012203,
+     "paired": "1.087 [1.068, 1.107] ref better",
+     "days": "1.087 [1.061, 1.113] ref better"
+    },
+    "diffusion_pyrenees_nosk": {
+     "score": 0.04389544455756875,
+     "ratio": 1.047407155378042,
+     "paired": "1.047 [1.032, 1.063] ref better",
+     "days": "1.047 [1.029, 1.066] ref better"
+    },
+    "diffusion_A30_nosk": {
+     "score": 0.03254576010515204,
+     "ratio": 0.7765876927535448,
+     "paired": "0.777 [0.766, 0.787] beats ref",
+     "days": "0.777 [0.762, 0.791] beats ref"
+    },
+    "skarchive_A3": {
+     "score": 0.035884889939689475,
+     "ratio": 0.8562640354055469,
+     "paired": "0.856 [0.844, 0.869] beats ref",
+     "days": "0.856 [0.839, 0.873] beats ref"
+    },
+    "logsk_A3": {
+     "score": 0.03559208608800473,
+     "ratio": 0.8492773229467031,
+     "paired": "0.849 [0.836, 0.863] beats ref",
+     "days": "0.849 [0.832, 0.867] beats ref"
+    },
+    "cgsk_A3": {
+     "score": 0.034825257244912394,
+     "ratio": 0.8309797062964877,
+     "paired": "0.831 [0.820, 0.843] beats ref",
+     "days": "0.831 [0.816, 0.846] beats ref"
+    }
+   }
+  }
+ }
+}

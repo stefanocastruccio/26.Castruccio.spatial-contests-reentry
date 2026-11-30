@@ -1,0 +1,7 @@
+DeepSpat (deepspat 0.3.5, deepspat_nn_GP, family exp_nonstat, REML, m = 25, nsteps = 150, AWU(50,1)+AWU(50,2)+RBF_block(1)+LFT())
+FAILED TO FIT on kaust21g02 (KAUST1 1b G2, n_train = 90000) at every learning-rate scale: class default with per-fold fallback
+(job <JOB>: "failed"); x0.1 (job <JOB>) and x0.03 (job <JOB>): TensorFlow MatrixInverse "Input is not invertible" in the
+measurement-error-variance / covariance-parameter stage, "deepspat fit failed", rc=1, no tuning json.
+Recorded as a failure; no patch, as for kaust21ng1/ng2.
+The holdout cache results2/kaust21g02/cache/DeepSpat__holdout_0_0.csv has no predictions (all NaN).
+Recorded 2026-11-21 15:51 EST.

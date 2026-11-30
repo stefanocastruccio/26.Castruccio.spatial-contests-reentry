@@ -1,0 +1,34 @@
+{
+ "best": 0,
+ "chosen": {},
+ "scores": [
+  Infinity
+ ],
+ "errors": [
+  "fold 2: not completed: stopped by the 20-hour cap"
+ ],
+ "configs": [
+  {}
+ ],
+ "metric": "RMSE",
+ "inner": "spatial",
+ "tune_n": 105569,
+ "inner_folds": 5,
+ "secs": 80018.8,
+ "lr_scale": "0.1",
+ "fold_scores": [
+  1.5998432340601272,
+  1.64446204144446,
+  null,
+  1.5188814002653854,
+  1.4543593737260292
+ ],
+ "fold_errors": [
+  "",
+  "",
+  "not completed: stopped by the 20-hour cap",
+  "",
+  ""
+ ],
+ "note": "inner CV of the default configuration only, one SGE GPU job per fold (cluster/record/cap/); no refit, no test predictions, no cache. Mean of the 4 completed folds: 1.55439 (informational; the record is Infinity as tune.py would write it)."
+}

@@ -1,0 +1,175 @@
+{
+ "best": 2,
+ "chosen": {
+  "arch": "full",
+  "r": 100,
+  "m": 15,
+  "nsteps": 300
+ },
+ "scores": [
+  0.26809165609743135,
+  0.2502888445237669,
+  0.24999525767500724,
+  0.2530988370034718,
+  0.25302202165438137,
+  0.25279995672376127,
+  0.2632236885379441,
+  0.25309884509196473,
+  0.26822987580960395,
+  0.26765423328373517,
+  0.2501735078832319,
+  0.26807950930771013,
+  0.26809106459349497,
+  Infinity,
+  0.2502761349088034,
+  Infinity,
+  0.2531450550120757,
+  0.26283379407889723,
+  0.26763398495672097,
+  0.25287981351976124
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "not completed: configuration 13 stopped by the 20-hour cap per configuration; excluded from selection",
+  "",
+  "not completed: configuration 15 stopped by the 20-hour cap per configuration; excluded from selection",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "arch": "full",
+   "r": 50,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "full",
+   "r": 100,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "full",
+   "r": 25,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "nolft",
+   "r": 50,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "nolft",
+   "r": 100,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "nolft",
+   "r": 50,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "nolft",
+   "r": 25,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 50,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 100,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 100,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "nolft",
+   "r": 50,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "full",
+   "r": 50,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 50,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "nolft",
+   "r": 50,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "rbf2",
+   "r": 100,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "rbf2",
+   "r": 50,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "full",
+   "r": 100,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "nolft",
+   "r": 100,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 100,
+   "m": 15,
+   "nsteps": 150
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 45000,
+ "inner_folds": 5,
+ "secs": 3828.960011959076
+}

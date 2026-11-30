@@ -1,0 +1,93 @@
+{
+ "best": 10,
+ "chosen": {
+  "n_estimators": 32,
+  "context": 25000
+ },
+ "scores": [
+  0.25079737284143494,
+  0.254134887361041,
+  0.25079737284143494,
+  0.25161249550504194,
+  0.25390092394917907,
+  0.25047649898610913,
+  0.2516243371052999,
+  0.2535608004340911,
+  0.25074701993372384,
+  Infinity,
+  0.2501439656522732,
+  0.25045087939769106,
+  0.25487109663922075
+ ],
+ "errors": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "not completed: configuration 9 stopped after 20 h (20-hour cap per configuration); excluded from selection",
+  "",
+  "",
+  ""
+ ],
+ "configs": [
+  {},
+  {
+   "n_estimators": 8,
+   "context": 10000
+  },
+  {
+   "n_estimators": 8,
+   "context": 50000
+  },
+  {
+   "n_estimators": 4,
+   "context": 25000
+  },
+  {
+   "n_estimators": 16,
+   "context": 10000
+  },
+  {
+   "n_estimators": 16,
+   "context": 25000
+  },
+  {
+   "n_estimators": 4,
+   "context": 50000
+  },
+  {
+   "n_estimators": 32,
+   "context": 10000
+  },
+  {
+   "n_estimators": 8,
+   "context": 25000
+  },
+  {
+   "n_estimators": 32,
+   "context": 50000
+  },
+  {
+   "n_estimators": 32,
+   "context": 25000
+  },
+  {
+   "n_estimators": 16,
+   "context": 50000
+  },
+  {
+   "n_estimators": 4,
+   "context": 10000
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 90000,
+ "inner_folds": 5,
+ "secs": 376.4068729877472
+}

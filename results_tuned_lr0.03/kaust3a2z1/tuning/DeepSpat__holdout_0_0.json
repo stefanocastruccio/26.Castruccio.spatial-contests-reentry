@@ -1,0 +1,34 @@
+{
+ "best": 0,
+ "chosen": {},
+ "scores": [
+  0.3257342891882483
+ ],
+ "errors": [
+  ""
+ ],
+ "configs": [
+  {}
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 45000,
+ "inner_folds": 5,
+ "secs": 7790.3,
+ "lr_scale": "0.03",
+ "fold_scores": [
+  0.3254127167472806,
+  0.3235408214967211,
+  0.3265899260953919,
+  0.3256924226697676,
+  0.3274355589320804
+ ],
+ "fold_errors": [
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "note": "inner CV of the default configuration only, one SGE GPU job per fold (cluster/record/cap/); no refit, no test predictions, no cache."
+}

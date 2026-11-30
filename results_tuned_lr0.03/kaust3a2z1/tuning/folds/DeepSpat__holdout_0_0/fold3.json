@@ -1,0 +1,15 @@
+{
+ "dataset": "kaust3a2z1",
+ "fold": 3,
+ "n_folds": 5,
+ "lr_scale": "0.03",
+ "metric": "RMSE",
+ "inner": "random",
+ "n_fit": 36000,
+ "n_val": 9000,
+ "host": "gpu-node",
+ "job": "<JOB>",
+ "score": 0.3256924226697676,
+ "error": "",
+ "secs": 1530.4
+}

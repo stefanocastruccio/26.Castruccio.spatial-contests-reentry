@@ -1,0 +1,16 @@
+{
+ "sparse2": {
+  "sk_shrink": 0.03,
+  "sk_val_rmse": 5.2718682395969765,
+  "eof_K": 400,
+  "eof_lambda": 1,
+  "eof_val_rmse": 5.346416993058399
+ },
+ "sparse05": {
+  "sk_shrink": 0.03,
+  "sk_val_rmse": 7.422514075604878,
+  "eof_K": 50,
+  "eof_lambda": 10,
+  "eof_val_rmse": 7.396427172200826
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "best": 3,
+ "chosen": {
+  "arch": "nolft",
+  "r": 25,
+  "m": 25,
+  "nsteps": 300
+ },
+ "scores": [
+  82.07821768513347,
+  Infinity,
+  80.88310003000088,
+  75.02954714760662,
+  80.32157086559378,
+  82.07821768513347,
+  81.29433815615967,
+  Infinity,
+  Infinity,
+  95.98773134049668,
+  Infinity,
+  95.5116709455646,
+  Infinity,
+  Infinity,
+  Infinity,
+  84.53218740765696,
+  83.87110912161589,
+  Infinity,
+  Infinity,
+  Infinity
+ ],
+ "errors": [
+  "",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.2.long/tmpdeufhcn5/train.csv', '/tmp/<JOB>.2.long/tmpdeufhcn5/test.csv', '/tmp/<JOB>.2.l",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.8.long/tmpfbwg2_2m/train.csv', '/tmp/<JOB>.8.long/tmpfbwg2_2m/test.csv', '/tmp/<JOB>.8.l",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.9.long/tmpvkjn60ay/train.csv', '/tmp/<JOB>.9.long/tmpvkjn60ay/test.csv', '/tmp/<JOB>.9.l",
+  "",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.11.long/tmpjv_mjvwa/train.csv', '/tmp/<JOB>.11.long/tmpjv_mjvwa/test.csv', '/tmp/<JOB>.1",
+  "",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.13.long/tmpkylb1k1j/train.csv', '/tmp/<JOB>.13.long/tmpkylb1k1j/test.csv', '/tmp/<JOB>.1",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.14.long/tmp7iz2d2qn/train.csv', '/tmp/<JOB>.14.long/tmp7iz2d2qn/test.csv', '/tmp/<JOB>.1",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.15.long/tmphlno354y/train.csv', '/tmp/<JOB>.15.long/tmphlno354y/test.csv', '/tmp/<JOB>.1",
+  "",
+  "",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.18.long/tmpotxbd_wi/train.csv', '/tmp/<JOB>.18.long/tmpotxbd_wi/test.csv', '/tmp/<JOB>.1",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.19.long/tmpjjs0rfdl/train.csv', '/tmp/<JOB>.19.long/tmpjjs0rfdl/test.csv', '/tmp/<JOB>.1",
+  "CalledProcessError(1, ['Rscript', 'cluster/deepspat_fit.R', '/tmp/<JOB>.20.long/tmphn18u7ia/train.csv', '/tmp/<JOB>.20.long/tmphn18u7ia/test.csv', '/tmp/<JOB>.2"
+ ],
+ "configs": [
+  {},
+  {
+   "arch": "rbf2",
+   "r": 50,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "full",
+   "r": 100,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "nolft",
+   "r": 25,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "nolft",
+   "r": 25,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "full",
+   "r": 50,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "full",
+   "r": 25,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 50,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "full",
+   "r": 100,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "rbf2",
+   "r": 100,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 25,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "rbf2",
+   "r": 50,
+   "m": 25,
+   "nsteps": 150
+  },
+  {
+   "arch": "nolft",
+   "r": 50,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "rbf2",
+   "r": 25,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "full",
+   "r": 100,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "full",
+   "r": 50,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "nolft",
+   "r": 50,
+   "m": 15,
+   "nsteps": 150
+  },
+  {
+   "arch": "rbf2",
+   "r": 100,
+   "m": 15,
+   "nsteps": 300
+  },
+  {
+   "arch": "nolft",
+   "r": 100,
+   "m": 25,
+   "nsteps": 300
+  },
+  {
+   "arch": "full",
+   "r": 50,
+   "m": 15,
+   "nsteps": 300
+  }
+ ],
+ "metric": "RMSE",
+ "inner": "random",
+ "tune_n": 100,
+ "inner_folds": 5,
+ "secs": 1488.4652197360992
+}

@@ -1,0 +1,15 @@
+\begin{table}[!t]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{Sub-competitions 1b and 3b of the second KAUST competition \citep{abdulah2022}: ten times the training size of 1a and 3a (900{,}000 training locations in 1b, 450{,}000 in 3b), with every predictor at its default configuration (not tuned); -cov: with the other variable as the optional covariate. RMSE of our best entry and of our best kriging or Gaussian process entry relative to the original winner (\%), with the marginal 95\% block-bootstrap interval of our best entry as in Figure~\ref{fig:bootstrap}, and the rank among the published teams ($N$: teams plus one). deepspat failed on all eight. In 3b every predictor that accepts a covariate uses the other variable of the pair (without tuning there is no choice with or without it).}
+\label{tab:kaustb}
+\begin{tabular}{lllrrlrr}\toprule
+ & Original & \multicolumn{3}{c}{Our best entry} & \multicolumn{3}{c}{Best kriging/GP} \\ \cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Leaderboard & winner & Model & vs winner (\%) & Rank & Model & vs winner (\%) & Rank \\ \midrule
+1b-1 & Spatial Special & TabPFN-3.5 & +0.23 [$-$0.3, +0.7] & 3/11 & GP & +0.83 & 9/11 \\
+1b-2 & Spatial Special & KED & +0.97 [$-$14.4, +16.4] & 6/11 & KED & +0.97 & 6/11 \\
+3b-1 $Z_1$ & JPTIKKS & NN-GLS & +0.82 [+0.2, +1.4] & 2/7 & KED & +0.85 & 2/7 \\
+3b-1 $Z_2$ & JPTIKKS & NN-GLS & +20.7 [+19.8, +21.7] & 3/7 & Ordinary kriging & +21.6 & 3/7 \\
+3b-2 $Z_1$ & AppStatUZH & GP & +0.03 [$-$0.5, +0.6] & 2/7 & GP & +0.03 & 2/7 \\
+3b-2 $Z_2$ & Spatial Special & TabPFN-3.5 & $-$0.02 [$-$0.5, +0.5] & 1/7 & Vecchia GP & +0.25 & 4/7 \\
+3b-3 $Z_1$ & Spatial Special & DeepKriging-cov & +0.07 [$-$0.4, +0.6] & 3/7 & GP & +0.29 & 4/7 \\
+3b-3 $Z_2$ & Envstat.ai & TabPFN-3.5 & $-$0.17 [$-$0.8, +0.5] & 1/7 & GP & +0.22 & 4/7 \\
+\bottomrule\end{tabular}\end{table}

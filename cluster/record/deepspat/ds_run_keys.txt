@@ -1,0 +1,12 @@
+heaton 0.03 1
+heatonsim 0.1 1
+kaust21g03 0.1 9
+kaust21g08 0.1 1
+kaust21g11 0.1 1
+kaust21g16 0.1 1
+kaust3a1z1 0.1 9
+kaust3a1z1f 0.1 1
+kaust3a2z1 0.1 1
+kaust3a2z1f 0.03 1
+kaust3a2z2 0.1 1
+kaust3a2z2f 0.03 1

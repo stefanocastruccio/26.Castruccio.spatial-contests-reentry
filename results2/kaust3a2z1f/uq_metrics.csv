@@ -1,0 +1,28 @@
+model,family,scheme,track,CRPS,Cov90,Width90,IS90
+"Coordinate NN (x, y + covariates)",Neural network,holdout,native,0.19584678232854622,0.8992,1.0889517872021799,1.3607033606465802
+"Coordinate NN (x, y)",Neural network,holdout,native,0.19460890147301652,0.9006,1.0854229642256,1.3495097742256
+Deep compositional spatial model (deepspat),Geostatistics,holdout,native,0.19340886342332905,0.902,1.08074455803,1.3524746868300002
+DeepKriging (RBF basis + covariates),Neural network,holdout,native,0.19038097852104802,0.9028,1.0634742535764001,1.3269221090443999
+DeepKriging (RBF basis only),Neural network,holdout,native,0.19037673638868527,0.9032,1.06380833532,1.32729221332
+"DeepKriging, paper default (basis + covariates)",Neural network,holdout,native,0.19262157612885636,0.9134,1.0976789548119998,1.3396327908120003
+"DeepKriging, paper default (basis only)",Neural network,holdout,native,0.19327798676263916,0.9136,1.1052918793372,1.3423811361372
+Diffusion (conditional DDPM),Neural network,holdout,native,0.19521097597435474,0.8536,0.9806418729712001,1.4093499523311999
+Flow matching (conditional),Neural network,holdout,native,0.1955240415858061,0.8236,0.9015905267332001,1.4607052784132
+Gaussian process (ARD Matern),Geostatistics,holdout,native,0.19060377853207033,0.905,1.0730044141039998,1.330373856504
+Gradient boosting (LightGBM),Machine learning,holdout,native,0.1927112865750758,0.8704,1.000030447766,1.358232851446
+Linear trend only,Regression,holdout,native,0.23356089640806846,0.9034,1.3023950773228,1.6052971541228
+"NN-GLS (network mean, NNGP errors)",Neural network,holdout,native,0.18988381940106946,0.9026,1.0613686871116002,1.3260303566716
+Neural process (local attentive),Neural network,holdout,native,0.1911083013893199,0.9042,1.0752271819786,1.3371412131785998
+Ordinary kriging,Geostatistics,holdout,native,0.18977274839790095,0.9028,1.061048306746,1.3253165907459998
+RF + residual kriging,Hybrid,holdout,native,0.19690112851994304,0.9264,1.1726452197716801,1.37718714337168
+RFsp (buffer distances + covariates),Machine learning,holdout,native,0.20066763294000003,0.8478,0.9879287313999999,1.4179134274
+"Random forest (x, y + covariates)",Machine learning,holdout,native,0.19998283886421053,0.8692,1.0337354116,1.4038815436
+TabICL v2 (tabular foundation model),Foundation model,holdout,native,0.19124855237763716,0.9058,1.075878810074,1.330602355714
+TabPFN v2 (tabular foundation model),Foundation model,holdout,native,0.191455751179916,0.887,1.0226664627239999,1.330598217604
+TabPFN-3.5 (tabular foundation model),Foundation model,holdout,native,0.1901939333374722,0.9058,1.067667777986,1.325141331586
+Trend + DeepKriging (residuals),Neural network,holdout,native,0.1922784672617758,0.9056,1.07905678601,1.3410206157699998
+"Trend + DeepKriging, paper default (residuals)",Neural network,holdout,native,0.1930137998206002,0.9066,1.08999199406284,1.34516219716924
+Trend + OK (regression kriging),Geostatistics,holdout,native,0.19161447519730526,0.9028,1.069938245012,1.338294099812
+Trend + coordinate NN (residuals),Neural network,holdout,native,0.1990290185270842,0.8956,1.10688980321,1.39383689201
+Universal kriging (KED),Geostatistics,holdout,native,0.19138747369627496,0.9076,1.0779904208981999,1.3336321148982
+"Vecchia GP (Matern, full-data likelihood)",Geostatistics,holdout,native,0.19159114772231664,0.9032,1.071784053612,1.339209462412

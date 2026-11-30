@@ -1,0 +1,12 @@
+33a140d 2026-11-30 03:13:05 -0500 Figure 4 for the confirmation test (983 test days 2021-2025), after scoring
+997fada 2026-11-30 01:31:39 -0500 Prediction manifest (D3): 100 prediction files read-only, SHA-256 listed; fix A30 file-name check in manifest.py
+992b3a4 2026-11-29 21:27:08 -0500 D3 manifest/verify, scoring wrapper and Figure 4 script for the confirmation test (written before any score)
+bd08bcf 2026-11-29 15:47:51 -0500 Deviation D3: commit a SHA-256 manifest of the prediction files instead of the files (home quota), before any score
+0b053e0 2026-11-29 12:53:46 -0500 Stage S: 983 test days set in the common_ext assert; stage P order note
+75c252b 2026-11-29 09:32:44 -0500 SCRIPTS.md: day-only RK validation run from sparse_test/ as in its run_all.sh
+895af2b 2026-11-29 09:31:27 -0500 Deviations D1 (section 5 met procedurally) and D2 (mask seed as in the pilot), before any job ran
+4dbb13d 2026-11-29 09:30:02 -0500 Year constants and paths only (DESIGN.md sections 1 and 6); SCRIPTS.md: script and command per method
+1a3f257 2026-11-29 09:30:02 -0500 Pilot static grid (archive_test/grid) copied unchanged
+6f5727d 2026-11-29 09:27:57 -0500 Pilot scripts copied unchanged from explorations/cerra (archive_test, sparse_test, scaling_test, full_test, ext_test)
+9472906 2026-11-29 09:27:42 -0500 gitignore: only data/, caches and checkpoints are untracked (predictions are committed)
+e9c9e92 2026-11-29 09:27:34 -0500 Frozen design of the confirmation test (2026-11-29), verbatim

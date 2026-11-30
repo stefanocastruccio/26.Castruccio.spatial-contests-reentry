@@ -1,0 +1,60 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Precipitation pilot competition, all 983 test days of 2021--2025: RMSE and CRPS of every method relative to the reference chosen on the 2020 validation days (RMSE: archive kriging (ii); CRPS: censored-Gaussian kriging (v)), by the length of the archive (past fields), with the 95\% intervals of the design (test days resampled whole, method and reference on the same resample). Bold: the interval excludes one (decided at full precision, so a limit printed as 1.000 can be bold); a limit that rounds to 1.00 is given to three decimals.}\label{tab:cerra}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllllll}\toprule
+ & \multicolumn{3}{c}{2\% observed} & \multicolumn{3}{c}{0.5\% observed} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & 3 years & 10 years & 30 years & 3 years & 10 years & 30 years \\ \midrule
+\multicolumn{7}{l}{\emph{RMSE}} \\
+(i) Kriging, day alone & \textbf{1.15 [1.14, 1.17]} & \textbf{1.24 [1.22, 1.25]} & \textbf{1.28 [1.27, 1.30]} & \textbf{1.19 [1.17, 1.21]} & \textbf{1.22 [1.20, 1.24]} & \textbf{1.24 [1.22, 1.26]} \\
+(ii) Archive kriging & reference & reference & reference & reference & reference & reference \\
+(iii) EOF reconstruction & \textbf{1.01 [1.01, 1.01]} & \textbf{1.01 [1.01, 1.01]} & \textbf{1.01 [1.01, 1.01]} & \textbf{1.01 [1.01, 1.02]} & \textbf{1.01 [1.005, 1.01]} & \textbf{1.01 [1.004, 1.01]} \\
+(v) Censored-Gaussian kriging & \textbf{1.02 [1.02, 1.03]} & \textbf{1.03 [1.03, 1.04]} & \textbf{1.02 [1.02, 1.03]} & \textbf{1.01 [1.002, 1.02]} & \textbf{1.02 [1.01, 1.03]} & \textbf{1.01 [1.01, 1.02]} \\
+(vi) TabICL & \textbf{1.02 [1.02, 1.03]} & \textbf{1.08 [1.07, 1.09]} & \textbf{1.11 [1.10, 1.12]} & \textbf{1.12 [1.11, 1.14]} & \textbf{1.14 [1.13, 1.16]} & \textbf{1.15 [1.13, 1.17]} \\
+(vii) TabICL + kriging & \textbf{1.01 [1.005, 1.02]} & \textbf{1.05 [1.04, 1.05]} & \textbf{1.06 [1.06, 1.07]} & \textbf{1.13 [1.12, 1.15]} & \textbf{1.15 [1.14, 1.17]} & \textbf{1.16 [1.15, 1.18]} \\
+(viii) Diffusion & \textbf{1.02 [1.01, 1.02]} & \textbf{0.98 [0.97, 0.98]} & \textbf{0.96 [0.95, 0.96]} & \textbf{1.03 [1.02, 1.04]} & \textbf{1.02 [1.01, 1.02]} & \textbf{0.98 [0.98, 0.99]} \\
+\midrule
+\multicolumn{7}{l}{\emph{CRPS}} \\
+(i) Kriging, day alone & \textbf{1.24 [1.23, 1.25]} & \textbf{1.32 [1.31, 1.33]} & \textbf{1.38 [1.37, 1.39]} & \textbf{1.31 [1.29, 1.33]} & \textbf{1.33 [1.32, 1.35]} & \textbf{1.36 [1.35, 1.38]} \\
+(ii) Archive kriging & \textbf{1.11 [1.10, 1.12]} & \textbf{1.08 [1.07, 1.08]} & \textbf{1.07 [1.06, 1.08]} & \textbf{1.11 [1.10, 1.12]} & \textbf{1.10 [1.09, 1.10]} & \textbf{1.10 [1.09, 1.11]} \\
+(iv) Log-scale archive kriging & \textbf{1.10 [1.09, 1.11]} & \textbf{1.08 [1.07, 1.08]} & \textbf{1.07 [1.06, 1.07]} & \textbf{1.07 [1.06, 1.08]} & \textbf{1.06 [1.05, 1.06]} & \textbf{1.06 [1.05, 1.06]} \\
+(v) Censored-Gaussian kriging & reference & reference & reference & reference & reference & reference \\
+(vi) TabICL & \textbf{0.98 [0.98, 0.99]} & \textbf{1.03 [1.02, 1.03]} & \textbf{1.06 [1.06, 1.07]} & \textbf{1.14 [1.13, 1.16]} & \textbf{1.15 [1.14, 1.17]} & \textbf{1.17 [1.16, 1.19]} \\
+(vii) TabICL + kriging & \textbf{0.98 [0.97, 0.98]} & 1.00 [0.996, 1.01] & \textbf{1.02 [1.01, 1.03]} & \textbf{1.16 [1.15, 1.17]} & \textbf{1.17 [1.16, 1.19]} & \textbf{1.20 [1.18, 1.21]} \\
+(viii) Diffusion & \textbf{0.97 [0.96, 0.97]} & \textbf{0.90 [0.90, 0.91]} & \textbf{0.88 [0.87, 0.89]} & \textbf{1.01 [1.002, 1.02]} & \textbf{0.98 [0.97, 0.98]} & \textbf{0.95 [0.94, 0.96]} \\
+\bottomrule\end{tabular}}\end{table}
+
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Precipitation pilot competition: Brier scores for exceeding 10 and 25\,mm relative to the reference (censored-Gaussian kriging (v)), as in Table~\ref{tab:cerra}. Bold: the interval excludes one (decided at full precision, so a limit printed as 1.000 can be bold); a limit that rounds to 1.00 is given to three decimals.}\label{tab:cerrabrier}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllllll}\toprule
+ & \multicolumn{3}{c}{2\% observed} & \multicolumn{3}{c}{0.5\% observed} \\ \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & 3 years & 10 years & 30 years & 3 years & 10 years & 30 years \\ \midrule
+\multicolumn{7}{l}{\emph{Brier score, 10\,mm}} \\
+(i) Kriging, day alone & \textbf{1.16 [1.15, 1.18]} & \textbf{1.23 [1.22, 1.25]} & \textbf{1.29 [1.28, 1.30]} & \textbf{1.27 [1.25, 1.29]} & \textbf{1.29 [1.28, 1.31]} & \textbf{1.32 [1.30, 1.34]} \\
+(ii) Archive kriging & \textbf{1.02 [1.01, 1.03]} & \textbf{0.98 [0.97, 0.99]} & \textbf{0.97 [0.96, 0.98]} & \textbf{1.04 [1.03, 1.05]} & \textbf{1.02 [1.01, 1.03]} & \textbf{1.02 [1.01, 1.03]} \\
+(iv) Log-scale archive kriging & \textbf{1.01 [1.01, 1.02]} & 1.00 [0.99, 1.001] & \textbf{0.99 [0.98, 0.99]} & \textbf{1.02 [1.01, 1.02]} & \textbf{1.01 [1.01, 1.02]} & \textbf{1.01 [1.01, 1.02]} \\
+(v) Censored-Gaussian kriging & reference & reference & reference & reference & reference & reference \\
+(vi) TabICL & \textbf{0.95 [0.94, 0.96]} & \textbf{0.99 [0.98, 0.996]} & \textbf{1.02 [1.01, 1.02]} & \textbf{1.07 [1.06, 1.08]} & \textbf{1.08 [1.07, 1.09]} & \textbf{1.10 [1.09, 1.11]} \\
+(vii) TabICL + kriging & \textbf{0.94 [0.93, 0.94]} & \textbf{0.96 [0.95, 0.96]} & \textbf{0.97 [0.96, 0.98]} & \textbf{1.10 [1.09, 1.11]} & \textbf{1.11 [1.10, 1.12]} & \textbf{1.13 [1.12, 1.15]} \\
+(viii) Diffusion & \textbf{0.96 [0.95, 0.97]} & \textbf{0.89 [0.89, 0.90]} & \textbf{0.87 [0.86, 0.88]} & 1.01 [0.997, 1.01] & \textbf{0.97 [0.96, 0.98]} & \textbf{0.95 [0.94, 0.95]} \\
+\midrule
+\multicolumn{7}{l}{\emph{Brier score, 25\,mm}} \\
+(i) Kriging, day alone & \textbf{1.11 [1.10, 1.13]} & \textbf{1.18 [1.17, 1.20]} & \textbf{1.24 [1.23, 1.26]} & \textbf{1.20 [1.18, 1.23]} & \textbf{1.22 [1.20, 1.25]} & \textbf{1.26 [1.24, 1.28]} \\
+(ii) Archive kriging & \textbf{0.98 [0.97, 0.99]} & \textbf{0.96 [0.95, 0.97]} & \textbf{0.96 [0.95, 0.97]} & \textbf{1.03 [1.02, 1.04]} & \textbf{1.02 [1.002, 1.03]} & \textbf{1.02 [1.005, 1.03]} \\
+(iv) Log-scale archive kriging & \textbf{1.06 [1.05, 1.07]} & \textbf{1.03 [1.02, 1.03]} & \textbf{1.02 [1.01, 1.02]} & \textbf{1.02 [1.02, 1.03]} & \textbf{1.01 [1.01, 1.02]} & \textbf{1.01 [1.005, 1.02]} \\
+(v) Censored-Gaussian kriging & reference & reference & reference & reference & reference & reference \\
+(vi) TabICL & \textbf{0.93 [0.92, 0.94]} & \textbf{0.97 [0.96, 0.98]} & 1.01 [0.996, 1.01] & \textbf{1.14 [1.11, 1.16]} & \textbf{1.14 [1.12, 1.16]} & \textbf{1.16 [1.14, 1.19]} \\
+(vii) TabICL + kriging & \textbf{0.92 [0.91, 0.93]} & \textbf{0.94 [0.93, 0.95]} & \textbf{0.96 [0.95, 0.97]} & \textbf{1.15 [1.13, 1.17]} & \textbf{1.15 [1.13, 1.18]} & \textbf{1.18 [1.16, 1.21]} \\
+(viii) Diffusion & \textbf{0.94 [0.94, 0.95]} & \textbf{0.87 [0.87, 0.88]} & \textbf{0.85 [0.84, 0.86]} & 1.00 [0.98, 1.01] & \textbf{0.97 [0.96, 0.98]} & \textbf{0.94 [0.93, 0.95]} \\
+\bottomrule\end{tabular}}\end{table}
+
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Precipitation pilot competition, zero-shot: models that see no Alpine history, relative to kriging fitted to the day's observations alone (i), with the intervals of Table~\ref{tab:cerra}; the last row is the same diffusion model trained on the Alps' own 30 years, also without the input (ii). Bold: the interval excludes one (decided at full precision, so a limit printed as 1.000 can be bold); a limit that rounds to 1.00 is given to three decimals.}\label{tab:cerrazero}
+\resizebox{\textwidth}{!}{\begin{tabular}{lllllllll}\toprule
+ & \multicolumn{4}{c}{2\% observed} & \multicolumn{4}{c}{0.5\% observed} \\ \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Method & RMSE & CRPS & Brier 10 & Brier 25 & RMSE & CRPS & Brier 10 & Brier 25 \\ \midrule
+Kriging, Carpathian covariance & \textbf{1.01 [1.01, 1.01]} & 1.00 [0.997, 1.002] & \textbf{1.01 [1.01, 1.02]} & \textbf{1.02 [1.01, 1.02]} & \textbf{0.98 [0.97, 0.98]} & \textbf{0.97 [0.97, 0.98]} & \textbf{0.98 [0.97, 0.98]} & \textbf{0.98 [0.97, 0.99]} \\
+Kriging, Pyrenean covariance & \textbf{1.01 [1.003, 1.01]} & \textbf{1.00 [0.99, 0.998]} & \textbf{1.01 [1.004, 1.01]} & \textbf{1.01 [1.01, 1.02]} & \textbf{0.97 [0.97, 0.98]} & \textbf{0.97 [0.97, 0.97]} & \textbf{0.98 [0.97, 0.98]} & \textbf{0.97 [0.97, 0.98]} \\
+TabICL, day alone & \textbf{1.03 [1.02, 1.04]} & \textbf{0.92 [0.91, 0.92]} & \textbf{0.94 [0.94, 0.95]} & 1.00 [0.99, 1.01] & \textbf{1.08 [1.07, 1.10]} & 1.00 [0.99, 1.01] & \textbf{0.98 [0.96, 0.99]} & \textbf{1.09 [1.08, 1.11]} \\
+Diffusion trained on the Carpathians & \textbf{1.13 [1.11, 1.16]} & \textbf{0.98 [0.97, 0.996]} & \textbf{1.03 [1.02, 1.04]} & \textbf{1.11 [1.09, 1.12]} & \textbf{1.11 [1.09, 1.13]} & 1.00 [0.98, 1.02] & \textbf{1.04 [1.02, 1.06]} & \textbf{1.09 [1.06, 1.11]} \\
+Diffusion trained on the Pyrenees & \textbf{1.06 [1.05, 1.07]} & \textbf{0.93 [0.92, 0.94]} & \textbf{0.98 [0.97, 0.99]} & \textbf{1.06 [1.05, 1.07]} & \textbf{1.05 [1.03, 1.06]} & \textbf{0.94 [0.93, 0.95]} & \textbf{0.97 [0.96, 0.99]} & \textbf{1.05 [1.03, 1.07]} \\
+Diffusion trained on the Alps (30 years) & \textbf{0.77 [0.76, 0.78]} & \textbf{0.66 [0.65, 0.66]} & \textbf{0.70 [0.69, 0.70]} & \textbf{0.71 [0.70, 0.72]} & \textbf{0.83 [0.81, 0.84]} & \textbf{0.72 [0.71, 0.73]} & \textbf{0.74 [0.73, 0.75]} & \textbf{0.78 [0.76, 0.79]} \\
+\bottomrule\end{tabular}}\end{table}

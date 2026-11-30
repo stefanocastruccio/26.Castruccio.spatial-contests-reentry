@@ -1,0 +1,1 @@
+kaust1b2: deepspat failed: Rscript exited with an error before producing predictions (default configuration, learning-rate scale x0.1); no score. Not retried (protocol.yaml supplementary_leaderboards).

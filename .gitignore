@@ -1,0 +1,31 @@
+*.pdf
+!paper/main.pdf
+!paper/supplement.pdf
+__pycache__/
+*.aux
+*.blg
+*.fls
+*.fdb_latexmk
+*.out
+*.toc
+*.pag
+paper/build*.log
+paper/*.log
+data/weights/
+# per-location predictions of the release v1.0 download, the caches rebuilt by make best, and reruns
+results2/*/cache/
+results_tuned/*/cache/
+results_tuned_ctxrandom/*/cache/
+results_best/*/cache/
+results_bestof/*/cache/
+results_rerun*/
+results*/*/pending.json
+predictions.tar.gz.part-*
+predictions_parts.sha256
+# KAUST 2022 1b/3b data (Supporting Information only): too large for git, see DATA.md
+data/kaust/1b_*
+data/kaust/1b-solutions.csv
+data/kaust/3b_*
+data/kaust/3b-solutions.csv
+arxiv.tar.gz
+arxiv_preview.pdf

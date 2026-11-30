@@ -1,0 +1,251 @@
+[
+ {
+  "model": "CoordCovMLP",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.28256220267470844,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.28256220267470844
+  }
+ },
+ {
+  "model": "CoordMLP",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.4076237852208873,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.4076237852208873
+  }
+ },
+ {
+  "model": "DeepKriging",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2242414799510653,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2242414799510653
+  }
+ },
+ {
+  "model": "DeepKrigingCoordsOnly",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.24510166925099153,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.24510166925099153
+  }
+ },
+ {
+  "model": "DeepKrigingPaper",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2190675251131479,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2190675251131479
+  }
+ },
+ {
+  "model": "DeepKrigingPaperCoordsOnly",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2191173171777639,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2191173171777639
+  }
+ },
+ {
+  "model": "DeepSpat",
+  "chosen": "results_dspilot/kaust3a1z1f",
+  "inner": 0.24999525767500724,
+  "candidates": {
+   "results_tuned_lr0.03/kaust3a1z1": 0.2839000693048995,
+   "results_tuned_lr0.03/kaust3a1z1f": 0.2710062656282115,
+   "results_tuned_lr0.1/kaust3a1z1": 0.2759856725996722,
+   "results_tuned_lr0.1/kaust3a1z1f": 0.26809165609743135,
+   "results_dspilot/kaust3a1z1": 0.2551106668265194,
+   "results_dspilot/kaust3a1z1f": 0.24999525767500724
+  }
+ },
+ {
+  "model": "Diffusion",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.22484731174816872,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.22484731174816872
+  }
+ },
+ {
+  "model": "FlowMatching",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.22523433188307465,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.22523433188307465
+  }
+ },
+ {
+  "model": "GCN",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.302102775252939,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.302102775252939
+  }
+ },
+ {
+  "model": "GCNLabel",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.24021040398028748,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.24021040398028748
+  }
+ },
+ {
+  "model": "GaussianProcess",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2078168832550577,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2078168832550577
+  }
+ },
+ {
+  "model": "GradientBoosting",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.24230764468815877,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.24230764468815877
+  }
+ },
+ {
+  "model": "IDW",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.22544422766046862,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.22544422766046862
+  }
+ },
+ {
+  "model": "LinearTrend",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.5616849046444565,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.5616849046444565
+  }
+ },
+ {
+  "model": "NNGLS",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2026761123814554,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2026761123814554
+  }
+ },
+ {
+  "model": "NeuralProcess",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2097902051367601,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2097902051367601
+  }
+ },
+ {
+  "model": "OrdinaryKriging",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.20763943666174392,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.20763943666174392
+  }
+ },
+ {
+  "model": "RFResidualKriging",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.20959302184700962,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.20959302184700962
+  }
+ },
+ {
+  "model": "RFsp",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2372562071893205,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2372562071893205
+  }
+ },
+ {
+  "model": "RandomForest",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.26591983524317897,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.26591983524317897
+  }
+ },
+ {
+  "model": "RegressionKriging",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.20514189122603027,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.20514189122603027
+  }
+ },
+ {
+  "model": "TabICL",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.21288694055916668,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.21288694055916668,
+   "results_tuned_ctxrandom/kaust3a1z1": 0.2596562727765802,
+   "results_tuned_ctxrandom/kaust3a1z1f": 0.2326032725808373
+  }
+ },
+ {
+  "model": "TabPFN",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.22436216552893834,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.22436216552893834,
+   "results_tuned_ctxrandom/kaust3a1z1": 0.33851211416284793,
+   "results_tuned_ctxrandom/kaust3a1z1f": 0.278530596322014
+  }
+ },
+ {
+  "model": "TabPFN35",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.20800203997294742,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.20800203997294742
+  }
+ },
+ {
+  "model": "TrendCoordMLP",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.3322038911664805,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.3322038911664805
+  }
+ },
+ {
+  "model": "TrendDeepKriging",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.2324565510069397,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.2324565510069397
+  }
+ },
+ {
+  "model": "TrendDeepKrigingPaper",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.21535504193434454,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.21535504193434454
+  }
+ },
+ {
+  "model": "UniversalKriging",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.20280066180516462,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.20280066180516462
+  }
+ },
+ {
+  "model": "VecchiaGP",
+  "chosen": "results_tuned/kaust3a1z1",
+  "inner": 0.20507612182299625,
+  "candidates": {
+   "results_tuned/kaust3a1z1": 0.20507612182299625
+  }
+ }
+]

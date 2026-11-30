@@ -1,0 +1,8 @@
+alps land_sea_mask {'y': 74, 'x': 117}  land frac (>=0.5) 0.89
+carpathians land_sea_mask {'y': 159, 'x': 179}  land frac (>=0.5) 1.00
+pyrenees land_sea_mask {'y': 105, 'x': 157}  land frac (>=0.5) 0.68
+alps orography {'y': 74, 'x': 117}  min -24 max 3268
+carpathians orography {'y': 159, 'x': 179}  min -3 max 1905
+pyrenees orography {'y': 105, 'x': 157}  min -16 max 2492
+check alps land_sea_mask max |diff| vs archive_test/grid: 0.0
+check alps orography max |diff| vs archive_test/grid: 0.0

@@ -1,0 +1,179 @@
+{
+ "source": "kaust3a1z1f (full information) merged with the test-day-only runs by inner-CV score",
+ "choices": [
+  {
+   "model": "CoordCovMLP",
+   "inner_without": null,
+   "inner_with": 0.28256220267470844,
+   "uses_extra_information": true
+  },
+  {
+   "model": "CoordMLP",
+   "inner_without": 0.4076237852208873,
+   "inner_with": 0.4076237852208873,
+   "uses_extra_information": false
+  },
+  {
+   "model": "DeepKrigingPaper",
+   "inner_without": null,
+   "inner_with": 0.2190675251131479,
+   "uses_extra_information": true
+  },
+  {
+   "model": "DeepKrigingPaperCoordsOnly",
+   "inner_without": 0.21921483510281572,
+   "inner_with": 0.2191173171777639,
+   "uses_extra_information": true
+  },
+  {
+   "model": "Diffusion",
+   "inner_without": 0.2429214811486648,
+   "inner_with": 0.22484731174816872,
+   "uses_extra_information": true
+  },
+  {
+   "model": "FlowMatching",
+   "inner_without": 0.23807609259446422,
+   "inner_with": 0.22523433188307465,
+   "uses_extra_information": true
+  },
+  {
+   "model": "GaussianProcess",
+   "inner_without": 0.2078168832550577,
+   "inner_with": 0.21280852980632062,
+   "uses_extra_information": false
+  },
+  {
+   "model": "GradientBoosting",
+   "inner_without": 0.2693252580705547,
+   "inner_with": 0.24230764468815877,
+   "uses_extra_information": true
+  },
+  {
+   "model": "IDW",
+   "inner_without": 0.22544422766046862,
+   "inner_with": 0.22544422766046862,
+   "uses_extra_information": false
+  },
+  {
+   "model": "LinearTrend",
+   "inner_without": 0.9370972533652617,
+   "inner_with": 0.5616849046444565,
+   "uses_extra_information": true
+  },
+  {
+   "model": "NNGLS",
+   "inner_without": 0.20768222810582776,
+   "inner_with": 0.2026761123814554,
+   "uses_extra_information": true
+  },
+  {
+   "model": "NeuralProcess",
+   "inner_without": 0.21124802439499768,
+   "inner_with": 0.2097902051367601,
+   "uses_extra_information": true
+  },
+  {
+   "model": "OrdinaryKriging",
+   "inner_without": 0.20763943666174392,
+   "inner_with": 0.20763943666174392,
+   "uses_extra_information": false
+  },
+  {
+   "model": "RFResidualKriging",
+   "inner_without": 0.21379800335798205,
+   "inner_with": 0.20959302184700962,
+   "uses_extra_information": true
+  },
+  {
+   "model": "RFsp",
+   "inner_without": 0.24996650026865702,
+   "inner_with": 0.2372562071893205,
+   "uses_extra_information": true
+  },
+  {
+   "model": "RandomForest",
+   "inner_without": 0.28537678479459694,
+   "inner_with": 0.26591983524317897,
+   "uses_extra_information": true
+  },
+  {
+   "model": "RegressionKriging",
+   "inner_without": 0.20763957954491544,
+   "inner_with": 0.20514189122603027,
+   "uses_extra_information": true
+  },
+  {
+   "model": "TabICL",
+   "inner_without": 0.22365007217176563,
+   "inner_with": 0.21288694055916668,
+   "uses_extra_information": true
+  },
+  {
+   "model": "TabPFN",
+   "inner_without": 0.24242583626162148,
+   "inner_with": 0.22436216552893834,
+   "uses_extra_information": true
+  },
+  {
+   "model": "TabPFN35",
+   "inner_without": 0.21411017960875856,
+   "inner_with": 0.20800203997294742,
+   "uses_extra_information": true
+  },
+  {
+   "model": "TrendCoordMLP",
+   "inner_without": 0.4030655872905441,
+   "inner_with": 0.3322038911664805,
+   "uses_extra_information": true
+  },
+  {
+   "model": "TrendDeepKrigingPaper",
+   "inner_without": 0.21872221677431586,
+   "inner_with": 0.21535504193434454,
+   "uses_extra_information": true
+  },
+  {
+   "model": "UniversalKriging",
+   "inner_without": 0.20764436454038093,
+   "inner_with": 0.20280066180516462,
+   "uses_extra_information": true
+  },
+  {
+   "model": "VecchiaGP",
+   "inner_without": 0.20767419981703455,
+   "inner_with": 0.20507612182299625,
+   "uses_extra_information": true
+  },
+  {
+   "model": "DeepKrigingCoordsOnly",
+   "inner_without": 0.24510166925099153,
+   "inner_with": 0.24583276899926387,
+   "uses_extra_information": false
+  },
+  {
+   "model": "DeepKriging",
+   "inner_without": 0.22996358885369853,
+   "inner_with": 0.2242414799510653,
+   "uses_extra_information": true
+  },
+  {
+   "model": "TrendDeepKriging",
+   "inner_without": 0.24212035382043634,
+   "inner_with": 0.2324565510069397,
+   "uses_extra_information": true
+  },
+  {
+   "model": "GCN",
+   "inner_without": 0.4935222194416194,
+   "inner_with": 0.302102775252939,
+   "uses_extra_information": true
+  },
+  {
+   "model": "GCNLabel",
+   "inner_without": 0.2593589524722343,
+   "inner_with": 0.24021040398028748,
+   "uses_extra_information": true
+  }
+ ]
+}

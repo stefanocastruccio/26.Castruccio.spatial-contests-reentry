@@ -1,0 +1,340 @@
+\begin{thebibliography}{54}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\providecommand{\eprint}[2][]{\url{#2}}
+ \bibcommenthead
+
+\bibitem[{Abdulah et~al.(2018)Abdulah, Ltaief, Sun, Genton, and
+  Keyes}]{abdulah2018exageostat}
+Abdulah S, Ltaief H, Sun Y, et~al (2018) {ExaGeoStat}: a high performance
+  unified software for geostatistics on manycore systems. IEEE Transactions on
+  Parallel and Distributed Systems 29(12):2771--2784.
+  \doi{10.1109/TPDS.2018.2850749}
+
+\bibitem[{Abdulah et~al.(2022)Abdulah, Alamri, Nag, Sun, Ltaief, Keyes, and
+  Genton}]{abdulah2022}
+Abdulah S, Alamri F, Nag P, et~al (2022) The second competition on spatial
+  statistics for large datasets. Journal of Data Science 20(4):439--460.
+  \doi{10.6339/22-JDS1076}
+
+\bibitem[{Breiman(2001)}]{breiman2001}
+Breiman L (2001) Random forests. Machine Learning 45(1):5--32.
+  \doi{10.1023/A:1010933404324}
+
+\bibitem[{Chen et~al.(2024)Chen, Li, Reich, and Sun}]{chen2024deepkriging}
+Chen W, Li Y, Reich BJ, et~al (2024) {DeepKriging}: spatially dependent deep
+  neural networks for spatial prediction. Statistica Sinica 34(1):291--311.
+  \doi{10.5705/ss.202021.0277}
+
+\bibitem[{{Copernicus Climate Change Service}(2022)}]{cerraland}
+{Copernicus Climate Change Service} (2022) {CERRA-Land} sub-daily regional
+  reanalysis data for {Europe} from 1984 to present. Copernicus Climate Change
+  Service (C3S) Climate Data Store (CDS), \doi{10.24381/cds.a7f3cd0b}
+
+\bibitem[{Cressie(1993)}]{cressie1993}
+Cressie N (1993) Statistics for Spatial Data, revised edn. Wiley, New York,
+  \doi{10.1002/9781119115151}
+
+\bibitem[{Datta et~al.(2016)Datta, Banerjee, Finley, and
+  Gelfand}]{datta2016nngp}
+Datta A, Banerjee S, Finley AO, et~al (2016) Hierarchical nearest-neighbor
+  {Gaussian} process models for large geostatistical datasets. Journal of the
+  American Statistical Association 111(514):800--812.
+  \doi{10.1080/01621459.2015.1044091}
+
+\bibitem[{Diebold and Mariano(1995)}]{diebold1995}
+Diebold FX, Mariano RS (1995) Comparing predictive accuracy. Journal of
+  Business \& Economic Statistics 13(3):253--263.
+  \doi{10.1080/07350015.1995.10524599}
+
+\bibitem[{Dubois(1998)}]{dubois1998}
+Dubois G (1998) Spatial interpolation comparison 97: foreword and introduction.
+  Journal of Geographic Information and Decision Analysis 2(2):1--10
+
+\bibitem[{Dubois(2005)}]{dubois2005}
+Dubois G (ed)  (2005) Automatic Mapping Algorithms for Routine and Emergency
+  Monitoring Data. Report on the Spatial Interpolation Comparison ({SIC2004})
+  Exercise. EUR 21595 EN, Office for Official Publications of the European
+  Communities, Luxembourg,
+  \urlprefix\url{https://publications.jrc.ec.europa.eu/repository/handle/JRC31071},
+  accessed 29 Nov 2026, 14:16 EST
+
+\bibitem[{Dubois and Galmarini(2005)}]{dubois2005intro}
+Dubois G, Galmarini S (2005) Introduction to the {Spatial Interpolation
+  Comparison (SIC)} 2004 exercise and presentation of the datasets. Applied GIS
+  1(2). \doi{10.2104/ag050009}
+
+\bibitem[{Dubois et~al.(2003)Dubois, Malczewski, and De~Cort}]{dubois2003}
+Dubois G, Malczewski J, De~Cort M (eds)  (2003) Mapping Radioactivity in the
+  Environment: Spatial Interpolation Comparison 97. EUR 20667 EN, Office for
+  Official Publications of the European Communities, Luxembourg,
+  \urlprefix\url{https://publications.jrc.ec.europa.eu/repository/handle/JRC24971},
+  accessed 29 Nov 2026, 14:16 EST
+
+\bibitem[{Finley et~al.(2019)Finley, Datta, Cook, Morton, Andersen, and
+  Banerjee}]{finley2019nngp}
+Finley AO, Datta A, Cook BD, et~al (2019) Efficient algorithms for {Bayesian}
+  nearest neighbor {Gaussian} processes. Journal of Computational and Graphical
+  Statistics 28(2):401--414. \doi{10.1080/10618600.2018.1537924}
+
+\bibitem[{Friedman(2001)}]{friedman2001gbm}
+Friedman JH (2001) Greedy function approximation: a gradient boosting machine.
+  The Annals of Statistics 29(5):1189--1232. \doi{10.1214/aos/1013203451}
+
+\bibitem[{Garnelo et~al.(2018)Garnelo, Schwarz, Rosenbaum, Viola, Rezende,
+  Eslami, and Teh}]{garnelo2018np}
+Garnelo M, Schwarz J, Rosenbaum D, et~al (2018) Neural processes. Presented at
+  the ICML 2018 Workshop on Theoretical Foundations and Applications of Deep
+  Generative Models,
+  {\href{https://arxiv.org/abs/1807.01622}{{arXiv:1807.01622}}}
+
+\bibitem[{Genton and Furrer(2003)}]{genton2003}
+Genton MG, Furrer R (2003) Analysis of rainfall data by simple good sense: is
+  spatial statistics worth the trouble? In: Dubois G, Malczewski J, De~Cort M
+  (eds) Mapping Radioactivity in the Environment: Spatial Interpolation
+  Comparison 97. EUR 20667 EN, Office for Official Publications of the European
+  Communities, Luxembourg, p 45--50,
+  \urlprefix\url{https://publications.jrc.ec.europa.eu/repository/handle/JRC24971},
+  accessed 29 Nov 2026, 14:16 EST
+
+\bibitem[{Gerber et~al.(2018)Gerber, de~Jong, Schaepman, Schaepman-Strub, and
+  Furrer}]{gerber2018gapfill}
+Gerber F, de~Jong R, Schaepman ME, et~al (2018) Predicting missing values in
+  spatio-temporal remote sensing data. IEEE Transactions on Geoscience and
+  Remote Sensing 56(5):2841--2853. \doi{10.1109/TGRS.2017.2785240}
+
+\bibitem[{Gilardi and Bengio(2003)}]{gilardi2003}
+Gilardi N, Bengio S (2003) Comparison of four machine learning algorithms for
+  spatial data analysis. In: Dubois G, Malczewski J, De~Cort M (eds) Mapping
+  Radioactivity in the Environment: Spatial Interpolation Comparison 97. EUR
+  20667 EN, Office for Official Publications of the European Communities,
+  Luxembourg, p 222--237,
+  \urlprefix\url{https://publications.jrc.ec.europa.eu/repository/handle/JRC24971},
+  accessed 29 Nov 2026, 14:16 EST
+
+\bibitem[{Gneiting and Raftery(2007)}]{gneiting2007}
+Gneiting T, Raftery AE (2007) Strictly proper scoring rules, prediction, and
+  estimation. Journal of the American Statistical Association
+  102(477):359--378. \doi{10.1198/016214506000001437}
+
+\bibitem[{Gneiting et~al.(2007)Gneiting, Balabdaoui, and
+  Raftery}]{gneiting2007calibration}
+Gneiting T, Balabdaoui F, Raftery AE (2007) Probabilistic forecasts,
+  calibration and sharpness. Journal of the Royal Statistical Society: Series B
+  (Statistical Methodology) 69(2):243--268.
+  \doi{10.1111/j.1467-9868.2007.00587.x}
+
+\bibitem[{Gneiting et~al.(2010)Gneiting, Kleiber, and
+  Schlather}]{gneiting2010matern}
+Gneiting T, Kleiber W, Schlather M (2010) Mat{\'e}rn cross-covariance functions
+  for multivariate random fields. Journal of the American Statistical
+  Association 105(491):1167--1177. \doi{10.1198/jasa.2010.tm09420}
+
+\bibitem[{Guinness(2018)}]{guinness2018}
+Guinness J (2018) Permutation and grouping methods for sharpening {Gaussian}
+  process approximations. Technometrics 60(4):415--429.
+  \doi{10.1080/00401706.2018.1437476}
+
+\bibitem[{Han et~al.(2022)Han, Zheng, and Zhou}]{han2022card}
+Han X, Zheng H, Zhou M (2022) {CARD}: classification and regression diffusion
+  models. In: Advances in Neural Information Processing Systems, pp
+  18100--18115, \doi{10.52202/068431-1316}
+
+\bibitem[{Heaton et~al.(2019)Heaton, Datta, Finley, Furrer, Guinness,
+  Guhaniyogi, Gerber, Gramacy, Hammerling, Katzfuss, Lindgren, Nychka, Sun, and
+  Zammit-Mangion}]{heaton2019}
+Heaton MJ, Datta A, Finley AO, et~al (2019) A case study competition among
+  methods for analyzing large spatial data. Journal of Agricultural, Biological
+  and Environmental Statistics 24(3):398--425. \doi{10.1007/s13253-018-00348-w}
+
+\bibitem[{Hengl et~al.(2018)Hengl, Nussbaum, Wright, Heuvelink, and
+  Gr{\"a}ler}]{hengl2018}
+Hengl T, Nussbaum M, Wright MN, et~al (2018) Random forest as a generic
+  framework for predictive modeling of spatial and spatio-temporal variables.
+  PeerJ 6:e5518. \doi{10.7717/peerj.5518}
+
+\bibitem[{Hering and Genton(2011)}]{hering2011}
+Hering AS, Genton MG (2011) Comparing spatial predictions. Technometrics
+  53(4):414--425. \doi{10.1198/TECH.2011.10136}
+
+\bibitem[{Ho et~al.(2020)Ho, Jain, and Abbeel}]{ho2020}
+Ho J, Jain A, Abbeel P (2020) Denoising diffusion probabilistic models. In:
+  Advances in Neural Information Processing Systems, pp 6840--6851,
+  \urlprefix\url{https://proceedings.neurips.cc/paper_files/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html}
+
+\bibitem[{Hollmann et~al.(2025)Hollmann, M{\"u}ller, Purucker, Krishnakumar,
+  K{\"o}rfer, Hoo, Schirrmeister, and Hutter}]{hollmann2025}
+Hollmann N, M{\"u}ller S, Purucker L, et~al (2025) Accurate predictions on
+  small data with a tabular foundation model. Nature 637:319--326.
+  \doi{10.1038/s41586-024-08328-6}
+
+\bibitem[{Huang et~al.(2021)Huang, Abdulah, Sun, Ltaief, Keyes, and
+  Genton}]{huang2021}
+Huang H, Abdulah S, Sun Y, et~al (2021) Competition on spatial statistics for
+  large datasets. Journal of Agricultural, Biological and Environmental
+  Statistics 26(4):580--595. \doi{10.1007/s13253-021-00457-z}
+
+\bibitem[{J{\"a}ger et~al.(2026)J{\"a}ger, Erickson, Grinsztajn, Birkel,
+  Fl{\"o}ge et~al.}]{priorlabs2026tabpfn35}
+J{\"a}ger B, Erickson N, Grinsztajn L, et~al (2026) {TabPFN-3.5}: technical
+  report. {Prior Labs}. Model weights:
+  \url{https://huggingface.co/Prior-Labs/tabpfn_3_5}. Accessed 29 Nov 2026,
+  14:16 EST, {\href{https://arxiv.org/abs/2609.17895}{{arXiv:2609.17895}}}
+
+\bibitem[{Katzfuss and Guinness(2021)}]{katzfuss2021vecchia}
+Katzfuss M, Guinness J (2021) A general framework for {Vecchia} approximations
+  of {Gaussian} processes. Statistical Science 36(1):124--141.
+  \doi{10.1214/19-STS755}
+
+\bibitem[{Ke et~al.(2017)Ke, Meng, Finley, Wang, Chen, Ma, Ye, and
+  Liu}]{ke2017lightgbm}
+Ke G, Meng Q, Finley T, et~al (2017) {LightGBM}: a highly efficient gradient
+  boosting decision tree. In: Advances in Neural Information Processing
+  Systems,
+  \urlprefix\url{https://proceedings.neurips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
+
+\bibitem[{Kim et~al.(2019)Kim, Mnih, Schwarz, Garnelo, Eslami, Rosenbaum,
+  Vinyals, and Teh}]{kim2019anp}
+Kim H, Mnih A, Schwarz J, et~al (2019) Attentive neural processes. In:
+  Proceedings of the 7th International Conference on Learning Representations
+  (ICLR 2019), New Orleans, USA,
+  \urlprefix\url{https://openreview.net/forum?id=SkE6PjC9KX}, accessed 29 Nov
+  2026, 14:21 EST,
+  {\href{https://arxiv.org/abs/1901.05761}{{arXiv:1901.05761}}}
+
+\bibitem[{Kipf and Welling(2017)}]{kipf2017}
+Kipf TN, Welling M (2017) Semi-supervised classification with graph
+  convolutional networks. In: Proceedings of the 5th International Conference
+  on Learning Representations (ICLR 2017), Toulon, France,
+  \urlprefix\url{https://openreview.net/forum?id=SJU4ayYgl}, accessed 29 Nov
+  2026, 14:21 EST,
+  {\href{https://arxiv.org/abs/1609.02907}{{arXiv:1609.02907}}}
+
+\bibitem[{Klemmer et~al.(2025)Klemmer, Rolf, Robinson, Mackey, and
+  Ru{\ss}wurm}]{klemmer2023satclip}
+Klemmer K, Rolf E, Robinson C, et~al (2025) {SatCLIP}: global, general-purpose
+  location embeddings with satellite imagery. In: Proceedings of the AAAI
+  Conference on Artificial Intelligence, pp 4347--4355,
+  \doi{10.1609/aaai.v39i4.32457}
+
+\bibitem[{Lahiri(2003)}]{lahiri2003}
+Lahiri SN (2003) Resampling Methods for Dependent Data. Springer Series in
+  Statistics, Springer, New York, \doi{10.1007/978-1-4757-3803-2}
+
+\bibitem[{Lindgren et~al.(2011)Lindgren, Rue, and
+  Lindstr{\"o}m}]{lindgren2011spde}
+Lindgren F, Rue H, Lindstr{\"o}m J (2011) An explicit link between {Gaussian}
+  fields and {Gaussian} {Markov} random fields: the stochastic partial
+  differential equation approach. Journal of the Royal Statistical Society:
+  Series B 73(4):423--498. \doi{10.1111/j.1467-9868.2011.00777.x}
+
+\bibitem[{Lipman et~al.(2023)Lipman, Chen, Ben-Hamu, Nickel, and
+  Le}]{lipman2023}
+Lipman Y, Chen RTQ, Ben-Hamu H, et~al (2023) Flow matching for generative
+  modeling. In: Proceedings of the 11th International Conference on Learning
+  Representations (ICLR 2023), Kigali, Rwanda,
+  \urlprefix\url{https://openreview.net/forum?id=PqvMRDCJT9t}, accessed 29 Nov
+  2026, 14:21 EST,
+  {\href{https://arxiv.org/abs/2210.02747}{{arXiv:2210.02747}}}
+
+\bibitem[{Meinshausen(2006)}]{meinshausen2006}
+Meinshausen N (2006) Quantile regression forests. Journal of Machine Learning
+  Research 7(35):983--999.
+  \urlprefix\url{https://jmlr.org/papers/v7/meinshausen06a.html}, accessed 29
+  Nov 2026, 14:16 EST
+
+\bibitem[{Mil{\`a} et~al.(2022)Mil{\`a}, Mateu, Pebesma, and Meyer}]{mila2022}
+Mil{\`a} C, Mateu J, Pebesma E, et~al (2022) Nearest neighbour distance
+  matching leave-one-out cross-validation for map validation. Methods in
+  Ecology and Evolution 13(6):1304--1316. \doi{10.1111/2041-210X.13851}
+
+\bibitem[{Nguyen and Grover(2022)}]{nguyen2022tnp}
+Nguyen T, Grover A (2022) Transformer neural processes: uncertainty-aware meta
+  learning via sequence modeling. In: Proceedings of the 39th International
+  Conference on Machine Learning, pp 16569--16594,
+  \urlprefix\url{https://proceedings.mlr.press/v162/nguyen22b.html}, accessed
+  29 Nov 2026, 14:16 EST
+
+\bibitem[{Nychka et~al.(2015)Nychka, Bandyopadhyay, Hammerling, Lindgren, and
+  Sain}]{nychka2015lattice}
+Nychka D, Bandyopadhyay S, Hammerling D, et~al (2015) A multiresolution
+  {Gaussian} process model for the analysis of large spatial datasets. Journal
+  of Computational and Graphical Statistics 24(2):579--599.
+  \doi{10.1080/10618600.2014.914946}
+
+\bibitem[{Pebesma(2004)}]{pebesma2004}
+Pebesma EJ (2004) Multivariable geostatistics in {S}: the gstat package.
+  Computers \& Geosciences 30(7):683--691. \doi{10.1016/j.cageo.2004.03.012}
+
+\bibitem[{Qu et~al.(2025)Qu, Holzm{\"u}ller, Varoquaux, and
+  Le~Morvan}]{qu2025tabicl}
+Qu J, Holzm{\"u}ller D, Varoquaux G, et~al (2025) {TabICL}: a tabular
+  foundation model for in-context learning on large data. In: Proceedings of
+  the 42nd International Conference on Machine Learning, pp 50817--50847,
+  \urlprefix\url{https://proceedings.mlr.press/v267/qu25d.html}, accessed 29
+  Nov 2026, 14:16 EST
+
+\bibitem[{Qu et~al.(2026)Qu, Holzm{\"u}ller, Varoquaux, and
+  Le~Morvan}]{qu2026tabiclv2}
+Qu J, Holzm{\"u}ller D, Varoquaux G, et~al (2026) {TabICLv2}: a better, faster,
+  scalable, and open tabular foundation model. In: Proceedings of the 43rd
+  International Conference on Machine Learning, pp 102477--102555,
+  \urlprefix\url{https://proceedings.mlr.press/v306/qu26a.html}, accessed 29
+  Nov 2026, 14:16 EST
+
+\bibitem[{Rue et~al.(2009)Rue, Martino, and Chopin}]{rue2009inla}
+Rue H, Martino S, Chopin N (2009) Approximate {Bayesian} inference for latent
+  {Gaussian} models by using integrated nested {Laplace} approximations.
+  Journal of the Royal Statistical Society: Series B 71(2):319--392.
+  \doi{10.1111/j.1467-9868.2008.00700.x}
+
+\bibitem[{Thieken(2003)}]{thieken2003}
+Thieken AH (2003) Estimating daily regional rainfall fields by multiquadric
+  functions: accuracy of interpolation and decision making. In: Dubois G,
+  Malczewski J, De~Cort M (eds) Mapping Radioactivity in the Environment:
+  Spatial Interpolation Comparison 97. EUR 20667 EN, Office for Official
+  Publications of the European Communities, Luxembourg, p 63--77,
+  \urlprefix\url{https://publications.jrc.ec.europa.eu/repository/handle/JRC24971},
+  accessed 29 Nov 2026, 14:16 EST
+
+\bibitem[{Timonin and Savelieva(2005)}]{timonin2005}
+Timonin V, Savelieva E (2005) Spatial prediction of radioactivity using general
+  regression neural network. Applied GIS 1(2):19.1--19.14.
+  \doi{10.2104/ag050019}
+
+\bibitem[{Vecchia(1988)}]{vecchia1988}
+Vecchia AV (1988) Estimation and model identification for continuous spatial
+  processes. Journal of the Royal Statistical Society: Series B 50(2):297--312.
+  \doi{10.1111/j.2517-6161.1988.tb01729.x}
+
+\bibitem[{Vivanco~Cepeda et~al.(2023)Vivanco~Cepeda, Nayak, and
+  Shah}]{vivanco2023geoclip}
+Vivanco~Cepeda V, Nayak GK, Shah M (2023) {GeoCLIP}: clip-inspired alignment
+  between locations and images for effective worldwide geo-localization. In:
+  Advances in Neural Information Processing Systems, pp 8690--8701,
+  \doi{10.52202/075280-0379}
+
+\bibitem[{Wendland(1995)}]{wendland1995}
+Wendland H (1995) Piecewise polynomial, positive definite and compactly
+  supported radial functions of minimal degree. Advances in Computational
+  Mathematics 4(1):389--396. \doi{10.1007/BF02123482}
+
+\bibitem[{Xu and Genton(2017)}]{xu2017tukey}
+Xu G, Genton MG (2017) Tukey $g$-and-$h$ random fields. Journal of the American
+  Statistical Association 112(519):1236--1249.
+  \doi{10.1080/01621459.2016.1205501}
+
+\bibitem[{Zammit-Mangion et~al.(2022)Zammit-Mangion, Ng, Vu, and
+  Filippone}]{zammitmangion2022}
+Zammit-Mangion A, Ng TLJ, Vu Q, et~al (2022) Deep compositional spatial models.
+  Journal of the American Statistical Association 117(540):1787--1808.
+  \doi{10.1080/01621459.2021.1887741}
+
+\bibitem[{Zhan and Datta(2025)}]{zhan2025nngls}
+Zhan W, Datta A (2025) Neural networks for geospatial data. Journal of the
+  American Statistical Association 120(549):535--547.
+  \doi{10.1080/01621459.2024.2356293}
+
+\end{thebibliography}

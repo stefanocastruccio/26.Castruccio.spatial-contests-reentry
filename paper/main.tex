@@ -1,0 +1,638 @@
+\documentclass[pdflatex,sn-basic]{sn-jnl}
+% Springer Nature LaTeX template (sn-jnl.cls, Basic Springer author-year style sn-basic.bst). Compile with pdflatex + bibtex.
+\usepackage{booktabs,array,graphicx,xcolor,amsmath,amssymb}
+% JABES submission format: letter paper, one-inch margins, 12-point type, double spacing (bibliography single spaced)
+\usepackage{setspace}
+\geometry{letterpaper,margin=1in,bindingoffset=0mm}
+\graphicspath{{./figs/}}
+\raggedbottom
+% the generated tables set their own size and centring and scale their tabulars with \resizebox, which the class's
+% threeparttable wrapper of the table environment does not allow: use the standard table environment
+\let\table\tableorg\let\endtable\endtableorg
+
+\begin{document}
+\fontsize{12}{14.5}\selectfont\doublespacing
+\title[Re-entering Spatial Prediction Contests]{Re-entering Thirty Years of Spatial Prediction Contests and Designing the Next}
+\author*[1]{\fnm{Stefano} \sur{Castruccio}}\email{scastruc@nd.edu}
+\affil*[1]{\orgdiv{Department of Applied and Computational Mathematics and Statistics}, \orgname{University of Notre Dame},
+\orgaddress{\city{Notre Dame}, \state{Indiana}, \country{USA}}}
+
+\abstract{Blind prediction competitions have been a cornerstone of model development in spatial statistics. Yet each competition
+tested only a subset of established methods, and machine learning has since produced deep,
+generative and pretrained models. Would a wider range of models, some classical methods the teams did not enter and new ones,
+change the leaderboards? We re-enter five competitions with twenty-five methods, using the original data, test sets and scores.
+The leaderboards would largely stand. Our best entry scores below the original winner on six of the twenty-nine,
+but only slightly, and by a resolved margin only once. On two non-Gaussian fields an untransformed Gaussian process leads.
+Methods differ mainly far from the observations, where predictions rest on assumptions. This suggests that what
+matters is how well these assumptions match the data at the scales the sampling design probes, not a method's recency. We outline a new kind of competition, on data that strain classical assumptions, scored on
+full predictive distributions and run in a standardized environment, which agentic AI workflows make practical; a pilot
+shows that releasing archives of past fields lets generative models move beyond kriging.}
+
+\keywords{Deep learning, Foundation models, Kriging, Prediction competitions, Spatial prediction, Uncertainty quantification}
+
+\maketitle
+
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+%=====================================================================
+Blind prediction competitions are a recognized engine of methodological progress, from forecasting \citep{makridakis2020m4} to machine learning, where much of the field has advanced through shared datasets scored on hidden test sets
+(the common task framework, \citealp{donoho2017}). The Netflix Prize offered US\$1
+million to the first team that improved the RMSE of the company's movie-rating predictions by 10\%
+\citep{bennett2007netflix}, and in the ImageNet challenge a deep convolutional network won by a wide margin in
+2012, a result that led to the widespread adoption of deep networks in computer vision \citep{russakovsky2015imagenet}. The M4 forecasting competition, on 100{,}000
+time series, showed the value of training one model across many series rather than one series at a time
+\citep{makridakis2020m4}. This idea made it possible to forecast entirely new time series (zero-shot forecasting; \citealp{oreshkin2021zeroshot}) and led to
+models pretrained on large collections of series, today's foundation models for time series \citep{ansari2024chronos}.
+
+Spatial statistics has its own tradition of
+such competitions. \citet{englund1990} gave the same data to twelve
+geostatisticians and found a ``variance of geostatisticians'' as large as the variance of the data. The Spatial
+Interpolation Comparison of 1997 \citep[SIC97;][]{dubois1998,dubois2003} opened the exercise to anyone: participants
+received daily rainfall at 100 Swiss stations and predicted 367 withheld ones. SIC2004 \citep{dubois2005} asked for
+automatic algorithms able to map ambient radioactivity in routine conditions and in a simulated emergency.
+\citet{heaton2019} compared twelve methods for large spatial data on a satellite land-surface temperature field; their aim
+was to compare ways of fitting one prescribed model (an exponential covariance with a linear trend in the coordinates). The
+KAUST competitions \citep{huang2021,abdulah2022} compared approximations of Gaussian process inference on tens of thousands
+of simulated locations. Comparative studies outside formal competitions find no method
+uniformly best \citep{li2011review,heuvelink2022}. Each competition produced a leaderboard that reflected the state of the art of its time, but it tested only a subset of
+established methods: no team in the second KAUST competition, for instance, entered kriging with external drift.
+
+The methodological landscape has since changed. Random forests with spatial features \citep{hengl2018}, neural networks on
+coordinates or radial basis expansions \citep{chen2024deepkriging}, graph neural networks \citep{kipf2017}, diffusion and
+flow-matching generative models \citep{ho2020,lipman2023} and pretrained foundation models for tables
+\citep{hollmann2025,qu2026tabiclv2,priorlabs2026tabpfn35} and locations \citep{vivanco2023geoclip,klemmer2023satclip} are now routinely proposed for
+spatial prediction \citep{wikle2023,nag2023}. These methods are usually demonstrated on new datasets, often large and with complex,
+nonstationary structure, where a flexible model has the advantage. They are rarely, if ever, tested on the datasets of past
+competitions, on which the field has already compared its methods.
+
+Suppose, then, that the spatial prediction competitions of the last thirty years were held again in 2026, with the same
+data, the same test sets and the same scores, and with a wider range of models: the new methods, and some of the classical methods the
+original teams did not enter. Would the leaderboards look different? To answer this question, we re-enter five of the best-known spatial statistics competitions. We run twenty-five methods from seven families,
+from inverse distance weighting and kriging to tabular foundation models and diffusion models, using only the
+information the original participants had; we score them on the original test sets with the organizers' metrics and
+place them on the published leaderboards. None of the
+methods is new: all have been published, and each enters with the configuration
+selected on the training data only, without access to the test data. Running every method with one implementation, under one protocol and in one standardized computing
+environment, on every leaderboard took about 300{,}000 CPU core-hours and 1{,}250 GPU-hours on a shared cluster, a task we
+could achieve only with an agentic AI workflow. The same workflow built a repository that researchers and AI agents
+alike can use to recompute every number in the paper, from a machine-readable list of the paper's claims and the command
+that checks each one: a study and a standard of reproducibility far beyond what a single researcher could reach by hand.
+
+In short, the leaderboards would barely change. Our best entry scores below the original winner on six of the
+twenty-nine leaderboards of Table~\ref{tab:comp}, but only slightly: on four simulated fields, where the winners are very
+close to the optimum, the margins are ties under our rules; on the satellite data, where a graph neural network leads, by an unresolved margin; and only on one simulated field by a barely resolved margin, there by kriging with external drift, a
+classical method the teams did not enter. The contribution of the study is not a new
+ranking of methods but what such a re-entry teaches about spatial prediction and about competitions, and we draw three
+implications. First, on the competitions we re-entered, where most test locations lie near observations, kriging and
+Gaussian processes remain the reference against which a new method should be compared: they give our best entry on
+twenty of the twenty-nine leaderboards and are close to the winner on the others. Second, performance appears to depend on how well a method's assumptions match the
+data, not on how recent the method is: where the field is stationary and well described by a parametric covariance, as
+kriging assumes, flexible models have little to gain, and near the data almost any method does well. Third, these
+datasets cannot separate the leading methods: where the optimal prediction is known, the winners are at or close
+to it, except on one bivariate field, and on the real fields the leading entries differ by less than the sampling variability of one test set. New
+competitions on more challenging data, where the classical assumptions of geostatistics (a stationary, isotropic, Gaussian
+field on a Euclidean domain) fail, can change the picture. We show this with a pilot competition that we designed and ran
+on daily precipitation over the Alps: with a decade or more of past fields released, a diffusion model predicted the
+distribution of the rain better than kriging, and its accuracy on the mean improved steadily with the length of the
+archive until, with 30 years, it was ahead of kriging.
+
+Section~\ref{sec:comp} describes the competitions, Section~\ref{sec:methods} the methods and the protocol,
+Section~\ref{sec:results} the results and Section~\ref{sec:discussion} their interpretation and the design of future
+competitions. The full leaderboards, the tuning, the uncertainty of the scores, the calibration of the predictive
+intervals and the implementation details are in the Supporting Information.
+
+%=====================================================================
+\section{The competitions}\label{sec:comp}
+%=====================================================================
+The five competitions are SIC97, daily rainfall at Swiss stations \citep{dubois2003}; SIC2004, gamma dose rates at
+German monitoring stations in a routine and an emergency scenario \citep{dubois2005}; MODIS, a satellite land-surface
+temperature field, with a field simulated on the same grid \citep{heaton2019}; and the first and second KAUST
+competitions, KAUST1 and KAUST2, on simulated fields \citep{huang2021,abdulah2022}. Of KAUST1 we re-enter the sixteen
+stationary Mat\'ern fields (G1--G16) and the two non-Gaussian fields (NG1, NG2); of KAUST2, the fields with a spatially
+varying mean (1a-1) or covariance (1a-2) and the two bivariate fields (3a-1, 3a-2, variables $Z_1$ and $Z_2$), whose
+larger versions are in the Supporting Information (Section~S1). Table~\ref{tab:comp} summarizes the twenty-nine
+leaderboards, twenty-five of them simulated, and Figure~\ref{fig:data} shows the data of the three real-data
+competitions.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{data_maps.png}
+\caption{The real-data competitions, colored by the observed value. In the top panels (a--c), the larger circles with
+a black edge are the training stations, whose values the participants received, and the small dots are the test
+stations, whose values were withheld. (a) SIC97, daily rainfall on 8 May 1986 at 100 training and 367 test stations in Switzerland. (b, c) SIC2004,
+gamma dose rate at 200 training and 808 test stations on the test day, in the routine and the emergency scenario
+(the latter on a logarithmic scale), in the coordinates released by the organizers. (d, e) MODIS land-surface temperature on
+4 August 2016 \citep{heaton2019}: the 105{,}569 training pixels and the 42{,}740 test pixels, hidden by the cloud
+cover of another day; gray: pixels not in the set shown.\label{fig:data}}
+\end{figure*}
+
+\begin{table*}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The competitions re-entered. $n$: training and test locations; entries: number of original entries with
+published scores (in KAUST1, submissions; a team could submit several). KAUST1, KAUST2: the first and second KAUST
+competitions; MODIS: the comparison of \citet{heaton2019}.\label{tab:comp}}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}l>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.4cm}rrlr@{}}\toprule
+Competition & Field & Leaderboards & \multicolumn{1}{c}{$n$ train} & \multicolumn{1}{c}{$n$ test} & Score & Entries \\ \midrule
+SIC97 (1997) & daily rainfall, Switzerland & 1 & 100 & 367 & RMSE & 15 \\
+SIC2004 (2004) & gamma dose rate, Germany & 2 (routine, emergency) & 200 & 808 & MAE & 31 \\
+MODIS (2019) & MODIS land-surface temperature & 1 & 105{,}569 & 42{,}740 & RMSE & 12 \\
+MODIS simulated (2019) & Gaussian, exponential covariance & 1 & 105{,}569 & 44{,}431 & RMSE & 12 \\
+KAUST1 (2021), 1b & simulated Mat\'ern & 16 & 90{,}000 & 10{,}000 & RMSE & 31 \\
+KAUST1 (2021), 2a & simulated non-Gaussian (Tukey $g$-and-$h$) & 2 & 90{,}000 & 10{,}000 & RMSE & 23 \\
+KAUST2 (2022), 1a & simulated, nonstationary & 2 (varying mean, covariance) & 90{,}000 & 10{,}000 & RMSE & 11 \\
+KAUST2 (2022), 3a & simulated bivariate Mat\'ern & 4 (2 datasets $\times$ 2 variables) & 45{,}000 & 5{,}000 & RMSE & 6 \\
+\bottomrule\end{tabular*}
+\end{table*}
+
+In three of the competitions the participants received information besides the coordinates: a digital elevation
+model in SIC97; the measurements of ten earlier days at the same stations in SIC2004, on which they designed their
+automatic algorithms before mapping the test day; and both variables of the bivariate field at the training locations
+in KAUST2 3a.
+
+Section~S1.1 gives further details; two features matter for what follows. First, the
+geometry of the test set: in SIC97, SIC2004 and the KAUST competitions the test locations are interspersed with the
+training locations, whereas on MODIS and its simulated version they form the large contiguous gaps left by the cloud
+cover of another day (Figure~\ref{fig:data}d, e). Second, what is known about the best possible prediction: on the
+simulated fields of KAUST1 1b and KAUST2 3a the organizers also report the prediction with the true model and
+parameters, which is optimal in expectation, and on the simulated MODIS dataset the teams were told to fit the true
+model.
+
+%=====================================================================
+\section{The 2026 methods and the protocol}\label{sec:methods}
+%=====================================================================
+We call \emph{method} a published approach to spatial prediction, such as kriging with external drift or a random
+forest, and \emph{predictor} a version of a method that is tuned and scored as a separate competitor: most methods give
+one predictor, and two give several, run on different inputs. We enter twenty-five methods, thirty-two predictors, in seven families
+(Table~\ref{tab:methods}, whose labels are used in the text, tables and figures; implementation details in Section~S4).
+
+\input{tables/methods}
+
+The seven families are described in Section~S4.1. \emph{Kriging and Gaussian processes} are the
+geostatistical baseline: ordinary kriging, regression kriging and kriging with external drift (KED), with a variogram
+fitted by weighted least squares \citep{cressie1993}; a Gaussian process (GP) with an anisotropic Mat\'ern covariance;
+the Vecchia GP, which fits that covariance by Vecchia likelihood on all the training points
+\citep{vecchia1988,katzfuss2021vecchia,guinness2018}; and the deep compositional spatial model (deepspat;
+\citealp{zammitmangion2022}), a nonstationary Gaussian process that warps the domain with learned functions.
+\emph{Tree ensembles} split on the coordinates and any covariate: the random forest \citep{breiman2001}, RFsp, which
+uses the distances to the observation locations as features \citep{hengl2018}, and gradient boosting
+\citep{ke2017lightgbm}. \emph{Neural networks} take the coordinates as inputs (NN) or a multi-resolution basis of them
+(DeepKriging; \citealp{chen2024deepkriging}); NN-GLS \citep{zhan2025nngls} fits a network trend under a nearest-neighbor
+Gaussian process covariance and kriges its residuals, and the neural process \citep{garnelo2018np} predicts each
+location from its nearest observations. \emph{Generative models}, denoising diffusion and flow matching
+\citep{ho2020,lipman2023}, learn the distribution of the value at a location given its inputs, and predict with the mean
+of their draws. \emph{Graph neural networks} \citep{kipf2017} act on a graph that links each location to its nearest
+neighbors; GCN-L also receives the observed values of the neighbors. \emph{Foundation models} are trained once, in
+advance, on a vast collection of data and are not refitted: the tabular models TabPFN, TabPFN-3.5 and TabICL
+\citep{hollmann2025,priorlabs2026tabpfn35,qu2026tabiclv2} take the training data of a new problem and the test locations
+and return the predictions in a single pass, and the location encoders GeoCLIP and SatCLIP
+\citep{vivanco2023geoclip,klemmer2023satclip} turn the coordinates into features for a network. On the large datasets,
+methods that cannot use all the training points predict each location from its nearest training points, whose number is
+tuned; for the foundation models this conditioning set is called the \emph{context}.
+
+\paragraph*{Protocol.}\hspace{0.5em}Each predictor is fitted on the training data and applied to the test locations,
+which are scored against the published truth with the organizers' metric: RMSE, except MAE for SIC2004, as ranked by its
+organizers. Each of our entries is placed on the original leaderboard: if
+three original entries scored better, it would have placed fourth. It is compared with the winner or, where the
+organizers named none (SIC97, MODIS and its simulated version), with the best published entry.
+
+Every predictor is run with its default settings, and every tuned predictor is scored on twenty configurations (the
+default and nineteen random draws from a model-specific search space), except the tabular foundation models, whose search
+space is a small grid over the number of ensemble members and the size of the context. Each
+configuration is scored by five-fold cross-validation within the training data, which we call inner cross-validation:
+the training locations are split into five folds, each fold is predicted from the other four, and the test data are
+never used. The configuration with the best inner cross-validation score, the default included, is the predictor's
+entry.
+
+The information the participants received besides the coordinates (Section~\ref{sec:comp}) enters our predictors as
+one optional covariate: the station elevation read from the elevation model in SIC97, the mean of
+the ten earlier days at each station in SIC2004 (any two of the ten days are correlated at 0.94 or more, so their mean
+loses little) and the other variable of the pair in KAUST2 3a. In SIC2004 and KAUST2 3a the covariate is
+observed only at the training locations, so at a test location we use its kriging prediction from the training
+locations. To train the predictors on the same kind of value, at each training location we also use a kriging
+prediction, from the other training locations, rather than the observed value. This is redone for every fit, so that
+in inner cross-validation the held-out locations are treated as test locations. Each predictor that can do without the
+covariate, elevation included, uses it only if inner cross-validation favors it, as for any other setting.
+
+The cross-validation folds replicate the test
+geometry: among random folds, spatial blocks and, on MODIS, folds shaped like the released cloud mask, we use the design
+whose held-out points are as far from the remaining data as the test points are from the training data
+\citep{mila2022}. This choice uses
+only the coordinates of the training and test locations, which the participants also had, and no observed values. The
+rule selects random folds on every leaderboard except MODIS and its simulated version. There it selects folds shaped
+like the clouds: each holds out the training pixels covered by a randomly shifted copy of the real cloud mask
+(Section~S2.2).
+
+\paragraph*{Uncertainty in the scores.}\hspace{0.5em}A different but similar test set would give somewhat different
+scores. We measure this with a spatial block bootstrap of the test locations \citep{lahiri2003}, which resamples fifty
+spatially compact blocks of test locations (Section~S2.1). The original predictions are not
+public, so an entry is compared with a published score through the ratio of its resampled score to that score; the
+central 95\% of these ratios is the \emph{marginal} interval, and the difference is \emph{resolved} if this interval
+excludes one. Two of our entries are scored on the same resamples, which gives a much narrower \emph{paired} interval.
+Our score \emph{ties} a published score if the two are equal at the published precision. On 1b and 3a the organizers
+also report the score of the true model with its true parameters, which is optimal in expectation; a winner below it,
+as on 1b and 3a-2, is there by chance, so we also count as a tie any score below the winner's by less than the
+winner's own margin below the true model.
+
+%=====================================================================
+\section{Results}\label{sec:results}
+%=====================================================================
+\begin{figure*}[!t]\centering
+\includegraphics[width=0.9\textwidth]{leaderboards.png}
+\caption{Ten of the twenty-nine leaderboards, with the KAUST ones chosen as representatives (all twenty-nine are in
+Figure~S1). Scores are relative to the original winner; values beyond $+150\%$ are drawn at the
+edge. The bar under each row is the 95\% interval of our best entry against the winner: a margin is resolved only where
+the bar lies entirely on one side of the winner's line, as on 3a-1 $Z_1$. Values below $-20\%$, and the parts of the bars
+that extend past either limit, are also drawn at the edge.\label{fig:leaderboards}}
+\end{figure*}
+
+
+\subsection{The top of the leaderboards}
+Figure~\ref{fig:leaderboards} places the best 2026 entry of each family, baselines aside, on ten representative leaderboards (all
+twenty-nine in Figures~S1 and S2). A 2026 entry beats the best published entry by a
+resolved margin on only one of them, the first
+variable of the bivariate field 3a-1.
+
+\textbf{3a-1, the only (barely) resolved margin.} Here every method that accepts a covariate may use the second
+variable, and inner cross-validation keeps it for all the leading entries. KED beats the winner on the first variable by
+2.0\% (95\% interval $[-3.9\%, -0.2\%]$); without the second variable, our best entry would place third. The margin
+holds at the 95\% level but not at 99\%, nor with 25 rather than 50 bootstrap blocks (Section~S2.1);
+it rests on the second variable, which was given to all predictors only after runs without it had been scored
+(Section~S2.2); and the interval is not adjusted for the many comparisons we make, across
+predictors and across leaderboards. NN-GLS scores $-1.9\%$ ($[-3.8\%, -0.1\%]$), and two more kriging entries are below
+the winner by margins the bootstrap cannot resolve. All remain at least 4.1\% above the organizers' prediction
+with the true bivariate model and parameters.
+
+\textbf{MODIS, lower scores within the bootstrap noise.} Three 2026 entries have a lower RMSE than the best published
+entry, the SPDE approach. GCN-L has the largest margin on any leaderboard with real data, $-8.7\%$, but it is not resolved: its interval, $[-17.8\%, +0.6\%]$, only just includes zero,
+and whether it does depends on the number of bootstrap blocks (Section~S2.1). TabICL
+($-3.1\%$, $[-13.7\%, +7.9\%]$) and KED ($-0.7\%$, $[-12.7\%, +11.8\%]$) are well within the sampling
+noise, KED by little more than the last published digit. GCN-L is also below the SPDE approach in MAE, the other point score
+\citet{heaton2019} report; TabICL and KED are not. The MODIS teams were asked
+to use an exponential correlation where their method allowed it, while our entries chose their own covariance by
+cross-validation. This freedom gives our entries an advantage the teams did not have, so small margins over the
+winner on MODIS are, if anything, expected.
+
+\textbf{3a-2, G14 and G16, negligible margins.} On the two variables of 3a-2 and on G16, the original winners already
+score slightly below the organizers' prediction with the true model and parameters, which no method should beat except by chance. Our best entries score below them by even less, so under our
+rules (Section~\ref{sec:methods}) they tie
+with the original winners rather than beat them. On G14, the original winner is just above that prediction, and
+regression kriging is below it by a margin that vanishes at the published precision, so it ties as well.
+
+\textbf{The other twenty-three leaderboards, second place at best.} In SIC97, NN would have placed second; a post-competition
+mixture of four machine-learning models, which was not a competition entry, reached a lower error \citep{gilardi2003}. In
+SIC2004, NN-GLS would have placed second in the routine scenario, tied at the published precision, and the Vecchia GP
+second in the emergency. On the simulated MODIS dataset, NN-GLS would have placed second. On the other KAUST2
+leaderboards, the Vecchia GP would have placed third on the second variable of 3a-1, KED seventh on 1a-2 and flow
+matching eighth on 1a-1. On the larger versions of 1a and 3a (sub-competitions 1b and 3b, with ten times as many training
+locations), where we entered every predictor at its default configuration, our best entry is within 1\% of the original
+winner on seven of the eight leaderboards, and TabPFN-3.5 scores below it on two by margins the bootstrap does not resolve
+(Section~S1). On KAUST1, apart from the ties on G14 and G16, our best entry would have placed between second (G2, G10 and NG2) and 16th of 32 (G3), among
+submissions separated by less than the sampling noise. On all but one, our best entry is between 0.004\% and 2.7\% behind the
+winner, and every 95\% interval covers zero (Figure~\ref{fig:leaderboards}; Figure~S5). The
+exception is G4, the smoothest field without a nugget, where the Vecchia GP is 3.7\% behind the winner
+($[+0.1\%, +7.5\%]$): the only one of the twenty-nine leaderboards on which a published entry is ahead of every 2026 entry by a resolved margin.
+
+\textbf{Kriging and Gaussian processes, best on 20/29 leaderboards.} Kriging or Gaussian process models are our best
+entry on twenty of the twenty-nine leaderboards: nineteen simulated ones and the SIC2004 emergency. On the other three
+with real data, our best entries come from other families. Where another family leads, kriging and Gaussian processes are still close: their best entry is at
+most 3.7\% behind the winner on every leaderboard.
+
+\textbf{One team, one win.} All of these placements treat each of our thirty-two predictors as a separate competitor. A single team entering the
+competition would instead have submitted one method, chosen before seeing any test score. Had we entered as one team,
+ranked our methods by their cross-validation score on the training data and submitted only the top one (Figure~S2), we would have won only on the first variable of 3a-1, where that method is NN-GLS
+($-1.9\%$, $[-3.8\%, -0.1\%]$). On MODIS, regression kriging would have placed third of 13
+(winner: the SPDE approach; $+8.0\%$, $[-10.4\%, +25.8\%]$), and between second and 25th on the other leaderboards.
+
+\textbf{Calibrating each model matters.} Tuning can improve or degrade the test score, because cross-validation on
+the training data is not the test set. On MODIS it moves KED from eighth with its default settings ($+23.9\%$) to first
+($-0.7\%$; Section~S2), but it moves NN-GLS from second to fourth
+($+2.8\%$ to $+14.9\%$). Overall, however, tuning helps: across the 768 combinations of
+tuned predictor and leaderboard it lowers the test score in 85\% of cases, with a
+median change of $-2.8\%$; where it raises the score, the median loss is 0.5\%.
+
+\textbf{Cross-validation folds that mimic the test set.} The design of the cross-validation folds changes which configuration is selected, and with
+it the test score: in an earlier, not fully comparable set of runs with generic $k$-means blocks instead of the cloud-mask cross-validation folds, the test
+RMSE of a tuned model differed by $-18\%$ to $+25\%$. It
+matters even more for choosing between models: the rank correlation between the cross-validation score of the selected
+configuration and the test score is high on MODIS with the cloud-mask folds and was negative with $k$-means blocks in an
+earlier set of runs. It is low
+on the small competitions, SIC97 and SIC2004, and close to one on KAUST2 (Section~S2). Even the cloud-mask folds remain imperfect in two ways.
+First, they are optimistic: the cross-validation errors are a median 21\% below the test errors.
+Second, they do not identify the best model: they rank regression kriging and ordinary kriging above GCN-L, TabICL and
+KED, the three entries that are best on the test set, so a team choosing by cross-validation would have submitted
+regression kriging and placed third.
+
+
+\subsection{Leaderboards on simulated fields}\label{sec:simulated}
+This section covers the twenty-four KAUST leaderboards, simulated fields whose generating model is known: stationary
+Gaussian fields (1b and 3a), non-Gaussian ones (2a) and nonstationary ones (1a). The
+simulated MODIS dataset is discussed with the real MODIS field in the next section. On a Gaussian field with known
+covariance, kriging is the optimal predictor \citep{stein1999}, so kriging and Gaussian process approaches are
+expected to perform well on the stationary fields.
+
+\textbf{Stationary fields, 1b and 3a: little room for improvement.} These twenty leaderboards are simulated
+stationary Mat\'ern fields with randomly placed test locations: the sixteen Gaussian fields of 1b and the two
+variables of the two bivariate fields of 3a. A stationary Gaussian process is the correct model here, and both the
+winners and our best entries are at or very close to the optimal prediction: on every 1b field except G4, the smoothest without a nugget, our best entry is
+within 0.5\% of the winner and of the organizers' prediction with the true model. The other families, NN-GLS included,
+come close only on the rougher fields and on those with a nugget, where the noise masks the differences between methods;
+on the smooth fields without a nugget they are far behind. On three smooth fields with a nugget a flexible method cannot
+be separated from kriging: Trend + DeepKriging on G12 and G13 and TabPFN-3.5 on G15. The bivariate fields of 3a show the same pattern:
+the leading families are close on the first variable of each field, every other family is far behind kriging on the smooth
+second variable of 3a-1, and on the second variable of 3a-2 Trend + DeepKriging is narrowly ahead of the GP (Figure~S5). Our ranks on these leaderboards mean little anyway, because the differences between the leading
+entries are much smaller than the width of the bootstrap intervals. The only headroom left is on 3a-1, where the
+organizers' true-model prediction is better than every entry, the teams' and ours, by at least 4.1\% and 5.6\% on the
+first and second variables.
+
+\textbf{Non-Gaussian fields, 2a: Gaussian processes still lead.} NG1 and NG2 are simulated with a moderate and a strong departure from
+Gaussianity, the only fields among the twenty-nine leaderboards that are non-Gaussian by construction. Methods that make
+no Gaussian assumption should gain here, but they do not. On both fields the leaders are Gaussian processes: on NG1 the winner,
+RESSTE, first transforms the data toward Gaussianity and then fits a Gaussian process to them, and on NG2 the winner,
+HMatrix, fits a Gaussian process to the untransformed data. Our best entry on both fields is also an untransformed Gaussian process, the Vecchia GP: tenth of 24 on
+NG1 ($+2.7\%$, $[-21.5\%, +31.7\%]$) and second on NG2 ($+0.6\%$, $[-53.4\%, +53.8\%]$). On NG2 the Vecchia GP is ahead of every submission that transformed the data. The other families are behind on
+both fields; even the closest, NN-GLS, is behind the Vecchia GP by a margin the paired bootstrap resolves.
+
+\textbf{Nonstationary fields, 1a: generic methods fall just short.} On 1a-1, simulated with a spatially varying mean, our best
+entry is flow matching ($+1.0\%$, $[-0.4\%, +2.4\%]$), indistinguishable from the best
+Gaussian process. Its marginal interval covers zero, but the gap is probably real: paired intervals between our
+entries on this field are only about $\pm0.5\%$ wide, so a paired comparison with the winner, which would need its
+predictions, would most likely resolve it in favor of the leading teams, which modeled the varying mean explicitly. On 1a-2, simulated with a nonstationary covariance, local KED is our best
+entry ($+1.1\%$, $[-14.0\%, +15.4\%]$), and five teams lie within 0.03\% of each other ahead of
+it, again likely a real gap. KED adapts to the slowly varying covariance without modeling it, by kriging from the nearest observations with a locally
+estimated trend; explicitly nonstationary models instead build the variation into the covariance
+\citep{paciorek2006,fouedjio2017}. Which approach works better remains open here: the only explicitly
+nonstationary model we entered, deepspat, failed to fit on both 1a fields (Section~S4).
+
+\subsection{Leaderboards on real fields}\label{sec:real}
+This section covers the four leaderboards with real data: SIC97, the two SIC2004 scenarios and MODIS. Here the
+generating model is unknown, so there is no optimal prediction to compare with, and the question is what separates the
+methods.
+
+\textbf{SIC97 and routine SIC2004, close behind the winner.} On both leaderboards our best entry would have placed
+second: NN on SIC97, and NN-GLS on routine SIC2004, tied at the published precision with the
+second-placed entry. The top of both is
+crowded. On SIC97, TabPFN-3.5, KED and ordinary kriging are also within a few percent of the winner, a radial basis
+function interpolator. On routine SIC2004, most original submissions are within 10\% of each other, and every family has
+entries in this group (Section~S1). None of these differences is resolved, and on SIC97 the
+elevation changes the leading entries little.
+
+\textbf{SIC2004 emergency, second place by opposite routes.} Our best entry is the Vecchia GP ($+1.9\%$,
+$[-26.9\%, +37.2\%]$), followed by TabPFN ($+8.8\%$, $[-39.5\%, +75.7\%]$); both would have placed second, while the other
+kriging and Gaussian process entries are far behind. The two leading entries reach their scores in different ways
+(Figure~S3). TabPFN never predicts more than about a fifth of the dose rate measured at the seven withheld
+stations inside the release: it shrinks toward the background, which the MAE rewards. The Vecchia GP spreads the release
+seen at two training stations over their neighborhood and predicts values of the right order of magnitude at the seven,
+but its score is very sensitive to how the covariance is estimated (Section~S1).
+
+
+
+\begin{figure}[!t]\centering
+\includegraphics[width=0.85\textwidth]{figs/gap_distance.png}
+\caption{Number of predictors whose test RMSE is within 5\% of that of the best predictor, with all test pixels
+grouped by their distance to the nearest training pixel (in grid cells; number of test pixels in brackets), on MODIS (left) and on its simulated version (right), which has the same missing pixels but a field simulated
+from a stationary Gaussian process. Near the data several predictors are as good as the best on both; eight or more cells
+from the data, only one remains on the real field, against eight on the simulated one.}\label{fig:gapdist}
+\end{figure}
+
+
+\textbf{MODIS, the cloud gaps decide.} The test pixels lie at very different distances from the data: some at the
+edge of a cloud gap, next to an observed pixel, others deep inside it (Figures~\ref{fig:data} and \ref{fig:gapdist}). Near the observed pixels prediction
+is close to interpolation, and the predictors that use the nearby values perform alike: about a quarter of all
+predictors are within 5\% of the best. Deep inside the gaps the prediction must extend the field over a large unobserved area, and the predictors
+spread out: only one stays within 5\% of the best (Figure~\ref{fig:gapdist}). The hardest part of the test set is the hot northern gap, which the best entry of every family
+underpredicts (Figure~S4). GCN-L,
+TabICL and KED, the three entries below the winner, all predict each gap from the observations around it: GCN-L by
+propagating them through its graph, TabICL by using the nearest training pixels as context, and KED by kriging from the
+nearest observations, as did the best published entries in 2019, all Gaussian process models (the SPDE approach,
+nearest-neighbor Gaussian processes, LatticeKrig; \citealp{lindgren2011spde,datta2016nngp}). GCN-L is worse than kriging
+at the edge of the gaps but the best entry deep inside them, which is where it gains its lead over KED ($-8.0\%$, paired
+interval $[-14.5\%, -0.3\%]$, a borderline margin: whether the interval excludes zero depends on the number of
+bootstrap blocks; Section~S2).
+
+\textbf{Simulated MODIS, the stationary pattern returns.} The simulated dataset keeps the grid, the training pixels and
+the cloud gaps of MODIS, but replaces the temperatures with a stationary Gaussian field with the exponential covariance the
+teams were told to fit. If the gaps alone shaped the results on MODIS, the same entries would lead here; if the field
+matters, the pattern of the other simulated fields should return. It does: as on the KAUST fields, the methods that assume
+a stationary covariance lead. NN-GLS, whose residual covariance is now the correct one, is our best entry and would have
+placed second ($+0.8\%$, $[-12.8\%, +13.5\%]$), closely followed by the GP, the Vecchia GP and ordinary and regression
+kriging, while GCN-L, TabICL and KED, our three best entries on MODIS, fall back. The predictors also do not spread
+out deep inside the gaps: about as many are within 5\% of the best there as near the observed pixels
+(Figure~\ref{fig:gapdist}). As on MODIS, a single test set cannot separate the leaders.
+
+\textbf{Calibration and computing time.} Every predictor also gives a predictive distribution, and because all our
+entries run in one standardized environment, their calibration and, except for the graph networks, which ran on GPUs,
+their computing times can be compared directly (Section~S3). On MODIS no predictor is well calibrated: all underpredict the hot northern gap, and every
+family's 90\% intervals under-cover there, whereas on the leaderboards whose test locations are interspersed with the
+training data most families are close to the nominal level. Extra computing time does not buy accuracy or calibration:
+KED and TabICL, among the most accurate entries on MODIS, take one to two minutes, while the slowest predictors take
+hours without being more accurate or better calibrated.
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+%=====================================================================
+\paragraph*{What has not changed.}\hspace{0.5em}The top of the leaderboards: on twenty-eight of the twenty-nine no 2026 entry beats the
+best published entry by a margin our bootstrap intervals can resolve. The best entry of SIC97 and the winners of SIC2004 keep first place in
+the scores their organizers ranked by (RMSE in 1997, MAE in 2004); the winners of the two KAUST competitions,
+mostly approximations of Gaussian-process inference designed for large datasets, are at or close to the optimal
+prediction wherever it is known except on the bivariate field 3a-1, and
+on G4, the smoothest KAUST1 field, the winner is ahead of every 2026 entry by a resolved margin; and
+the SPDE approach of 2019 is beaten on MODIS only by unresolved margins. The
+one barely resolved win, on a simulated bivariate field, comes from a wider range of models rather than from a new paradigm: KED, a classical method absent from the original leaderboard, and NN-GLS, a network whose residuals are
+kriged. A kriging or Gaussian process model tuned on the training data alone would have come close to the winner
+on every leaderboard, and it remains the reference against which a new method should be judged.
+
+\paragraph*{What has changed.}\hspace{0.5em}Less than it may seem. Generic methods with no spatial design, which treat the
+coordinates as ordinary inputs, now come within a few percent of the winners on most leaderboards, a difference a
+single test set cannot detect. But this is not new: generic machine-learning methods were already as close on SIC97 two decades ago
+\citep{gilardi2003}, and the tops of the 1997 and 2004 leaderboards were already diverse, with radial basis functions,
+smoothing splines and neural networks among the best entries. Generic methods are not close everywhere, however: on the five
+smooth 1b fields without a nugget, on the two non-Gaussian fields of 2a and on the smooth second variable of 3a-1 they are
+far behind the winners. Where the winner is already at the optimal prediction, almost any
+reasonable method comes close to it, and the leaderboard says little about which method is better. What has changed is
+mainly the range of off-the-shelf tools that reach this level, which has widened without displacing the winners. The
+closest any new method comes to doing so is on MODIS, where a graph neural network, GCN-L, has the lowest RMSE and MAE, by a margin at the edge of what the test set can resolve,
+gained deep inside the cloud gaps (Figure~\ref{fig:gapdist}).
+Forecasting competitions show a similar pattern, with classical models combined with networks leading in some and
+gradient-boosted trees in others \citep{makridakis2020m4,makridakis2022m5}: which methods lead depends on the data.
+
+\paragraph*{Assumptions and the sampling design.}\hspace{0.5em}In these competitions, which family wins is not related to the
+size of the data: kriging or a Gaussian process is our best entry on fields with 200 stations and with 90{,}000
+locations, and NN on one with 100. The comparison is limited, however, because size is confounded with the type of
+data: the small datasets are real and the large ones mostly simulated. Our interpretation is that what matters is the match between a
+method's assumptions and the structure of the data at the scales the prediction task probes, and that the sampling
+design sets those scales. Kriging is the best linear predictor when the covariance is correctly specified, and remains
+nearly so under mild misspecification \citep{stein1999}. When a test location lies close to observed ones, the
+prediction depends almost only on the nearest observations and on the covariance at short distances
+\citep{stein2002screening}, so the global assumptions (stationarity, the form of the mean, Gaussianity) barely matter,
+and methods that use the nearby values perform alike; far from the data, the prediction rests on those global
+assumptions, and methods separate. MODIS shows both regimes (Figure~\ref{fig:gapdist}). More than half of the test pixels lie within three grid cells of the
+nearest training pixel. There, four to seven predictors are within 5\% of the best, from kriging and the Vecchia GP to
+NN-GLS, GCN-L and the tabular foundation models. Deeper in the cloud gaps only one is,
+against eight on the simulated version, whose field is a stationary Gaussian process with the same gaps. On the real
+field, the stationary constant-mean models (the Vecchia GP, ordinary kriging) degrade sharply far from the data, kriging
+with a trend and TabICL less, and GCN-L least, although
+near the data it is the least accurate of the leaders. The pixels more than seven cells inside a gap are only a fifth
+of the total, but they account for about twice that share of the squared error. It is the structure of the real field, not the geometry of the gaps
+alone, that separates the methods there, although a single test set can barely resolve the differences among the
+leading entries.
+
+On the KAUST fields the test locations are scattered among tens of thousands of training locations, so nearly all of
+them are close to observed ones. A flexible method should have the advantage over a stationary Gaussian model on the nonstationary and non-Gaussian
+fields, yet the flexible methods among our entries had none, most likely for this reason. On the two nonstationary
+KAUST2 fields they are tied with kriging on 1a-1 and behind it on 1a-2, and on the non-Gaussian fields a
+stationary Gaussian process is our best entry. With dense data, moreover, a non-Gaussian marginal mainly changes the
+shape of the predictive distribution, which RMSE and MAE barely reward.
+
+A second factor also matters: whether a method uses the observed values near each prediction location. Near the data,
+the methods that do, such as kriging, the Gaussian processes and the foundation models with local context, predict
+directly from the nearby observations. Those that
+learn only a fixed function of the coordinates, such as the coordinate networks, the random forests without kriged
+residuals and the generative models, do not, and must reconstruct the local detail from the coordinates alone.
+The foundation models show this directly: on MODIS, TabICL predicts much better when its context is the training pixels
+nearest each test pixel than when it is a random sample of them. These results cannot
+separate the contribution of locality from that of the covariance model, since kriging uses both. GCN-L, which conditions on nearby values without a covariance
+model and leads on MODIS, is partial evidence for locality; a clean test would need more such methods \citep{sekulic2020}, compared on
+nonstationary and anisotropic fields.
+
+\subsection*{Future competitions: archives, agentic workflows and zero-shot kriging}
+Univariate prediction of stationary Gaussian fields is a mature benchmark: where the optimal prediction is known, the
+winners are at or near it, and on the real fields the leading entries of thirty years cannot be separated by a single test
+set. The competitions have saturated this problem, and twenty-five methods of 2026 change little at the top. The benchmark
+remains useful for comparing accuracy per unit of computation at scale, the original aim of the KAUST competitions, but the
+next competitions should pose harder problems. We offer seven recommendations. A pilot competition that we designed and ran for this purpose
+(Figure~\ref{fig:cerra}; Section~S5) puts several of them into practice: daily precipitation, a skewed field with many
+dry cells, released with up to 30 years of past fields, scored with proper scoring rules, and with every entry run in
+one environment by an agentic workflow.
+
+\emph{Data that challenge classical assumptions.} Competitions should move to settings where the assumptions of classical geostatistics are known to be
+insufficient: multivariate fields with complex cross-dependence \citep{genton2015cross}; data on manifolds, such as global
+fields on the sphere \citep{porcu2018} or stream networks \citep{verhoef2006}; nonstationary, non-Gaussian
+and extreme-valued fields \citep{paciorek2006,huser2022extremes}; space--time forecasting; and the fusion of
+heterogeneous sources with different supports \citep{gotway2002}. The
+KAUST competitions already included multivariate and space--time tasks, and on 3a our best kriging or Gaussian process entry, which uses the other
+variable at most as a covariate, beat or came within 0.2\% of the winning teams, so departing from classical assumptions is not enough by itself: the multivariate tasks should be designed so that the cross-dependence carries
+information the marginal fields do not, for example with heterotopic sampling, in which the variables are observed at
+different locations, or with cross-dependence that is nonlinear or varies in space.
+
+\emph{Archives of past fields.} Many environmental fields come with decades of past replicates of the same field, and a
+competition can release them with the training data. We tested this in a pilot competition on daily precipitation over
+the Alps from the CERRA-Land reanalysis \citep{cerraland}, a field that is intermittent and far from Gaussian: on each
+wet day the entrants saw a sparse network of cells and predicted the rest, with up to 30 years of past daily fields to
+learn from: the entrants trained on the fields up to 2019, made their choices on 2020, and were scored on 2021--2025
+(Section~S5). With
+a decade or more of history, a diffusion model \citep{ho2020} predicted the distribution of the rain clearly
+better than kriging, almost everywhere in the domain (Figure~\ref{fig:cerra}). On the mean, its advantage grew with
+the length of the history. With 3 years of past fields diffusion was behind kriging with the covariance learned from those
+fields. With 30 it was ahead at both densities of the observed network. Released history is what lets generative models move beyond
+kriging, and the gain shows in the predictive distribution more than in the mean.
+
+\emph{Test locations away from the data.} Where test locations lie among dense observations, nearly every method that
+uses the nearby values comes close to the best prediction (Figure~\ref{fig:gapdist}). Test sets should place a substantial
+share of the prediction locations far from the data, in large gaps, outside the sampled region or in the future, and
+scores should be reported by distance to the nearest observation.
+
+\emph{Scores that reward the whole predictive distribution.} \citet{heaton2019} already scored the continuous ranked probability score (CRPS), interval scores and
+coverage, and SIC2004 reported several error measures; but rankings were still read from RMSE or MAE, which, as the SIC2004
+emergency shows (Figure~S3), can reward shrinkage. Future competitions should rank on proper scoring rules, which compare the whole predictive distribution with the
+observed value \citep{gneiting2007}. For spatial fields, they could also ask entrants for joint predictions
+over all test locations, as a set of simulated fields, and score how well these reproduce the spatial dependence
+\citep{gneiting2008energy,scheuerer2015variogram}, together with scores for the quantities that matter in applications, such
+as exceedance probabilities in an emergency. In our pilot the two kinds of score disagree: with a decade of history and
+the sparser network, diffusion predicted the distribution of the rain better than kriging, but its mean worse.
+
+\emph{Designs with statistical power.} A single test set leaves most rankings within sampling noise: on SIC97, SIC2004 and
+MODIS the score of a single entry varies by several percent from one bootstrap sample to another, and far more in the
+SIC2004 emergency, so differences of that size between
+entries cannot be detected against a published score, whereas the same differences are often detectable when two entries
+are compared on the same test locations, on routine SIC2004 and the KAUST fields, only just on MODIS, though not on SIC97
+or the SIC2004 emergency (Section~S2). Organizers should therefore release the
+participants' predictions to allow paired tests \citep{hering2011}, use several independent realizations or test regions,
+withhold enough test locations to detect the differences they care about, and, as the KAUST competitions did, report the
+prediction with the true model, so that it is clear how far the entries are from the best possible prediction.
+
+\emph{Standardized execution with agentic workflows.} Teams would still develop their code independently, and could submit several methods, but
+the organizers would run every entry in a single standard environment, with the same data, hardware and computing
+budget. Past competitions collected predictions that each team computed on its own systems; running dozens of
+independently written codes in one environment would have been impractical by hand, but agentic AI workflows can now
+install, run and check them almost automatically, as we did here for twenty-five methods. Because every entry would be
+run within the same environment, anyone could reproduce its scores, and entries could be compared at the same computing
+cost.
+
+\emph{Towards zero-shot kriging.} In time-series forecasting, foundation models such as Chronos \citep{ansari2024chronos}
+and TimesFM \citep{das2024timesfm} forecast series they have never seen, after pretraining on large and diverse
+collections of real and synthetic series. The spatial analogue, a model that predicts the field of a new region without
+that region's history, is the natural next challenge, and our pilot shows that it is not easy: diffusion models trained on other regions predicted the Alps' rain less
+accurately than kriging fitted to the day's observations alone, and their predictive distributions were only modestly
+better. TabICL fitted to the day alone,
+which needs no archive, gave a better predictive distribution but not a better mean (Section~S5). The bottleneck is less
+the volume of environmental data than its diversity: a time-series model sees many largely independent series, whereas a
+spatial model sees, for each region, one field per day shaped by that region's orography and climate. Geostatistics can contribute here, with archives curated across many regions and with synthetic
+fields drawn from spatial models, much as Chronos and TabPFN are pretrained partly on simulated data. Competitions that
+withhold whole regions would measure the progress.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{cerra.png}
+\caption{Pilot competition on daily precipitation over the Alps (Section~S5). (a) Mean
+precipitation over the 983 test days of 2021--2025. (b, c) Per-cell ratio of the RMSE and of the CRPS of the diffusion model
+to those of the best kriging (archive kriging for the RMSE, censored-Gaussian kriging for the CRPS), with 10 years of past fields and 2\% of the cells observed (logarithmic scale; blue:
+diffusion better). Titles give the share of land cells with a ratio below one. (d, e) The same ratios over all test days against the
+length of the archive, with the 95\% intervals fixed in the design (test days resampled whole).\label{fig:cerra}}
+\end{figure*}
+
+%=====================================================================
+\section{Conclusions}\label{sec:conclusions}
+%=====================================================================
+With a wider range of models, classical and new, the leaderboards of five spatial prediction competitions held over
+thirty years would largely stand. This says more about the competitions than about the methods we added, classical and
+new: most of their test locations lie close to observed ones, where almost any method that uses the nearby values predicts
+well, and methods separate only where the prediction must rest on their assumptions, far from the data. On six of the
+twenty-nine leaderboards our best entry scores below the original winner, but on four simulated fields these are ties
+(three at the optimum, one at the published precision), on the satellite data a graph neural network leads by an unresolved margin, and only on one
+simulated field is the margin resolved, barely, with kriging with external drift, a classical method, and NN-GLS.
+
+For practitioners, a kriging or Gaussian process model tuned with cross-validation folds that imitate the prediction task remains the
+reference a new method has to beat on data like these; flexible methods are most useful where a stationary model cannot
+represent the structure, and their uncertainty should be checked on designs that mimic the task
+\citep{meyer2021aoa,mila2022}, or recalibrated \citep{mao2024conformal}, before it is used. For developers of
+new methods, old leaderboards are a cheap and fair test, provided the comparison uses the information the original
+teams had, selects configurations blind to the test data, and reports how far apart the scores really are. For
+organizers, the next competitions should use data that challenge classical assumptions, release the history of the
+field, place test locations away from the observations, and score full predictive distributions, so that they test the
+new toolbox where it can make a difference; prediction in regions never seen in training remains an open challenge.
+
+\bmhead{Supporting Information}
+Supporting Information is available online: the competitions and their full leaderboards (Section~S1); the sampling
+uncertainty of the scores, tuning, the sensitivity of the placements to how entries are chosen, including what we would
+have achieved entering as one team, and the additions of the development phase (S2); calibration and, on MODIS, computing
+time (S3); the methods and their implementation (S4); and the precipitation pilot competition (S5).
+
+\section*{Declarations}
+
+\bmhead{Data and code availability}
+The competition data are publicly available from their original sources \citep{dubois2003,dubois2005,heaton2019,huang2021,abdulah2022};
+the per-submission scores of the first KAUST competition are in the organizers' online assessment sheet. The data, code
+and predictions of all reported predictors are in the repository
+\url{https://github.com/stefanocastruccio/26.Castruccio.spatial-contests-reentry}, the larger prediction files as a download of its
+release v1.0. The exception is sub-competitions 1b and 3b of the second KAUST competition (Supporting Information only):
+their data are too large for the repository and are available from the organizers' release, and the repository holds
+summaries of our predictions rather than the predictions themselves. The precipitation pilot is a second exception: the CERRA-Land fields are
+available from the Copernicus Climate Data Store, and the repository holds the pilot's code, design documents and
+scores, but not its per-day predictions or trained diffusion models. The repository includes guides for researchers and AI
+agents, a machine-readable list of every quantitative claim with the command that recomputes it, and checksums for all the
+data and predictions it holds. TabPFN v2 and TabPFN-3.5 are used under their Prior Labs licenses (the latter for non-commercial use
+only); their weights, like those of SatCLIP, are not redistributed.
+
+\bmhead{Use of artificial intelligence} Claude (Anthropic), used through the Claude Code agent, assisted the author in
+running the computations, writing the code and drafting the text. The research question, the protocol, the interpretation
+and the conclusions are the author's, who reviewed the code, results, citations and text and takes full responsibility
+for the content. No AI tool was used to create or alter data. In accordance with Springer Nature's policy, the AI tool is
+not an author.
+
+\bmhead{Competing interests}
+The author declares no competing interests.
+
+\bmhead{Funding and acknowledgements}
+This work was supported by the U.S. National Science Foundation under grants CDS\&E-MSS 2447624 and CISE OAC 2347239.
+Computations were performed at the Center for Research Computing of the University of Notre Dame.
+
+\singlespacing\def\bibfont{\fontsize{10}{12}\selectfont}\setlength{\bibsep}{0.3em}\bibliography{refs}
+\end{document}

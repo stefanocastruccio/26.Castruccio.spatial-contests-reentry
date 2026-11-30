@@ -1,0 +1,6 @@
+<REPO>/sparse_test/rk.py:23: RuntimeWarning: overflow encountered in exp
+  rg, nu, g = np.exp(p[0]), 0.2 + 2.3 / (1 + np.exp(-p[1])), 1 / (1 + np.exp(-p[2]))
+<REPO>/sparse_test/rk.py:30: RuntimeWarning: overflow encountered in exp
+  p = best.x; return np.exp(p[0]), 0.2 + 2.3 / (1 + np.exp(-p[1])), 1 / (1 + np.exp(-p[2]))
+val sparse05 9.697
+done

@@ -1,0 +1,20 @@
+Results, tables and figures
+Copyright (c) 2026 Stefano Castruccio
+
+The stored results (results2/, results_tuned/, results_best/, results_bestof/,
+results_tuned_ctxrandom/, results_tuned_lr1/, results_tuned_lr0.1/, results_tuned_lr0.03/, results_dspilot/,
+results_alternatives/, results_testday/, results_timing/, results_archive/), the
+predictions in the downloads of release v1.0, and the generated tables and figures
+(paper/tables/, paper/figs/) are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Exception: the predictions of TabPFN-3.5 (files named TabPFN35__*) are outputs of a model
+licensed for non-commercial use only; they are shared under the Prior Labs TABPFN-3.5
+License v1.0 (non-commercial use), not under CC BY 4.0.
+
+You may share and adapt them for any purpose, provided you give appropriate credit
+(cite the paper, see README.md), link to the licence and indicate if changes were made.
+
+This licence does not extend to the competition data in data/, which keep the terms of
+their original sources (see DATA.md), nor to published scores transcribed from the
+original papers, which remain the work of their authors.

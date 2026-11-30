@@ -1,0 +1,10 @@
+\begin{table}[!t]\centering\small
+\caption{MODIS: sensitivity of the block-bootstrap intervals to the number of $k$-means blocks (100{,}000 resamples, drawn independently of the 10{,}000 of Figure~\ref{fig:bootstrap}, so the 50-block row differs from it by Monte Carlo error; Monte Carlo standard error of every limit at most 0.07 percentage points; limits within one percentage point of zero are given to two decimals; bold: the interval excludes zero). Marginal 95\% interval for the score of kriging with external drift relative to the SPDE approach (1.53\,$^\circ$C), and paired 95\% interval for the graph network with masked labels relative to KED (\%); the marginal intervals of the graph network are in Table~\ref{tab:bootblocks_all}.}
+\label{tab:bootblocks}
+\begin{tabular}{rll}\toprule
+Blocks & KED & GCN-L vs KED \\ \midrule
+10 & $[-17.7, +14.6]$ & {\boldmath$[-13.2, -0.74]$} \\
+25 & $[-16.2, +13.9]$ & $[-15.1, +1.4]$ \\
+50 & $[-12.9, +12.0]$ & {\boldmath$[-14.5, -0.27]$} \\
+100 & $[-10.2, +8.7]$ & {\boldmath$[-13.5, -1.7]$} \\
+\bottomrule\end{tabular}\end{table}

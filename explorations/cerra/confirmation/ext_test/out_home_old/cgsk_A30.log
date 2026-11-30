@@ -1,0 +1,17 @@
+A30 archive days 10957 min wet days per cell 2717
+correlation done 125s
+sparse2 0.01 {'crps': 1.8411266358176694, 'rmse': 5.517432967557823} 145s
+sparse2 0.03 {'crps': 1.877050828611035, 'rmse': 5.580830889133987} 166s
+sparse2 0.1 {'crps': 1.9996251973490449, 'rmse': 5.815018695104044} 186s
+sparse2 0.3 {'crps': 2.3103337656103218, 'rmse': 6.515262321634182} 205s
+sparse2 0.6 {'crps': 2.753961427761245, 'rmse': 7.8317439421009905} 223s
+Traceback (most recent call last):
+  File "<REPO>/ext_test/cgsk.py", line 74, in <module>
+    save_obj(f"{OUT}/pred_cgsk_{name}_{task}.npy", [p for p, _, _ in res]); save_obj(f"{OUT}/members_cgsk_{name}_{task}.npy", [mm for _, mm, _ in res])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/full_test/../sparse_test/common_sparse.py", line 26, in save_obj
+    np.save(path, a, allow_pickle=True)
+  File "<CONDA_ENV>/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 570, in save
+    with file_ctx as fid:
+         ^^^^^^^^
+OSError: [Errno 28] No space left on device

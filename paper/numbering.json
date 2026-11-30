@@ -1,0 +1,190 @@
+{
+ "files": {
+  "bootblocks_all.tex": [
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:bootblocks_all",
+    "num": "S4"
+   }
+  ],
+  "bootstrap.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:bootstrap",
+    "num": "S5"
+   }
+  ],
+  "cerra.png": [
+   {
+    "doc": "main",
+    "kind": "figure",
+    "label": "fig:cerra",
+    "num": "4"
+   }
+  ],
+  "cerra.tex": [
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:cerra",
+    "num": "S6"
+   },
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:cerrabrier",
+    "num": "S7"
+   },
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:cerrazero",
+    "num": "S8"
+   }
+  ],
+  "coverage.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:coverage",
+    "num": "S8"
+   }
+  ],
+  "data_maps.png": [
+   {
+    "doc": "main",
+    "kind": "figure",
+    "label": "fig:data",
+    "num": "1"
+   }
+  ],
+  "finishing.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:finishing",
+    "num": "S2"
+   }
+  ],
+  "gap_distance.png": [
+   {
+    "doc": "main",
+    "kind": "figure",
+    "label": "fig:gapdist",
+    "num": "3"
+   }
+  ],
+  "initial.tex": [
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:initial",
+    "num": "S5"
+   }
+  ],
+  "kaust.tex": [
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:kaust",
+    "num": "S2"
+   }
+  ],
+  "kaust1.tex": [
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:kaust1",
+    "num": "S1"
+   }
+  ],
+  "kaust_b.tex": [
+   {
+    "doc": "si",
+    "kind": "table",
+    "label": "tab:kaustb",
+    "num": "S3"
+   }
+  ],
+  "leaderboards.png": [
+   {
+    "doc": "main",
+    "kind": "figure",
+    "label": "fig:leaderboards",
+    "num": "2"
+   }
+  ],
+  "leaderboards_all.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:leaderboards_all",
+    "num": "S1"
+   }
+  ],
+  "methods.tex": [
+   {
+    "doc": "main",
+    "kind": "table",
+    "label": "tab:methods",
+    "num": "2"
+   }
+  ],
+  "modis_maps.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:modis",
+    "num": "S4"
+   }
+  ],
+  "sic2004e_maps.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:sic2004e",
+    "num": "S3"
+   }
+  ],
+  "tuned.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:tuned",
+    "num": "S6"
+   }
+  ],
+  "uq_cost_modis.png": [
+   {
+    "doc": "si",
+    "kind": "figure",
+    "label": "fig:uqcost",
+    "num": "S7"
+   }
+  ]
+ },
+ "sections": [
+  "S1",
+  "S1.1",
+  "S2",
+  "S2.1",
+  "S2.2",
+  "S3",
+  "S4",
+  "S4.1",
+  "S4.2",
+  "S5"
+ ],
+ "si_numbers": [
+  "S1",
+  "S2",
+  "S3",
+  "S4",
+  "S5",
+  "S6",
+  "S7",
+  "S8"
+ ]
+}

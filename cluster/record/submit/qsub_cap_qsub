@@ -1,0 +1,16 @@
+#!/bin/bash
+# qsub wrapper:
+#  - waits while this user has 98 or more jobs queued;
+#  - keeps jobs off the reserved nodes: a job whose script asks for plain "-q long" (and no -q on the command line) is sent to
+#    every long-queue host group except the reserved host groups; GPU jobs (-q gpu) get -l h=!reserved-gpu-host* (the reserved A10 node).
+MAX=${QSUB_MAX:-94}   # reserved nodes capped by a node-share script (50%, 25% from 2026-11-20); elsewhere the normal 100-job cap
+while [ $(/opt/sge/bin/lx-amd64/qstat -u $USER | awk 'NR>2{print $1}' | sort -u | wc -l) -ge $MAX ]; do sleep 120; done
+extra=()
+script=""; for a in "$@"; do [[ $a == *.sh ]] && script=$a; done
+cmdq=""; prev=""; for a in "$@"; do [ "$prev" = "-q" ] && cmdq=$a; prev=$a; done
+if [ -z "$cmdq" ] && [ -n "$script" ] && grep -qE '^#\$ -q long *$' "$script"; then
+  extra=(-q "$(cat $HOME/geo_setup/qsub_cap/long_unreserved.txt)")
+elif [[ $cmdq == gpu* ]]; then
+  extra=(-l 'h=!reserved-gpu-host*')
+fi
+exec /opt/sge/bin/lx-amd64/qsub -p ${QSUB_PRIO:--100} "${extra[@]}" "$@"   # lower priority than other users' jobs (default priority 0)

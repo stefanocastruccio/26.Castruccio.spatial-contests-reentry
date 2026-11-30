@@ -1,0 +1,887 @@
+manifest commit 997fada Prediction manifest (D3): 100 prediction files read-only, SHA-256 listed; fix A30 file-name check in manifest.py
+manifest.py verify: 100 files, all checksums match
+==  score_ext.py
+
+===== sparse2: 983 test days, 9830 blocks
+  A3: RMSE ref skarchive_A3 (validation RMSE rk 6.904, skarchive_A3 5.272, cgsk_A3 5.763); CRPS ref cgsk_A3 (validation CRPS logsk_A3 2.1090, cgsk_A3 1.9673)
+    RMSE
+      skarchive_A3           5.0635  reference
+      tabicl_archsk_A3       5.1238  1.012 [0.994, 1.030] not separated;  vs global linear 1.012 [0.994, 1.030] not separated
+      eof_A3                 5.1324  1.014 [0.997, 1.030] not separated
+      diffusion_A3           5.1485  1.017 [0.999, 1.034] not separated;  vs global linear 1.017 [0.999, 1.034] not separated
+      cgsk_A3                5.1864  1.024 [1.006, 1.042] ref better
+      tabicl_arch_A3         5.1871  1.024 [1.006, 1.042] ref better;  vs global linear 1.024 [1.006, 1.042] ref better
+      rk                     5.8383  1.153 [1.133, 1.173] ref better
+    CRPS
+      tabicl_archsk_A3       1.8353  0.948 [0.932, 0.964] beats ref
+      tabicl_arch_A3         1.8470  0.954 [0.938, 0.971] beats ref
+      diffusion_A3           1.8736  0.968 [0.952, 0.985] beats ref
+      cgsk_A3                1.9352  reference
+      logsk_A3               2.0737  1.072 [1.051, 1.092] ref better
+      skarchive_A3           2.1104  1.091 [1.073, 1.108] ref better
+      rk                     2.3345  1.206 [1.187, 1.225] ref better
+    Brier>10
+      tabicl_archsk_A3       0.0625  0.938 [0.921, 0.955] beats ref
+      tabicl_arch_A3         0.0633  0.950 [0.932, 0.967] beats ref
+      diffusion_A3           0.0641  0.961 [0.944, 0.979] beats ref
+      cgsk_A3                0.0667  reference
+      logsk_A3               0.0674  1.011 [0.992, 1.030] not separated
+      skarchive_A3           0.0679  1.018 [0.999, 1.037] not separated
+      rk                     0.0777  1.165 [1.145, 1.185] ref better
+    Brier>25
+      tabicl_archsk_A3       0.0239  0.919 [0.891, 0.948] beats ref
+      tabicl_arch_A3         0.0242  0.931 [0.902, 0.960] beats ref
+      diffusion_A3           0.0246  0.944 [0.915, 0.974] beats ref
+      skarchive_A3           0.0255  0.980 [0.948, 1.012] not separated
+      cgsk_A3                0.0260  reference
+      logsk_A3               0.0276  1.060 [1.027, 1.095] ref better
+      rk                     0.0290  1.113 [1.078, 1.149] ref better
+  A10: RMSE ref skarchive_A10 (validation RMSE rk 6.904, skarchive_A10 4.844, cgsk_A10 5.559); CRPS ref cgsk_A10 (validation CRPS logsk_A10 1.9183, cgsk_A10 1.8650)
+    RMSE
+      diffusion_A10          4.6128  0.976 [0.958, 0.995] beats ref;  vs global linear 0.976 [0.958, 0.995] beats ref
+      skarchive_A10          4.7239  reference
+      eof_A10                4.7611  1.008 [0.990, 1.025] not separated
+      cgsk_A10               4.8760  1.032 [1.013, 1.051] ref better
+      tabicl_archsk_A10      4.9407  1.046 [1.027, 1.064] ref better;  vs global linear 1.046 [1.027, 1.064] ref better
+      tabicl_arch_A10        5.1071  1.081 [1.062, 1.100] ref better;  vs global linear 1.081 [1.062, 1.100] ref better
+      rk                     5.8383  1.236 [1.214, 1.257] ref better
+    CRPS
+      diffusion_A10          1.6452  0.903 [0.887, 0.919] beats ref
+      tabicl_archsk_A10      1.7679  0.971 [0.954, 0.987] beats ref
+      tabicl_arch_A10        1.8174  0.998 [0.981, 1.015] not separated
+      cgsk_A10               1.8213  reference
+      logsk_A10              1.9072  1.047 [1.027, 1.067] ref better
+      skarchive_A10          1.9235  1.056 [1.038, 1.074] ref better
+      rk                     2.3345  1.282 [1.262, 1.302] ref better
+    Brier>10
+      diffusion_A10          0.0561  0.891 [0.875, 0.908] beats ref
+      tabicl_archsk_A10      0.0602  0.957 [0.939, 0.974] beats ref
+      skarchive_A10          0.0618  0.981 [0.963, 1.000] beats ref
+      tabicl_arch_A10        0.0623  0.989 [0.971, 1.008] not separated
+      logsk_A10              0.0627  0.996 [0.977, 1.014] not separated
+      cgsk_A10               0.0629  reference
+      rk                     0.0777  1.234 [1.213, 1.255] ref better
+    Brier>25
+      diffusion_A10          0.0214  0.874 [0.846, 0.902] beats ref
+      tabicl_archsk_A10      0.0230  0.937 [0.908, 0.967] beats ref
+      skarchive_A10          0.0235  0.958 [0.927, 0.989] beats ref
+      tabicl_arch_A10        0.0238  0.972 [0.942, 1.002] not separated
+      cgsk_A10               0.0245  reference
+      logsk_A10              0.0252  1.029 [0.996, 1.062] not separated
+      rk                     0.0290  1.182 [1.145, 1.220] ref better
+  A30: RMSE ref skarchive_A30 (validation RMSE rk 6.904, skarchive_A30 4.732, cgsk_A30 5.517); CRPS ref cgsk_A30 (validation CRPS logsk_A30 1.8883, cgsk_A30 1.8411)
+    RMSE
+      diffusion_A30          4.3550  0.957 [0.938, 0.975] beats ref;  vs global linear 0.957 [0.938, 0.975] beats ref
+      skarchive_A30          4.5525  reference
+      eof_A30                4.5864  1.007 [0.990, 1.025] not separated
+      cgsk_A30               4.6521  1.022 [1.003, 1.041] ref better
+      tabicl_archsk_A30      4.8398  1.063 [1.043, 1.082] ref better;  vs global linear 1.063 [1.043, 1.082] ref better
+      tabicl_arch_A30        5.0504  1.109 [1.090, 1.129] ref better;  vs global linear 1.109 [1.090, 1.129] ref better
+      rk                     5.8383  1.282 [1.260, 1.304] ref better
+    CRPS
+      diffusion_A30          1.5323  0.880 [0.864, 0.895] beats ref
+      tabicl_archsk_A30      1.7216  0.988 [0.971, 1.006] not separated
+      cgsk_A30               1.7419  reference
+      tabicl_arch_A30        1.7941  1.030 [1.013, 1.048] ref better
+      logsk_A30              1.8070  1.037 [1.019, 1.056] ref better
+      skarchive_A30          1.8278  1.049 [1.031, 1.067] ref better
+      rk                     2.3345  1.340 [1.319, 1.361] ref better
+    Brier>10
+      diffusion_A30          0.0524  0.870 [0.853, 0.886] beats ref
+      tabicl_archsk_A30      0.0584  0.970 [0.952, 0.988] beats ref
+      skarchive_A30          0.0585  0.972 [0.953, 0.990] beats ref
+      logsk_A30              0.0596  0.989 [0.971, 1.007] not separated
+      cgsk_A30               0.0602  reference
+      tabicl_arch_A30        0.0613  1.018 [1.000, 1.037] not separated
+      rk                     0.0777  1.289 [1.267, 1.311] ref better
+    Brier>25
+      diffusion_A30          0.0198  0.851 [0.824, 0.879] beats ref
+      tabicl_archsk_A30      0.0223  0.958 [0.928, 0.988] beats ref
+      skarchive_A30          0.0224  0.963 [0.931, 0.994] beats ref
+      cgsk_A30               0.0233  reference
+      tabicl_arch_A30        0.0234  1.005 [0.974, 1.037] not separated
+      logsk_A30              0.0236  1.015 [0.983, 1.047] not separated
+      rk                     0.0290  1.244 [1.205, 1.284] ref better
+  Part Z (reference day-only RK)
+    RMSE
+      diffusion_A30_nosk         4.5017  0.771 [0.756, 0.786] beats ref
+      skarchive_A3               5.0635  0.867 [0.853, 0.881] beats ref
+      cgsk_A3                    5.1864  0.888 [0.872, 0.904] beats ref
+      rk                         5.8383  reference
+      rkb_pyrenees               5.8711  1.006 [0.988, 1.023] not separated
+      rkb_carpathians            5.9025  1.011 [0.993, 1.028] not separated
+      tabicl                     6.0117  1.030 [1.011, 1.048] ref better
+      diffusion_pyrenees_nosk    6.2039  1.063 [1.043, 1.082] ref better
+      diffusion_carpathians_nosk 6.6224  1.134 [1.106, 1.162] ref better
+    CRPS
+      diffusion_A30_nosk         1.5800  0.677 [0.665, 0.689] beats ref
+      cgsk_A3                    1.9352  0.829 [0.815, 0.843] beats ref
+      logsk_A3                   2.0737  0.888 [0.871, 0.905] beats ref
+      skarchive_A3               2.1104  0.904 [0.889, 0.919] beats ref
+      tabicl                     2.1316  0.913 [0.897, 0.929] beats ref
+      diffusion_pyrenees_nosk    2.2279  0.954 [0.937, 0.972] beats ref
+      rkb_pyrenees               2.3245  0.996 [0.979, 1.012] not separated
+      rk                         2.3345  reference
+      rkb_carpathians            2.3349  1.000 [0.984, 1.016] not separated
+      diffusion_carpathians_nosk 2.3606  1.011 [0.991, 1.032] not separated
+    Brier>10
+      diffusion_A30_nosk         0.0541  0.697 [0.684, 0.710] beats ref
+      cgsk_A3                    0.0667  0.858 [0.843, 0.873] beats ref
+      logsk_A3                   0.0674  0.868 [0.852, 0.884] beats ref
+      skarchive_A3               0.0679  0.874 [0.858, 0.890] beats ref
+      tabicl                     0.0732  0.943 [0.926, 0.960] beats ref
+      diffusion_pyrenees_nosk    0.0762  0.981 [0.963, 0.999] beats ref
+      rk                         0.0777  reference
+      rkb_pyrenees               0.0782  1.007 [0.990, 1.025] not separated
+      rkb_carpathians            0.0787  1.013 [0.996, 1.031] not separated
+      diffusion_carpathians_nosk 0.0801  1.031 [1.012, 1.050] ref better
+    Brier>25
+      diffusion_A30_nosk         0.0207  0.713 [0.690, 0.736] beats ref
+      skarchive_A3               0.0255  0.880 [0.852, 0.909] beats ref
+      cgsk_A3                    0.0260  0.898 [0.871, 0.927] beats ref
+      logsk_A3                   0.0276  0.953 [0.923, 0.983] beats ref
+      tabicl                     0.0289  0.997 [0.966, 1.028] not separated
+      rk                         0.0290  reference
+      rkb_pyrenees               0.0293  1.011 [0.979, 1.043] not separated
+      rkb_carpathians            0.0295  1.018 [0.986, 1.051] not separated
+      diffusion_pyrenees_nosk    0.0307  1.059 [1.026, 1.094] ref better
+      diffusion_carpathians_nosk 0.0321  1.106 [1.069, 1.144] ref better
+
+===== sparse05: 983 test days, 9830 blocks
+  A3: RMSE ref skarchive_A3 (validation RMSE rk 9.697, skarchive_A3 7.423, cgsk_A3 7.737); CRPS ref cgsk_A3 (validation CRPS logsk_A3 2.7965, cgsk_A3 2.6491)
+    RMSE
+      skarchive_A3           6.7324  reference
+      cgsk_A3                6.8045  1.011 [0.990, 1.031] not separated
+      eof_A3                 6.8181  1.013 [0.994, 1.031] not separated
+      diffusion_A3           6.9487  1.032 [1.013, 1.051] ref better;  vs global linear 1.019 [1.000, 1.037] ref better
+      tabicl_arch_A3         7.5537  1.122 [1.101, 1.143] ref better;  vs global linear 1.108 [1.087, 1.128] ref better
+      tabicl_archsk_A3       7.6263  1.133 [1.111, 1.154] ref better;  vs global linear 1.119 [1.097, 1.140] ref better
+      rk                     7.9977  1.188 [1.164, 1.212] ref better
+    CRPS
+      cgsk_A3                2.5806  reference
+      diffusion_A3           2.6091  1.011 [0.993, 1.029] not separated
+      logsk_A3               2.6895  1.042 [1.022, 1.062] ref better
+      skarchive_A3           2.8145  1.091 [1.071, 1.109] ref better
+      tabicl_arch_A3         2.8798  1.116 [1.095, 1.136] ref better
+      tabicl_archsk_A3       2.9273  1.134 [1.114, 1.155] ref better
+      rk                     3.2966  1.277 [1.255, 1.299] ref better
+    Brier>10
+      cgsk_A3                0.0900  reference
+      diffusion_A3           0.0905  1.006 [0.988, 1.024] not separated
+      logsk_A3               0.0915  1.016 [0.997, 1.036] not separated
+      skarchive_A3           0.0938  1.043 [1.024, 1.062] ref better
+      tabicl_arch_A3         0.0967  1.075 [1.056, 1.094] ref better
+      tabicl_archsk_A3       0.0990  1.100 [1.080, 1.120] ref better
+      rk                     0.1145  1.272 [1.251, 1.293] ref better
+    Brier>25
+      diffusion_A3           0.0347  0.997 [0.966, 1.028] not separated
+      cgsk_A3                0.0348  reference
+      logsk_A3               0.0356  1.022 [0.988, 1.056] not separated
+      skarchive_A3           0.0359  1.030 [0.995, 1.065] not separated
+      tabicl_arch_A3         0.0395  1.136 [1.100, 1.170] ref better
+      tabicl_archsk_A3       0.0400  1.149 [1.112, 1.184] ref better
+      rk                     0.0419  1.203 [1.163, 1.243] ref better
+  A10: RMSE ref skarchive_A10 (validation RMSE rk 9.697, skarchive_A10 7.153, cgsk_A10 7.910); CRPS ref cgsk_A10 (validation CRPS logsk_A10 2.7124, cgsk_A10 2.6436)
+    RMSE
+      skarchive_A10          6.5442  reference
+      eof_A10                6.5917  1.007 [0.989, 1.026] not separated
+      diffusion_A10          6.6624  1.018 [0.999, 1.037] not separated;  vs global linear 1.011 [0.992, 1.029] not separated
+      cgsk_A10               6.6849  1.022 [1.000, 1.043] ref better
+      tabicl_arch_A10        7.4887  1.144 [1.121, 1.167] ref better;  vs global linear 1.136 [1.113, 1.158] ref better
+      tabicl_archsk_A10      7.5565  1.155 [1.131, 1.178] ref better;  vs global linear 1.146 [1.123, 1.169] ref better
+      rk                     7.9977  1.222 [1.198, 1.247] ref better
+    CRPS
+      diffusion_A10          2.4733  0.976 [0.959, 0.994] beats ref
+      cgsk_A10               2.5332  reference
+      logsk_A10              2.6141  1.032 [1.012, 1.052] ref better
+      skarchive_A10          2.7171  1.073 [1.054, 1.091] ref better
+      tabicl_arch_A10        2.8507  1.125 [1.104, 1.146] ref better
+      tabicl_archsk_A10      2.9034  1.146 [1.125, 1.167] ref better
+      rk                     3.2966  1.301 [1.279, 1.323] ref better
+    Brier>10
+      diffusion_A10          0.0860  0.972 [0.955, 0.990] beats ref
+      cgsk_A10               0.0885  reference
+      logsk_A10              0.0896  1.013 [0.994, 1.033] not separated
+      skarchive_A10          0.0903  1.020 [1.002, 1.040] ref better
+      tabicl_arch_A10        0.0956  1.081 [1.061, 1.101] ref better
+      tabicl_archsk_A10      0.0983  1.111 [1.091, 1.132] ref better
+      rk                     0.1145  1.294 [1.272, 1.315] ref better
+    Brier>25
+      diffusion_A10          0.0332  0.970 [0.939, 1.001] not separated
+      cgsk_A10               0.0342  reference
+      logsk_A10              0.0347  1.014 [0.979, 1.048] not separated
+      skarchive_A10          0.0347  1.015 [0.980, 1.050] not separated
+      tabicl_arch_A10        0.0390  1.138 [1.102, 1.174] ref better
+      tabicl_archsk_A10      0.0395  1.155 [1.117, 1.191] ref better
+      rk                     0.0419  1.225 [1.184, 1.265] ref better
+  A30: RMSE ref skarchive_A30 (validation RMSE rk 9.697, skarchive_A30 7.015, cgsk_A30 7.948); CRPS ref cgsk_A30 (validation CRPS logsk_A30 2.7030, cgsk_A30 2.6413)
+    RMSE
+      diffusion_A30          6.3526  0.984 [0.965, 1.002] not separated;  vs global linear 0.978 [0.960, 0.997] beats ref
+      skarchive_A30          6.4575  reference
+      eof_A30                6.4947  1.006 [0.987, 1.024] not separated
+      cgsk_A30               6.5498  1.014 [0.993, 1.035] not separated
+      tabicl_arch_A30        7.4359  1.152 [1.127, 1.176] ref better;  vs global linear 1.145 [1.121, 1.169] ref better
+      tabicl_archsk_A30      7.5176  1.164 [1.140, 1.188] ref better;  vs global linear 1.158 [1.133, 1.182] ref better
+      rk                     7.9977  1.239 [1.214, 1.263] ref better
+    CRPS
+      diffusion_A30          2.3528  0.949 [0.932, 0.966] beats ref
+      cgsk_A30               2.4789  reference
+      logsk_A30              2.5505  1.029 [1.009, 1.048] ref better
+      skarchive_A30          2.6660  1.075 [1.056, 1.094] ref better
+      tabicl_arch_A30        2.8335  1.143 [1.122, 1.164] ref better
+      tabicl_archsk_A30      2.8938  1.167 [1.146, 1.189] ref better
+      rk                     3.2966  1.330 [1.307, 1.352] ref better
+    Brier>10
+      diffusion_A30          0.0820  0.946 [0.929, 0.964] beats ref
+      cgsk_A30               0.0866  reference
+      logsk_A30              0.0877  1.013 [0.993, 1.033] not separated
+      skarchive_A30          0.0884  1.021 [1.002, 1.040] ref better
+      tabicl_arch_A30        0.0953  1.100 [1.080, 1.121] ref better
+      tabicl_archsk_A30      0.0983  1.135 [1.114, 1.156] ref better
+      rk                     0.1145  1.321 [1.299, 1.343] ref better
+    Brier>25
+      diffusion_A30          0.0312  0.937 [0.906, 0.967] beats ref
+      cgsk_A30               0.0333  reference
+      logsk_A30              0.0337  1.012 [0.978, 1.045] not separated
+      skarchive_A30          0.0339  1.017 [0.982, 1.052] not separated
+      tabicl_arch_A30        0.0387  1.162 [1.125, 1.198] ref better
+      tabicl_archsk_A30      0.0393  1.182 [1.144, 1.220] ref better
+      rk                     0.0419  1.259 [1.217, 1.300] ref better
+  Part Z (reference day-only RK)
+    RMSE
+      diffusion_A30_nosk         6.6313  0.829 [0.810, 0.849] beats ref
+      skarchive_A3               6.7324  0.842 [0.826, 0.857] beats ref
+      cgsk_A3                    6.8045  0.851 [0.833, 0.868] beats ref
+      rkb_pyrenees               7.7921  0.974 [0.955, 0.993] beats ref
+      rkb_carpathians            7.8080  0.976 [0.957, 0.995] beats ref
+      rk                         7.9977  reference
+      diffusion_pyrenees_nosk    8.3671  1.046 [1.026, 1.067] ref better
+      tabicl                     8.6607  1.083 [1.062, 1.104] ref better
+      diffusion_carpathians_nosk 8.8568  1.107 [1.080, 1.136] ref better
+    CRPS
+      diffusion_A30_nosk         2.4255  0.736 [0.722, 0.750] beats ref
+      cgsk_A3                    2.5806  0.783 [0.768, 0.797] beats ref
+      logsk_A3                   2.6895  0.816 [0.800, 0.832] beats ref
+      skarchive_A3               2.8145  0.854 [0.839, 0.869] beats ref
+      diffusion_pyrenees_nosk    3.1775  0.964 [0.946, 0.982] beats ref
+      rkb_pyrenees               3.1940  0.969 [0.953, 0.984] beats ref
+      rkb_carpathians            3.1982  0.970 [0.954, 0.986] beats ref
+      tabicl                     3.2928  0.999 [0.980, 1.017] not separated
+      rk                         3.2966  reference
+      diffusion_carpathians_nosk 3.3808  1.026 [1.003, 1.048] ref better
+    Brier>10
+      diffusion_A30_nosk         0.0845  0.738 [0.725, 0.752] beats ref
+      cgsk_A3                    0.0900  0.786 [0.773, 0.800] beats ref
+      logsk_A3                   0.0915  0.799 [0.784, 0.814] beats ref
+      skarchive_A3               0.0938  0.820 [0.805, 0.835] beats ref
+      diffusion_pyrenees_nosk    0.1115  0.974 [0.957, 0.991] beats ref
+      rkb_pyrenees               0.1118  0.977 [0.961, 0.993] beats ref
+      tabicl                     0.1119  0.978 [0.961, 0.995] beats ref
+      rkb_carpathians            0.1119  0.978 [0.962, 0.994] beats ref
+      rk                         0.1145  reference
+      diffusion_carpathians_nosk 0.1190  1.039 [1.019, 1.060] ref better
+    Brier>25
+      diffusion_A30_nosk         0.0325  0.777 [0.750, 0.803] beats ref
+      cgsk_A3                    0.0348  0.831 [0.804, 0.858] beats ref
+      logsk_A3                   0.0356  0.849 [0.821, 0.878] beats ref
+      skarchive_A3               0.0359  0.856 [0.827, 0.885] beats ref
+      rkb_pyrenees               0.0409  0.975 [0.943, 1.007] not separated
+      rkb_carpathians            0.0410  0.979 [0.947, 1.011] not separated
+      rk                         0.0419  reference
+      diffusion_pyrenees_nosk    0.0439  1.047 [1.013, 1.081] ref better
+      diffusion_carpathians_nosk 0.0455  1.087 [1.047, 1.126] ref better
+      tabicl                     0.0459  1.095 [1.061, 1.129] ref better
+== CRPS=qs score_ext.py
+
+===== sparse2: 983 test days, 9830 blocks
+  A3: RMSE ref skarchive_A3 (validation RMSE rk 6.904, skarchive_A3 5.272, cgsk_A3 5.763); CRPS ref cgsk_A3 (validation CRPS logsk_A3 2.1765, cgsk_A3 1.9673)
+    RMSE
+      skarchive_A3           5.0635  reference
+      tabicl_archsk_A3       5.1238  1.012 [0.994, 1.030] not separated;  vs global linear 1.012 [0.994, 1.030] not separated
+      eof_A3                 5.1324  1.014 [0.997, 1.030] not separated
+      diffusion_A3           5.1485  1.017 [0.999, 1.034] not separated;  vs global linear 1.017 [0.999, 1.034] not separated
+      cgsk_A3                5.1864  1.024 [1.006, 1.042] ref better
+      tabicl_arch_A3         5.1871  1.024 [1.006, 1.042] ref better;  vs global linear 1.024 [1.006, 1.042] ref better
+      rk                     5.8383  1.153 [1.133, 1.173] ref better
+    CRPS
+      diffusion_A3           1.8736  0.968 [0.952, 0.985] beats ref
+      tabicl_archsk_A3       1.8930  0.978 [0.962, 0.995] beats ref
+      tabicl_arch_A3         1.9052  0.984 [0.968, 1.001] not separated
+      cgsk_A3                1.9352  reference
+      logsk_A3               2.1303  1.101 [1.080, 1.122] ref better
+      skarchive_A3           2.1511  1.112 [1.094, 1.130] ref better
+      rk                     2.4034  1.242 [1.223, 1.261] ref better
+    Brier>10
+      tabicl_archsk_A3       0.0625  0.938 [0.921, 0.955] beats ref
+      tabicl_arch_A3         0.0633  0.950 [0.932, 0.967] beats ref
+      diffusion_A3           0.0641  0.961 [0.944, 0.979] beats ref
+      cgsk_A3                0.0667  reference
+      logsk_A3               0.0674  1.011 [0.992, 1.030] not separated
+      skarchive_A3           0.0679  1.018 [0.999, 1.037] not separated
+      rk                     0.0777  1.165 [1.145, 1.185] ref better
+    Brier>25
+      tabicl_archsk_A3       0.0239  0.919 [0.891, 0.948] beats ref
+      tabicl_arch_A3         0.0242  0.931 [0.902, 0.960] beats ref
+      diffusion_A3           0.0246  0.944 [0.915, 0.974] beats ref
+      skarchive_A3           0.0255  0.980 [0.948, 1.012] not separated
+      cgsk_A3                0.0260  reference
+      logsk_A3               0.0276  1.060 [1.027, 1.095] ref better
+      rk                     0.0290  1.113 [1.078, 1.149] ref better
+  A10: RMSE ref skarchive_A10 (validation RMSE rk 6.904, skarchive_A10 4.844, cgsk_A10 5.559); CRPS ref cgsk_A10 (validation CRPS logsk_A10 1.9818, cgsk_A10 1.8650)
+    RMSE
+      diffusion_A10          4.6128  0.976 [0.958, 0.995] beats ref;  vs global linear 0.976 [0.958, 0.995] beats ref
+      skarchive_A10          4.7239  reference
+      eof_A10                4.7611  1.008 [0.990, 1.025] not separated
+      cgsk_A10               4.8760  1.032 [1.013, 1.051] ref better
+      tabicl_archsk_A10      4.9407  1.046 [1.027, 1.064] ref better;  vs global linear 1.046 [1.027, 1.064] ref better
+      tabicl_arch_A10        5.1071  1.081 [1.062, 1.100] ref better;  vs global linear 1.081 [1.062, 1.100] ref better
+      rk                     5.8383  1.236 [1.214, 1.257] ref better
+    CRPS
+      diffusion_A10          1.6452  0.903 [0.887, 0.919] beats ref
+      cgsk_A10               1.8213  reference
+      tabicl_archsk_A10      1.8240  1.001 [0.985, 1.019] not separated
+      tabicl_arch_A10        1.8746  1.029 [1.012, 1.047] ref better
+      logsk_A10              1.9608  1.077 [1.056, 1.097] ref better
+      skarchive_A10          1.9623  1.077 [1.060, 1.095] ref better
+      rk                     2.4034  1.320 [1.299, 1.340] ref better
+    Brier>10
+      diffusion_A10          0.0561  0.891 [0.875, 0.908] beats ref
+      tabicl_archsk_A10      0.0602  0.957 [0.939, 0.974] beats ref
+      skarchive_A10          0.0618  0.981 [0.963, 1.000] beats ref
+      tabicl_arch_A10        0.0623  0.989 [0.971, 1.008] not separated
+      logsk_A10              0.0627  0.996 [0.977, 1.014] not separated
+      cgsk_A10               0.0629  reference
+      rk                     0.0777  1.234 [1.213, 1.255] ref better
+    Brier>25
+      diffusion_A10          0.0214  0.874 [0.846, 0.902] beats ref
+      tabicl_archsk_A10      0.0230  0.937 [0.908, 0.967] beats ref
+      skarchive_A10          0.0235  0.958 [0.927, 0.989] beats ref
+      tabicl_arch_A10        0.0238  0.972 [0.942, 1.002] not separated
+      cgsk_A10               0.0245  reference
+      logsk_A10              0.0252  1.029 [0.996, 1.062] not separated
+      rk                     0.0290  1.182 [1.145, 1.220] ref better
+  A30: RMSE ref skarchive_A30 (validation RMSE rk 6.904, skarchive_A30 4.732, cgsk_A30 5.517); CRPS ref cgsk_A30 (validation CRPS logsk_A30 1.9509, cgsk_A30 1.8411)
+    RMSE
+      diffusion_A30          4.3550  0.957 [0.938, 0.975] beats ref;  vs global linear 0.957 [0.938, 0.975] beats ref
+      skarchive_A30          4.5525  reference
+      eof_A30                4.5864  1.007 [0.990, 1.025] not separated
+      cgsk_A30               4.6521  1.022 [1.003, 1.041] ref better
+      tabicl_archsk_A30      4.8398  1.063 [1.043, 1.082] ref better;  vs global linear 1.063 [1.043, 1.082] ref better
+      tabicl_arch_A30        5.0504  1.109 [1.090, 1.129] ref better;  vs global linear 1.109 [1.090, 1.129] ref better
+      rk                     5.8383  1.282 [1.260, 1.304] ref better
+    CRPS
+      diffusion_A30          1.5323  0.880 [0.864, 0.895] beats ref
+      cgsk_A30               1.7419  reference
+      tabicl_archsk_A30      1.7764  1.020 [1.002, 1.037] ref better
+      tabicl_arch_A30        1.8504  1.062 [1.045, 1.080] ref better
+      logsk_A30              1.8598  1.068 [1.048, 1.087] ref better
+      skarchive_A30          1.8669  1.072 [1.054, 1.090] ref better
+      rk                     2.4034  1.380 [1.358, 1.401] ref better
+    Brier>10
+      diffusion_A30          0.0524  0.870 [0.853, 0.886] beats ref
+      tabicl_archsk_A30      0.0584  0.970 [0.952, 0.988] beats ref
+      skarchive_A30          0.0585  0.972 [0.953, 0.990] beats ref
+      logsk_A30              0.0596  0.989 [0.971, 1.007] not separated
+      cgsk_A30               0.0602  reference
+      tabicl_arch_A30        0.0613  1.018 [1.000, 1.037] not separated
+      rk                     0.0777  1.289 [1.267, 1.311] ref better
+    Brier>25
+      diffusion_A30          0.0198  0.851 [0.824, 0.879] beats ref
+      tabicl_archsk_A30      0.0223  0.958 [0.928, 0.988] beats ref
+      skarchive_A30          0.0224  0.963 [0.931, 0.994] beats ref
+      cgsk_A30               0.0233  reference
+      tabicl_arch_A30        0.0234  1.005 [0.974, 1.037] not separated
+      logsk_A30              0.0236  1.015 [0.983, 1.047] not separated
+      rk                     0.0290  1.244 [1.205, 1.284] ref better
+  Part Z (reference day-only RK)
+    RMSE
+      diffusion_A30_nosk         4.5017  0.771 [0.756, 0.786] beats ref
+      skarchive_A3               5.0635  0.867 [0.853, 0.881] beats ref
+      cgsk_A3                    5.1864  0.888 [0.872, 0.904] beats ref
+      rk                         5.8383  reference
+      rkb_pyrenees               5.8711  1.006 [0.988, 1.023] not separated
+      rkb_carpathians            5.9025  1.011 [0.993, 1.028] not separated
+      tabicl                     6.0117  1.030 [1.011, 1.048] ref better
+      diffusion_pyrenees_nosk    6.2039  1.063 [1.043, 1.082] ref better
+      diffusion_carpathians_nosk 6.6224  1.134 [1.106, 1.162] ref better
+    CRPS
+      diffusion_A30_nosk         1.5800  0.657 [0.646, 0.669] beats ref
+      cgsk_A3                    1.9352  0.805 [0.792, 0.819] beats ref
+      logsk_A3                   2.1303  0.886 [0.870, 0.904] beats ref
+      skarchive_A3               2.1511  0.895 [0.881, 0.910] beats ref
+      tabicl                     2.2010  0.916 [0.900, 0.932] beats ref
+      diffusion_pyrenees_nosk    2.2279  0.927 [0.910, 0.944] beats ref
+      diffusion_carpathians_nosk 2.3606  0.982 [0.962, 1.002] not separated
+      rkb_pyrenees               2.3924  0.995 [0.979, 1.011] not separated
+      rkb_carpathians            2.4023  1.000 [0.983, 1.015] not separated
+      rk                         2.4034  reference
+    Brier>10
+      diffusion_A30_nosk         0.0541  0.697 [0.684, 0.710] beats ref
+      cgsk_A3                    0.0667  0.858 [0.843, 0.873] beats ref
+      logsk_A3                   0.0674  0.868 [0.852, 0.884] beats ref
+      skarchive_A3               0.0679  0.874 [0.858, 0.890] beats ref
+      tabicl                     0.0732  0.943 [0.926, 0.960] beats ref
+      diffusion_pyrenees_nosk    0.0762  0.981 [0.963, 0.999] beats ref
+      rk                         0.0777  reference
+      rkb_pyrenees               0.0782  1.007 [0.990, 1.025] not separated
+      rkb_carpathians            0.0787  1.013 [0.996, 1.031] not separated
+      diffusion_carpathians_nosk 0.0801  1.031 [1.012, 1.050] ref better
+    Brier>25
+      diffusion_A30_nosk         0.0207  0.713 [0.690, 0.736] beats ref
+      skarchive_A3               0.0255  0.880 [0.852, 0.909] beats ref
+      cgsk_A3                    0.0260  0.898 [0.871, 0.927] beats ref
+      logsk_A3                   0.0276  0.953 [0.923, 0.983] beats ref
+      tabicl                     0.0289  0.997 [0.966, 1.028] not separated
+      rk                         0.0290  reference
+      rkb_pyrenees               0.0293  1.011 [0.979, 1.043] not separated
+      rkb_carpathians            0.0295  1.018 [0.986, 1.051] not separated
+      diffusion_pyrenees_nosk    0.0307  1.059 [1.026, 1.094] ref better
+      diffusion_carpathians_nosk 0.0321  1.106 [1.069, 1.144] ref better
+
+===== sparse05: 983 test days, 9830 blocks
+  A3: RMSE ref skarchive_A3 (validation RMSE rk 9.697, skarchive_A3 7.423, cgsk_A3 7.737); CRPS ref cgsk_A3 (validation CRPS logsk_A3 2.8769, cgsk_A3 2.6491)
+    RMSE
+      skarchive_A3           6.7324  reference
+      cgsk_A3                6.8045  1.011 [0.990, 1.031] not separated
+      eof_A3                 6.8181  1.013 [0.994, 1.031] not separated
+      diffusion_A3           6.9487  1.032 [1.013, 1.051] ref better;  vs global linear 1.019 [1.000, 1.037] ref better
+      tabicl_arch_A3         7.5537  1.122 [1.101, 1.143] ref better;  vs global linear 1.108 [1.087, 1.128] ref better
+      tabicl_archsk_A3       7.6263  1.133 [1.111, 1.154] ref better;  vs global linear 1.119 [1.097, 1.140] ref better
+      rk                     7.9977  1.188 [1.164, 1.212] ref better
+    CRPS
+      cgsk_A3                2.5806  reference
+      diffusion_A3           2.6091  1.011 [0.993, 1.029] not separated
+      logsk_A3               2.7575  1.069 [1.047, 1.089] ref better
+      skarchive_A3           2.8730  1.113 [1.094, 1.132] ref better
+      tabicl_arch_A3         2.9533  1.144 [1.124, 1.165] ref better
+      tabicl_archsk_A3       2.9993  1.162 [1.141, 1.183] ref better
+      rk                     3.3811  1.310 [1.288, 1.332] ref better
+    Brier>10
+      cgsk_A3                0.0900  reference
+      diffusion_A3           0.0905  1.006 [0.988, 1.024] not separated
+      logsk_A3               0.0915  1.016 [0.997, 1.036] not separated
+      skarchive_A3           0.0938  1.043 [1.024, 1.062] ref better
+      tabicl_arch_A3         0.0967  1.075 [1.056, 1.094] ref better
+      tabicl_archsk_A3       0.0990  1.100 [1.080, 1.120] ref better
+      rk                     0.1145  1.272 [1.251, 1.293] ref better
+    Brier>25
+      diffusion_A3           0.0347  0.997 [0.966, 1.028] not separated
+      cgsk_A3                0.0348  reference
+      logsk_A3               0.0356  1.022 [0.988, 1.056] not separated
+      skarchive_A3           0.0359  1.030 [0.995, 1.065] not separated
+      tabicl_arch_A3         0.0395  1.136 [1.100, 1.170] ref better
+      tabicl_archsk_A3       0.0400  1.149 [1.112, 1.184] ref better
+      rk                     0.0419  1.203 [1.163, 1.243] ref better
+  A10: RMSE ref skarchive_A10 (validation RMSE rk 9.697, skarchive_A10 7.153, cgsk_A10 7.910); CRPS ref cgsk_A10 (validation CRPS logsk_A10 2.7908, cgsk_A10 2.6436)
+    RMSE
+      skarchive_A10          6.5442  reference
+      eof_A10                6.5917  1.007 [0.989, 1.026] not separated
+      diffusion_A10          6.6624  1.018 [0.999, 1.037] not separated;  vs global linear 1.011 [0.992, 1.029] not separated
+      cgsk_A10               6.6849  1.022 [1.000, 1.043] ref better
+      tabicl_arch_A10        7.4887  1.144 [1.121, 1.167] ref better;  vs global linear 1.136 [1.113, 1.158] ref better
+      tabicl_archsk_A10      7.5565  1.155 [1.131, 1.178] ref better;  vs global linear 1.146 [1.123, 1.169] ref better
+      rk                     7.9977  1.222 [1.198, 1.247] ref better
+    CRPS
+      diffusion_A10          2.4733  0.976 [0.959, 0.994] beats ref
+      cgsk_A10               2.5332  reference
+      logsk_A10              2.6811  1.058 [1.038, 1.079] ref better
+      skarchive_A10          2.7741  1.095 [1.076, 1.114] ref better
+      tabicl_arch_A10        2.9225  1.154 [1.132, 1.175] ref better
+      tabicl_archsk_A10      2.9741  1.174 [1.152, 1.195] ref better
+      rk                     3.3811  1.335 [1.312, 1.356] ref better
+    Brier>10
+      diffusion_A10          0.0860  0.972 [0.955, 0.990] beats ref
+      cgsk_A10               0.0885  reference
+      logsk_A10              0.0896  1.013 [0.994, 1.033] not separated
+      skarchive_A10          0.0903  1.020 [1.002, 1.040] ref better
+      tabicl_arch_A10        0.0956  1.081 [1.061, 1.101] ref better
+      tabicl_archsk_A10      0.0983  1.111 [1.091, 1.132] ref better
+      rk                     0.1145  1.294 [1.272, 1.315] ref better
+    Brier>25
+      diffusion_A10          0.0332  0.970 [0.939, 1.001] not separated
+      cgsk_A10               0.0342  reference
+      logsk_A10              0.0347  1.014 [0.979, 1.048] not separated
+      skarchive_A10          0.0347  1.015 [0.980, 1.050] not separated
+      tabicl_arch_A10        0.0390  1.138 [1.102, 1.174] ref better
+      tabicl_archsk_A10      0.0395  1.155 [1.117, 1.191] ref better
+      rk                     0.0419  1.225 [1.184, 1.265] ref better
+  A30: RMSE ref skarchive_A30 (validation RMSE rk 9.697, skarchive_A30 7.015, cgsk_A30 7.948); CRPS ref cgsk_A30 (validation CRPS logsk_A30 2.7785, cgsk_A30 2.6413)
+    RMSE
+      diffusion_A30          6.3526  0.984 [0.965, 1.002] not separated;  vs global linear 0.978 [0.960, 0.997] beats ref
+      skarchive_A30          6.4575  reference
+      eof_A30                6.4947  1.006 [0.987, 1.024] not separated
+      cgsk_A30               6.5498  1.014 [0.993, 1.035] not separated
+      tabicl_arch_A30        7.4359  1.152 [1.127, 1.176] ref better;  vs global linear 1.145 [1.121, 1.169] ref better
+      tabicl_archsk_A30      7.5176  1.164 [1.140, 1.188] ref better;  vs global linear 1.158 [1.133, 1.182] ref better
+      rk                     7.9977  1.239 [1.214, 1.263] ref better
+    CRPS
+      diffusion_A30          2.3528  0.949 [0.932, 0.966] beats ref
+      cgsk_A30               2.4789  reference
+      logsk_A30              2.6161  1.055 [1.035, 1.075] ref better
+      skarchive_A30          2.7232  1.099 [1.079, 1.117] ref better
+      tabicl_arch_A30        2.9038  1.171 [1.150, 1.193] ref better
+      tabicl_archsk_A30      2.9631  1.195 [1.173, 1.217] ref better
+      rk                     3.3811  1.364 [1.341, 1.386] ref better
+    Brier>10
+      diffusion_A30          0.0820  0.946 [0.929, 0.964] beats ref
+      cgsk_A30               0.0866  reference
+      logsk_A30              0.0877  1.013 [0.993, 1.033] not separated
+      skarchive_A30          0.0884  1.021 [1.002, 1.040] ref better
+      tabicl_arch_A30        0.0953  1.100 [1.080, 1.121] ref better
+      tabicl_archsk_A30      0.0983  1.135 [1.114, 1.156] ref better
+      rk                     0.1145  1.321 [1.299, 1.343] ref better
+    Brier>25
+      diffusion_A30          0.0312  0.937 [0.906, 0.967] beats ref
+      cgsk_A30               0.0333  reference
+      logsk_A30              0.0337  1.012 [0.978, 1.045] not separated
+      skarchive_A30          0.0339  1.017 [0.982, 1.052] not separated
+      tabicl_arch_A30        0.0387  1.162 [1.125, 1.198] ref better
+      tabicl_archsk_A30      0.0393  1.182 [1.144, 1.220] ref better
+      rk                     0.0419  1.259 [1.217, 1.300] ref better
+  Part Z (reference day-only RK)
+    RMSE
+      diffusion_A30_nosk         6.6313  0.829 [0.810, 0.849] beats ref
+      skarchive_A3               6.7324  0.842 [0.826, 0.857] beats ref
+      cgsk_A3                    6.8045  0.851 [0.833, 0.868] beats ref
+      rkb_pyrenees               7.7921  0.974 [0.955, 0.993] beats ref
+      rkb_carpathians            7.8080  0.976 [0.957, 0.995] beats ref
+      rk                         7.9977  reference
+      diffusion_pyrenees_nosk    8.3671  1.046 [1.026, 1.067] ref better
+      tabicl                     8.6607  1.083 [1.062, 1.104] ref better
+      diffusion_carpathians_nosk 8.8568  1.107 [1.080, 1.136] ref better
+    CRPS
+      diffusion_A30_nosk         2.4255  0.717 [0.704, 0.731] beats ref
+      cgsk_A3                    2.5806  0.763 [0.749, 0.777] beats ref
+      logsk_A3                   2.7575  0.816 [0.799, 0.831] beats ref
+      skarchive_A3               2.8730  0.850 [0.835, 0.864] beats ref
+      diffusion_pyrenees_nosk    3.1775  0.940 [0.922, 0.957] beats ref
+      rkb_pyrenees               3.2834  0.971 [0.955, 0.987] beats ref
+      rkb_carpathians            3.2869  0.972 [0.956, 0.988] beats ref
+      tabicl                     3.3796  1.000 [0.981, 1.018] not separated
+      diffusion_carpathians_nosk 3.3808  1.000 [0.978, 1.022] not separated
+      rk                         3.3811  reference
+    Brier>10
+      diffusion_A30_nosk         0.0845  0.738 [0.725, 0.752] beats ref
+      cgsk_A3                    0.0900  0.786 [0.773, 0.800] beats ref
+      logsk_A3                   0.0915  0.799 [0.784, 0.814] beats ref
+      skarchive_A3               0.0938  0.820 [0.805, 0.835] beats ref
+      diffusion_pyrenees_nosk    0.1115  0.974 [0.957, 0.991] beats ref
+      rkb_pyrenees               0.1118  0.977 [0.961, 0.993] beats ref
+      tabicl                     0.1119  0.978 [0.961, 0.995] beats ref
+      rkb_carpathians            0.1119  0.978 [0.962, 0.994] beats ref
+      rk                         0.1145  reference
+      diffusion_carpathians_nosk 0.1190  1.039 [1.019, 1.060] ref better
+    Brier>25
+      diffusion_A30_nosk         0.0325  0.777 [0.750, 0.803] beats ref
+      cgsk_A3                    0.0348  0.831 [0.804, 0.858] beats ref
+      logsk_A3                   0.0356  0.849 [0.821, 0.878] beats ref
+      skarchive_A3               0.0359  0.856 [0.827, 0.885] beats ref
+      rkb_pyrenees               0.0409  0.975 [0.943, 1.007] not separated
+      rkb_carpathians            0.0410  0.979 [0.947, 1.011] not separated
+      rk                         0.0419  reference
+      diffusion_pyrenees_nosk    0.0439  1.047 [1.013, 1.081] ref better
+      diffusion_carpathians_nosk 0.0455  1.087 [1.047, 1.126] ref better
+      tabicl                     0.0459  1.095 [1.061, 1.129] ref better
+== CRPS=qs score_ext_days.py
+
+===== sparse2: 983 test days, 9830 blocks   [paired = block bootstrap, same resample | days = day-level paired bootstrap]
+  A3: RMSE ref skarchive_A3; CRPS ref cgsk_A3
+    RMSE
+      skarchive_A3           5.0635  paired reference                          days reference
+      tabicl_archsk_A3       5.1238  paired 1.012 [1.006, 1.018] ref better    days 1.012 [1.005, 1.019] ref better;  vs global linear: paired 1.012 [1.006, 1.018] ref better, days 1.012 [1.005, 1.019] ref better
+      eof_A3                 5.1324  paired 1.014 [1.012, 1.015] ref better    days 1.014 [1.012, 1.015] ref better
+      diffusion_A3           5.1485  paired 1.017 [1.012, 1.022] ref better    days 1.017 [1.011, 1.023] ref better;  vs global linear: paired 1.017 [1.012, 1.022] ref better, days 1.017 [1.011, 1.023] ref better
+      cgsk_A3                5.1864  paired 1.024 [1.019, 1.030] ref better    days 1.024 [1.018, 1.030] ref better
+      tabicl_arch_A3         5.1871  paired 1.024 [1.019, 1.030] ref better    days 1.024 [1.018, 1.032] ref better;  vs global linear: paired 1.024 [1.019, 1.030] ref better, days 1.024 [1.018, 1.032] ref better
+      rk                     5.8383  paired 1.153 [1.144, 1.162] ref better    days 1.153 [1.141, 1.166] ref better
+    CRPS
+      diffusion_A3           1.8736  paired 0.968 [0.964, 0.973] beats ref     days 0.968 [0.962, 0.974] beats ref
+      tabicl_archsk_A3       1.8930  paired 0.978 [0.974, 0.982] beats ref     days 0.978 [0.973, 0.983] beats ref
+      tabicl_arch_A3         1.9052  paired 0.984 [0.981, 0.989] beats ref     days 0.984 [0.979, 0.990] beats ref
+      cgsk_A3                1.9352  paired reference                          days reference
+      logsk_A3               2.1303  paired 1.101 [1.096, 1.106] ref better    days 1.101 [1.093, 1.108] ref better
+      skarchive_A3           2.1511  paired 1.112 [1.107, 1.117] ref better    days 1.112 [1.104, 1.119] ref better
+      rk                     2.4034  paired 1.242 [1.234, 1.250] ref better    days 1.242 [1.232, 1.252] ref better
+    Brier>10
+      tabicl_archsk_A3       0.0625  paired 0.938 [0.933, 0.942] beats ref     days 0.938 [0.932, 0.944] beats ref
+      tabicl_arch_A3         0.0633  paired 0.950 [0.945, 0.954] beats ref     days 0.950 [0.944, 0.956] beats ref
+      diffusion_A3           0.0641  paired 0.961 [0.956, 0.966] beats ref     days 0.961 [0.954, 0.968] beats ref
+      cgsk_A3                0.0667  paired reference                          days reference
+      logsk_A3               0.0674  paired 1.011 [1.007, 1.015] ref better    days 1.011 [1.006, 1.016] ref better
+      skarchive_A3           0.0679  paired 1.018 [1.012, 1.024] ref better    days 1.018 [1.009, 1.027] ref better
+      rk                     0.0777  paired 1.165 [1.157, 1.173] ref better    days 1.165 [1.154, 1.176] ref better
+    Brier>25
+      tabicl_archsk_A3       0.0239  paired 0.919 [0.912, 0.927] beats ref     days 0.919 [0.910, 0.929] beats ref
+      tabicl_arch_A3         0.0242  paired 0.931 [0.923, 0.939] beats ref     days 0.931 [0.922, 0.941] beats ref
+      diffusion_A3           0.0246  paired 0.944 [0.936, 0.952] beats ref     days 0.944 [0.935, 0.954] beats ref
+      skarchive_A3           0.0255  paired 0.980 [0.972, 0.988] beats ref     days 0.980 [0.969, 0.990] beats ref
+      cgsk_A3                0.0260  paired reference                          days reference
+      logsk_A3               0.0276  paired 1.060 [1.055, 1.065] ref better    days 1.060 [1.055, 1.066] ref better
+      rk                     0.0290  paired 1.113 [1.101, 1.126] ref better    days 1.113 [1.099, 1.128] ref better
+  A10: RMSE ref skarchive_A10; CRPS ref cgsk_A10
+    RMSE
+      diffusion_A10          4.6128  paired 0.976 [0.971, 0.982] beats ref     days 0.976 [0.970, 0.983] beats ref;  vs global linear: paired 0.976 [0.971, 0.982] beats ref, days 0.976 [0.970, 0.983] beats ref
+      skarchive_A10          4.7239  paired reference                          days reference
+      eof_A10                4.7611  paired 1.008 [1.007, 1.009] ref better    days 1.008 [1.007, 1.009] ref better
+      cgsk_A10               4.8760  paired 1.032 [1.027, 1.037] ref better    days 1.032 [1.026, 1.038] ref better
+      tabicl_archsk_A10      4.9407  paired 1.046 [1.041, 1.051] ref better    days 1.046 [1.040, 1.052] ref better;  vs global linear: paired 1.046 [1.041, 1.051] ref better, days 1.046 [1.040, 1.052] ref better
+      tabicl_arch_A10        5.1071  paired 1.081 [1.075, 1.088] ref better    days 1.081 [1.074, 1.089] ref better;  vs global linear: paired 1.081 [1.075, 1.088] ref better, days 1.081 [1.074, 1.089] ref better
+      rk                     5.8383  paired 1.236 [1.226, 1.246] ref better    days 1.236 [1.223, 1.250] ref better
+    CRPS
+      diffusion_A10          1.6452  paired 0.903 [0.899, 0.907] beats ref     days 0.903 [0.898, 0.909] beats ref
+      cgsk_A10               1.8213  paired reference                          days reference
+      tabicl_archsk_A10      1.8240  paired 1.001 [0.998, 1.005] not separated days 1.001 [0.996, 1.007] not separated
+      tabicl_arch_A10        1.8746  paired 1.029 [1.025, 1.033] ref better    days 1.029 [1.024, 1.035] ref better
+      logsk_A10              1.9608  paired 1.077 [1.072, 1.081] ref better    days 1.077 [1.070, 1.083] ref better
+      skarchive_A10          1.9623  paired 1.077 [1.073, 1.082] ref better    days 1.077 [1.070, 1.085] ref better
+      rk                     2.4034  paired 1.320 [1.312, 1.327] ref better    days 1.320 [1.309, 1.330] ref better
+    Brier>10
+      diffusion_A10          0.0561  paired 0.891 [0.887, 0.896] beats ref     days 0.891 [0.885, 0.898] beats ref
+      tabicl_archsk_A10      0.0602  paired 0.957 [0.952, 0.961] beats ref     days 0.957 [0.950, 0.963] beats ref
+      skarchive_A10          0.0618  paired 0.981 [0.976, 0.987] beats ref     days 0.981 [0.973, 0.991] beats ref
+      tabicl_arch_A10        0.0623  paired 0.989 [0.985, 0.994] beats ref     days 0.989 [0.983, 0.996] beats ref
+      logsk_A10              0.0627  paired 0.996 [0.992, 0.999] beats ref     days 0.996 [0.990, 1.001] not separated
+      cgsk_A10               0.0629  paired reference                          days reference
+      rk                     0.0777  paired 1.234 [1.226, 1.243] ref better    days 1.234 [1.222, 1.246] ref better
+    Brier>25
+      diffusion_A10          0.0214  paired 0.874 [0.867, 0.881] beats ref     days 0.874 [0.866, 0.883] beats ref
+      tabicl_archsk_A10      0.0230  paired 0.937 [0.930, 0.944] beats ref     days 0.937 [0.928, 0.947] beats ref
+      skarchive_A10          0.0235  paired 0.958 [0.950, 0.966] beats ref     days 0.958 [0.947, 0.969] beats ref
+      tabicl_arch_A10        0.0238  paired 0.972 [0.964, 0.979] beats ref     days 0.972 [0.962, 0.981] beats ref
+      cgsk_A10               0.0245  paired reference                          days reference
+      logsk_A10              0.0252  paired 1.029 [1.024, 1.034] ref better    days 1.029 [1.023, 1.034] ref better
+      rk                     0.0290  paired 1.182 [1.170, 1.195] ref better    days 1.182 [1.168, 1.197] ref better
+  A30: RMSE ref skarchive_A30; CRPS ref cgsk_A30
+    RMSE
+      diffusion_A30          4.3550  paired 0.957 [0.952, 0.962] beats ref     days 0.957 [0.951, 0.963] beats ref;  vs global linear: paired 0.957 [0.952, 0.962] beats ref, days 0.957 [0.951, 0.963] beats ref
+      skarchive_A30          4.5525  paired reference                          days reference
+      eof_A30                4.5864  paired 1.007 [1.006, 1.009] ref better    days 1.007 [1.006, 1.009] ref better
+      cgsk_A30               4.6521  paired 1.022 [1.017, 1.027] ref better    days 1.022 [1.016, 1.028] ref better
+      tabicl_archsk_A30      4.8398  paired 1.063 [1.058, 1.069] ref better    days 1.063 [1.056, 1.070] ref better;  vs global linear: paired 1.063 [1.058, 1.069] ref better, days 1.063 [1.056, 1.070] ref better
+      tabicl_arch_A30        5.0504  paired 1.109 [1.103, 1.116] ref better    days 1.109 [1.103, 1.116] ref better;  vs global linear: paired 1.109 [1.103, 1.116] ref better, days 1.109 [1.103, 1.116] ref better
+      rk                     5.8383  paired 1.282 [1.273, 1.293] ref better    days 1.282 [1.268, 1.298] ref better
+    CRPS
+      diffusion_A30          1.5323  paired 0.880 [0.876, 0.883] beats ref     days 0.880 [0.874, 0.885] beats ref
+      cgsk_A30               1.7419  paired reference                          days reference
+      tabicl_archsk_A30      1.7764  paired 1.020 [1.016, 1.024] ref better    days 1.020 [1.014, 1.026] ref better
+      tabicl_arch_A30        1.8504  paired 1.062 [1.058, 1.066] ref better    days 1.062 [1.057, 1.068] ref better
+      logsk_A30              1.8598  paired 1.068 [1.064, 1.072] ref better    days 1.068 [1.062, 1.074] ref better
+      skarchive_A30          1.8669  paired 1.072 [1.067, 1.076] ref better    days 1.072 [1.064, 1.080] ref better
+      rk                     2.4034  paired 1.380 [1.372, 1.388] ref better    days 1.380 [1.369, 1.391] ref better
+    Brier>10
+      diffusion_A30          0.0524  paired 0.870 [0.865, 0.874] beats ref     days 0.870 [0.863, 0.876] beats ref
+      tabicl_archsk_A30      0.0584  paired 0.970 [0.965, 0.974] beats ref     days 0.970 [0.963, 0.977] beats ref
+      skarchive_A30          0.0585  paired 0.972 [0.966, 0.978] beats ref     days 0.972 [0.963, 0.981] beats ref
+      logsk_A30              0.0596  paired 0.989 [0.985, 0.993] beats ref     days 0.989 [0.983, 0.995] beats ref
+      cgsk_A30               0.0602  paired reference                          days reference
+      tabicl_arch_A30        0.0613  paired 1.018 [1.014, 1.023] ref better    days 1.018 [1.012, 1.024] ref better
+      rk                     0.0777  paired 1.289 [1.281, 1.298] ref better    days 1.289 [1.277, 1.302] ref better
+    Brier>25
+      diffusion_A30          0.0198  paired 0.851 [0.845, 0.858] beats ref     days 0.851 [0.842, 0.860] beats ref
+      tabicl_archsk_A30      0.0223  paired 0.958 [0.951, 0.965] beats ref     days 0.958 [0.948, 0.968] beats ref
+      skarchive_A30          0.0224  paired 0.963 [0.954, 0.971] beats ref     days 0.963 [0.951, 0.974] beats ref
+      cgsk_A30               0.0233  paired reference                          days reference
+      tabicl_arch_A30        0.0234  paired 1.005 [0.998, 1.012] not separated days 1.005 [0.996, 1.015] not separated
+      logsk_A30              0.0236  paired 1.015 [1.010, 1.020] ref better    days 1.015 [1.009, 1.021] ref better
+      rk                     0.0290  paired 1.244 [1.232, 1.257] ref better    days 1.244 [1.230, 1.259] ref better
+  Part Z (reference day-only RK)
+    RMSE
+      diffusion_A30_nosk         4.5017  paired 0.771 [0.765, 0.777] beats ref     days 0.771 [0.762, 0.780] beats ref
+      skarchive_A3               5.0635  paired 0.867 [0.860, 0.874] beats ref     days 0.867 [0.858, 0.876] beats ref
+      cgsk_A3                    5.1864  paired 0.888 [0.881, 0.896] beats ref     days 0.888 [0.879, 0.897] beats ref
+      rk                         5.8383  paired reference                          days reference
+      rkb_pyrenees               5.8711  paired 1.006 [1.003, 1.009] ref better    days 1.006 [1.003, 1.009] ref better
+      rkb_carpathians            5.9025  paired 1.011 [1.008, 1.014] ref better    days 1.011 [1.008, 1.014] ref better
+      tabicl                     6.0117  paired 1.030 [1.024, 1.035] ref better    days 1.030 [1.024, 1.036] ref better
+      diffusion_pyrenees_nosk    6.2039  paired 1.063 [1.053, 1.073] ref better    days 1.063 [1.051, 1.074] ref better
+      diffusion_carpathians_nosk 6.6224  paired 1.134 [1.118, 1.151] ref better    days 1.134 [1.111, 1.159] ref better
+    CRPS
+      diffusion_A30_nosk         1.5800  paired 0.657 [0.653, 0.662] beats ref     days 0.657 [0.651, 0.664] beats ref
+      cgsk_A3                    1.9352  paired 0.805 [0.800, 0.810] beats ref     days 0.805 [0.799, 0.812] beats ref
+      logsk_A3                   2.1303  paired 0.886 [0.879, 0.893] beats ref     days 0.886 [0.877, 0.896] beats ref
+      skarchive_A3               2.1511  paired 0.895 [0.890, 0.900] beats ref     days 0.895 [0.887, 0.902] beats ref
+      tabicl                     2.2010  paired 0.916 [0.911, 0.920] beats ref     days 0.916 [0.910, 0.922] beats ref
+      diffusion_pyrenees_nosk    2.2279  paired 0.927 [0.921, 0.933] beats ref     days 0.927 [0.918, 0.936] beats ref
+      diffusion_carpathians_nosk 2.3606  paired 0.982 [0.974, 0.991] beats ref     days 0.982 [0.969, 0.996] beats ref
+      rkb_pyrenees               2.3924  paired 0.995 [0.993, 0.997] beats ref     days 0.995 [0.993, 0.998] beats ref
+      rkb_carpathians            2.4023  paired 1.000 [0.997, 1.002] not separated days 1.000 [0.997, 1.002] not separated
+      rk                         2.4034  paired reference                          days reference
+    Brier>10
+      diffusion_A30_nosk         0.0541  paired 0.697 [0.692, 0.701] beats ref     days 0.697 [0.690, 0.703] beats ref
+      cgsk_A3                    0.0667  paired 0.858 [0.852, 0.864] beats ref     days 0.858 [0.850, 0.867] beats ref
+      logsk_A3                   0.0674  paired 0.868 [0.861, 0.875] beats ref     days 0.868 [0.859, 0.877] beats ref
+      skarchive_A3               0.0679  paired 0.874 [0.867, 0.880] beats ref     days 0.874 [0.865, 0.883] beats ref
+      tabicl                     0.0732  paired 0.943 [0.937, 0.948] beats ref     days 0.943 [0.935, 0.950] beats ref
+      diffusion_pyrenees_nosk    0.0762  paired 0.981 [0.975, 0.987] beats ref     days 0.981 [0.972, 0.990] beats ref
+      rk                         0.0777  paired reference                          days reference
+      rkb_pyrenees               0.0782  paired 1.007 [1.004, 1.010] ref better    days 1.007 [1.004, 1.011] ref better
+      rkb_carpathians            0.0787  paired 1.013 [1.010, 1.016] ref better    days 1.013 [1.009, 1.017] ref better
+      diffusion_carpathians_nosk 0.0801  paired 1.031 [1.024, 1.039] ref better    days 1.031 [1.020, 1.042] ref better
+    Brier>25
+      diffusion_A30_nosk         0.0207  paired 0.713 [0.705, 0.720] beats ref     days 0.713 [0.704, 0.722] beats ref
+      skarchive_A3               0.0255  paired 0.880 [0.870, 0.891] beats ref     days 0.880 [0.867, 0.893] beats ref
+      cgsk_A3                    0.0260  paired 0.898 [0.888, 0.909] beats ref     days 0.898 [0.887, 0.910] beats ref
+      logsk_A3                   0.0276  paired 0.953 [0.941, 0.965] beats ref     days 0.953 [0.939, 0.966] beats ref
+      tabicl                     0.0289  paired 0.997 [0.989, 1.005] not separated days 0.997 [0.987, 1.007] not separated
+      rk                         0.0290  paired reference                          days reference
+      rkb_pyrenees               0.0293  paired 1.011 [1.007, 1.016] ref better    days 1.011 [1.006, 1.016] ref better
+      rkb_carpathians            0.0295  paired 1.018 [1.014, 1.023] ref better    days 1.018 [1.013, 1.024] ref better
+      diffusion_pyrenees_nosk    0.0307  paired 1.059 [1.048, 1.071] ref better    days 1.059 [1.046, 1.073] ref better
+      diffusion_carpathians_nosk 0.0321  paired 1.106 [1.093, 1.119] ref better    days 1.106 [1.088, 1.124] ref better
+
+===== sparse05: 983 test days, 9830 blocks   [paired = block bootstrap, same resample | days = day-level paired bootstrap]
+  A3: RMSE ref skarchive_A3; CRPS ref cgsk_A3
+    RMSE
+      skarchive_A3           6.7324  paired reference                          days reference
+      cgsk_A3                6.8045  paired 1.011 [1.004, 1.018] ref better    days 1.011 [1.002, 1.019] ref better
+      eof_A3                 6.8181  paired 1.013 [1.010, 1.016] ref better    days 1.013 [1.010, 1.016] ref better
+      diffusion_A3           6.9487  paired 1.032 [1.027, 1.037] ref better    days 1.032 [1.025, 1.039] ref better;  vs global linear: paired 1.019 [1.013, 1.025] ref better, days 1.019 [1.012, 1.027] ref better
+      tabicl_arch_A3         7.5537  paired 1.122 [1.111, 1.133] ref better    days 1.122 [1.107, 1.137] ref better;  vs global linear: paired 1.108 [1.098, 1.118] ref better, days 1.108 [1.094, 1.123] ref better
+      tabicl_archsk_A3       7.6263  paired 1.133 [1.122, 1.144] ref better    days 1.133 [1.119, 1.148] ref better;  vs global linear: paired 1.119 [1.109, 1.129] ref better, days 1.119 [1.105, 1.133] ref better
+      rk                     7.9977  paired 1.188 [1.175, 1.201] ref better    days 1.188 [1.170, 1.207] ref better
+    CRPS
+      cgsk_A3                2.5806  paired reference                          days reference
+      diffusion_A3           2.6091  paired 1.011 [1.005, 1.017] ref better    days 1.011 [1.002, 1.020] ref better
+      logsk_A3               2.7575  paired 1.069 [1.064, 1.073] ref better    days 1.069 [1.062, 1.076] ref better
+      skarchive_A3           2.8730  paired 1.113 [1.107, 1.120] ref better    days 1.113 [1.104, 1.123] ref better
+      tabicl_arch_A3         2.9533  paired 1.144 [1.136, 1.153] ref better    days 1.144 [1.133, 1.156] ref better
+      tabicl_archsk_A3       2.9993  paired 1.162 [1.154, 1.171] ref better    days 1.162 [1.151, 1.174] ref better
+      rk                     3.3811  paired 1.310 [1.299, 1.321] ref better    days 1.310 [1.295, 1.326] ref better
+    Brier>10
+      cgsk_A3                0.0900  paired reference                          days reference
+      diffusion_A3           0.0905  paired 1.006 [1.000, 1.012] not separated days 1.006 [0.997, 1.015] not separated
+      logsk_A3               0.0915  paired 1.016 [1.012, 1.021] ref better    days 1.016 [1.010, 1.022] ref better
+      skarchive_A3           0.0938  paired 1.043 [1.035, 1.050] ref better    days 1.043 [1.032, 1.054] ref better
+      tabicl_arch_A3         0.0967  paired 1.075 [1.067, 1.083] ref better    days 1.075 [1.065, 1.085] ref better
+      tabicl_archsk_A3       0.0990  paired 1.100 [1.092, 1.108] ref better    days 1.100 [1.089, 1.110] ref better
+      rk                     0.1145  paired 1.272 [1.260, 1.284] ref better    days 1.272 [1.255, 1.289] ref better
+    Brier>25
+      diffusion_A3           0.0347  paired 0.997 [0.987, 1.008] not separated days 0.997 [0.984, 1.010] not separated
+      cgsk_A3                0.0348  paired reference                          days reference
+      logsk_A3               0.0356  paired 1.022 [1.017, 1.027] ref better    days 1.022 [1.016, 1.028] ref better
+      skarchive_A3           0.0359  paired 1.030 [1.021, 1.040] ref better    days 1.030 [1.018, 1.043] ref better
+      tabicl_arch_A3         0.0395  paired 1.136 [1.120, 1.151] ref better    days 1.136 [1.115, 1.158] ref better
+      tabicl_archsk_A3       0.0400  paired 1.149 [1.133, 1.164] ref better    days 1.149 [1.128, 1.171] ref better
+      rk                     0.0419  paired 1.203 [1.187, 1.220] ref better    days 1.203 [1.182, 1.226] ref better
+  A10: RMSE ref skarchive_A10; CRPS ref cgsk_A10
+    RMSE
+      skarchive_A10          6.5442  paired reference                          days reference
+      eof_A10                6.5917  paired 1.007 [1.006, 1.009] ref better    days 1.007 [1.005, 1.009] ref better
+      diffusion_A10          6.6624  paired 1.018 [1.013, 1.023] ref better    days 1.018 [1.012, 1.025] ref better;  vs global linear: paired 1.011 [1.006, 1.016] ref better, days 1.011 [1.004, 1.017] ref better
+      cgsk_A10               6.6849  paired 1.022 [1.015, 1.028] ref better    days 1.022 [1.013, 1.030] ref better
+      tabicl_arch_A10        7.4887  paired 1.144 [1.132, 1.157] ref better    days 1.144 [1.128, 1.162] ref better;  vs global linear: paired 1.136 [1.124, 1.149] ref better, days 1.136 [1.121, 1.153] ref better
+      tabicl_archsk_A10      7.5565  paired 1.155 [1.143, 1.167] ref better    days 1.155 [1.139, 1.172] ref better;  vs global linear: paired 1.146 [1.135, 1.159] ref better, days 1.146 [1.131, 1.163] ref better
+      rk                     7.9977  paired 1.222 [1.210, 1.235] ref better    days 1.222 [1.204, 1.241] ref better
+    CRPS
+      diffusion_A10          2.4733  paired 0.976 [0.970, 0.982] beats ref     days 0.976 [0.968, 0.985] beats ref
+      cgsk_A10               2.5332  paired reference                          days reference
+      logsk_A10              2.6811  paired 1.058 [1.054, 1.063] ref better    days 1.058 [1.052, 1.065] ref better
+      skarchive_A10          2.7741  paired 1.095 [1.089, 1.101] ref better    days 1.095 [1.087, 1.104] ref better
+      tabicl_arch_A10        2.9225  paired 1.154 [1.145, 1.163] ref better    days 1.154 [1.142, 1.166] ref better
+      tabicl_archsk_A10      2.9741  paired 1.174 [1.165, 1.183] ref better    days 1.174 [1.162, 1.187] ref better
+      rk                     3.3811  paired 1.335 [1.324, 1.346] ref better    days 1.335 [1.320, 1.351] ref better
+    Brier>10
+      diffusion_A10          0.0860  paired 0.972 [0.966, 0.978] beats ref     days 0.972 [0.964, 0.981] beats ref
+      cgsk_A10               0.0885  paired reference                          days reference
+      logsk_A10              0.0896  paired 1.013 [1.009, 1.017] ref better    days 1.013 [1.007, 1.019] ref better
+      skarchive_A10          0.0903  paired 1.020 [1.013, 1.028] ref better    days 1.020 [1.010, 1.031] ref better
+      tabicl_arch_A10        0.0956  paired 1.081 [1.073, 1.089] ref better    days 1.081 [1.071, 1.091] ref better
+      tabicl_archsk_A10      0.0983  paired 1.111 [1.103, 1.119] ref better    days 1.111 [1.100, 1.122] ref better
+      rk                     0.1145  paired 1.294 [1.281, 1.306] ref better    days 1.294 [1.277, 1.311] ref better
+    Brier>25
+      diffusion_A10          0.0332  paired 0.970 [0.960, 0.981] beats ref     days 0.970 [0.957, 0.984] beats ref
+      cgsk_A10               0.0342  paired reference                          days reference
+      logsk_A10              0.0347  paired 1.014 [1.009, 1.018] ref better    days 1.014 [1.008, 1.020] ref better
+      skarchive_A10          0.0347  paired 1.015 [1.005, 1.025] ref better    days 1.015 [1.002, 1.028] ref better
+      tabicl_arch_A10        0.0390  paired 1.138 [1.122, 1.154] ref better    days 1.138 [1.118, 1.160] ref better
+      tabicl_archsk_A10      0.0395  paired 1.155 [1.139, 1.171] ref better    days 1.155 [1.134, 1.177] ref better
+      rk                     0.0419  paired 1.225 [1.208, 1.242] ref better    days 1.225 [1.203, 1.247] ref better
+  A30: RMSE ref skarchive_A30; CRPS ref cgsk_A30
+    RMSE
+      diffusion_A30          6.3526  paired 0.984 [0.980, 0.987] beats ref     days 0.984 [0.979, 0.988] beats ref;  vs global linear: paired 0.978 [0.974, 0.982] beats ref, days 0.978 [0.974, 0.982] beats ref
+      skarchive_A30          6.4575  paired reference                          days reference
+      eof_A30                6.4947  paired 1.006 [1.004, 1.007] ref better    days 1.006 [1.004, 1.008] ref better
+      cgsk_A30               6.5498  paired 1.014 [1.008, 1.021] ref better    days 1.014 [1.006, 1.023] ref better
+      tabicl_arch_A30        7.4359  paired 1.152 [1.138, 1.166] ref better    days 1.152 [1.134, 1.171] ref better;  vs global linear: paired 1.145 [1.132, 1.159] ref better, days 1.145 [1.128, 1.164] ref better
+      tabicl_archsk_A30      7.5176  paired 1.164 [1.151, 1.178] ref better    days 1.164 [1.148, 1.183] ref better;  vs global linear: paired 1.158 [1.145, 1.171] ref better, days 1.158 [1.141, 1.176] ref better
+      rk                     7.9977  paired 1.239 [1.226, 1.251] ref better    days 1.239 [1.220, 1.257] ref better
+    CRPS
+      diffusion_A30          2.3528  paired 0.949 [0.944, 0.954] beats ref     days 0.949 [0.942, 0.956] beats ref
+      cgsk_A30               2.4789  paired reference                          days reference
+      logsk_A30              2.6161  paired 1.055 [1.052, 1.059] ref better    days 1.055 [1.050, 1.061] ref better
+      skarchive_A30          2.7232  paired 1.099 [1.093, 1.104] ref better    days 1.099 [1.090, 1.107] ref better
+      tabicl_arch_A30        2.9038  paired 1.171 [1.162, 1.181] ref better    days 1.171 [1.159, 1.185] ref better
+      tabicl_archsk_A30      2.9631  paired 1.195 [1.186, 1.205] ref better    days 1.195 [1.183, 1.209] ref better
+      rk                     3.3811  paired 1.364 [1.353, 1.375] ref better    days 1.364 [1.348, 1.381] ref better
+    Brier>10
+      diffusion_A30          0.0820  paired 0.946 [0.941, 0.951] beats ref     days 0.946 [0.939, 0.953] beats ref
+      cgsk_A30               0.0866  paired reference                          days reference
+      logsk_A30              0.0877  paired 1.013 [1.008, 1.017] ref better    days 1.013 [1.007, 1.018] ref better
+      skarchive_A30          0.0884  paired 1.021 [1.013, 1.028] ref better    days 1.021 [1.010, 1.031] ref better
+      tabicl_arch_A30        0.0953  paired 1.100 [1.092, 1.108] ref better    days 1.100 [1.090, 1.111] ref better
+      tabicl_archsk_A30      0.0983  paired 1.135 [1.126, 1.143] ref better    days 1.135 [1.123, 1.146] ref better
+      rk                     0.1145  paired 1.321 [1.309, 1.334] ref better    days 1.321 [1.304, 1.339] ref better
+    Brier>25
+      diffusion_A30          0.0312  paired 0.937 [0.929, 0.945] beats ref     days 0.937 [0.926, 0.948] beats ref
+      cgsk_A30               0.0333  paired reference                          days reference
+      logsk_A30              0.0337  paired 1.012 [1.007, 1.017] ref better    days 1.012 [1.005, 1.018] ref better
+      skarchive_A30          0.0339  paired 1.017 [1.008, 1.027] ref better    days 1.017 [1.005, 1.030] ref better
+      tabicl_arch_A30        0.0387  paired 1.162 [1.146, 1.179] ref better    days 1.162 [1.141, 1.185] ref better
+      tabicl_archsk_A30      0.0393  paired 1.182 [1.165, 1.199] ref better    days 1.182 [1.159, 1.205] ref better
+      rk                     0.0419  paired 1.259 [1.242, 1.276] ref better    days 1.259 [1.237, 1.282] ref better
+  Part Z (reference day-only RK)
+    RMSE
+      diffusion_A30_nosk         6.6313  paired 0.829 [0.819, 0.840] beats ref     days 0.829 [0.815, 0.843] beats ref
+      skarchive_A3               6.7324  paired 0.842 [0.833, 0.851] beats ref     days 0.842 [0.829, 0.855] beats ref
+      cgsk_A3                    6.8045  paired 0.851 [0.842, 0.860] beats ref     days 0.851 [0.839, 0.863] beats ref
+      rkb_pyrenees               7.7921  paired 0.974 [0.968, 0.980] beats ref     days 0.974 [0.968, 0.981] beats ref
+      rkb_carpathians            7.8080  paired 0.976 [0.971, 0.982] beats ref     days 0.976 [0.970, 0.982] beats ref
+      rk                         7.9977  paired reference                          days reference
+      diffusion_pyrenees_nosk    8.3671  paired 1.046 [1.034, 1.058] ref better    days 1.046 [1.031, 1.061] ref better
+      tabicl                     8.6607  paired 1.083 [1.073, 1.094] ref better    days 1.083 [1.070, 1.096] ref better
+      diffusion_carpathians_nosk 8.8568  paired 1.107 [1.092, 1.123] ref better    days 1.107 [1.086, 1.129] ref better
+    CRPS
+      diffusion_A30_nosk         2.4255  paired 0.717 [0.711, 0.724] beats ref     days 0.717 [0.708, 0.726] beats ref
+      cgsk_A3                    2.5806  paired 0.763 [0.757, 0.770] beats ref     days 0.763 [0.754, 0.772] beats ref
+      logsk_A3                   2.7575  paired 0.816 [0.808, 0.824] beats ref     days 0.816 [0.804, 0.827] beats ref
+      skarchive_A3               2.8730  paired 0.850 [0.843, 0.857] beats ref     days 0.850 [0.840, 0.860] beats ref
+      diffusion_pyrenees_nosk    3.1775  paired 0.940 [0.931, 0.948] beats ref     days 0.940 [0.929, 0.951] beats ref
+      rkb_pyrenees               3.2834  paired 0.971 [0.967, 0.975] beats ref     days 0.971 [0.967, 0.975] beats ref
+      rkb_carpathians            3.2869  paired 0.972 [0.968, 0.976] beats ref     days 0.972 [0.968, 0.976] beats ref
+      tabicl                     3.3796  paired 1.000 [0.992, 1.007] not separated days 1.000 [0.989, 1.010] not separated
+      diffusion_carpathians_nosk 3.3808  paired 1.000 [0.989, 1.011] not separated days 1.000 [0.983, 1.017] not separated
+      rk                         3.3811  paired reference                          days reference
+    Brier>10
+      diffusion_A30_nosk         0.0845  paired 0.738 [0.731, 0.745] beats ref     days 0.738 [0.728, 0.748] beats ref
+      cgsk_A3                    0.0900  paired 0.786 [0.779, 0.794] beats ref     days 0.786 [0.776, 0.797] beats ref
+      logsk_A3                   0.0915  paired 0.799 [0.790, 0.808] beats ref     days 0.799 [0.786, 0.811] beats ref
+      skarchive_A3               0.0938  paired 0.820 [0.812, 0.828] beats ref     days 0.820 [0.809, 0.830] beats ref
+      diffusion_pyrenees_nosk    0.1115  paired 0.974 [0.965, 0.983] beats ref     days 0.974 [0.962, 0.986] beats ref
+      rkb_pyrenees               0.1118  paired 0.977 [0.973, 0.981] beats ref     days 0.977 [0.971, 0.983] beats ref
+      tabicl                     0.1119  paired 0.978 [0.969, 0.987] beats ref     days 0.978 [0.965, 0.990] beats ref
+      rkb_carpathians            0.1119  paired 0.978 [0.974, 0.982] beats ref     days 0.978 [0.972, 0.984] beats ref
+      rk                         0.1145  paired reference                          days reference
+      diffusion_carpathians_nosk 0.1190  paired 1.039 [1.027, 1.052] ref better    days 1.039 [1.021, 1.058] ref better
+    Brier>25
+      diffusion_A30_nosk         0.0325  paired 0.777 [0.766, 0.787] beats ref     days 0.777 [0.762, 0.791] beats ref
+      cgsk_A3                    0.0348  paired 0.831 [0.820, 0.843] beats ref     days 0.831 [0.816, 0.846] beats ref
+      logsk_A3                   0.0356  paired 0.849 [0.836, 0.863] beats ref     days 0.849 [0.832, 0.867] beats ref
+      skarchive_A3               0.0359  paired 0.856 [0.844, 0.869] beats ref     days 0.856 [0.839, 0.873] beats ref
+      rkb_pyrenees               0.0409  paired 0.975 [0.968, 0.981] beats ref     days 0.975 [0.967, 0.983] beats ref
+      rkb_carpathians            0.0410  paired 0.979 [0.973, 0.986] beats ref     days 0.979 [0.971, 0.987] beats ref
+      rk                         0.0419  paired reference                          days reference
+      diffusion_pyrenees_nosk    0.0439  paired 1.047 [1.032, 1.063] ref better    days 1.047 [1.029, 1.066] ref better
+      diffusion_carpathians_nosk 0.0455  paired 1.087 [1.068, 1.107] ref better    days 1.087 [1.061, 1.113] ref better
+      tabicl                     0.0459  paired 1.095 [1.080, 1.110] ref better    days 1.095 [1.076, 1.114] ref better
+== percell.py
+RMSE skarchive_A10 4.723922 4.723922 rel 0.00e+00
+RMSE diffusion_A10 4.612757 4.612757 rel 5.55e-16
+CRPS cgsk_A10 1.821254 1.821254 rel 0.00e+00
+CRPS diffusion_A10 1.645206 1.645206 rel 0.00e+00
+RMSE skarchive_A30 4.552470 4.552470 rel 2.22e-16
+RMSE diffusion_A30 4.354956 4.354956 rel 6.66e-16
+CRPS cgsk_A30 1.741887 1.741887 rel 0.00e+00
+CRPS diffusion_A30 1.532275 1.532275 rel 1.11e-16
+max rel 6.661338147750939e-16 cells with n=0: 0 n range 946 977
+saved
+end ok

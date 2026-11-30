@@ -1,0 +1,247 @@
+[
+ {
+  "model": "CoordCovMLP",
+  "chosen": "results_tuned/sic2004",
+  "inner": 7.9118859246637685,
+  "candidates": {
+   "results_tuned/sic2004": 7.9118859246637685
+  }
+ },
+ {
+  "model": "CoordMLP",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.040285482705324,
+  "candidates": {
+   "results_tuned/sic2004": 8.040285482705324
+  }
+ },
+ {
+  "model": "DeepKriging",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.255227999100915,
+  "candidates": {
+   "results_tuned/sic2004": 8.255227999100915
+  }
+ },
+ {
+  "model": "DeepKrigingCoordsOnly",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.262846093323871,
+  "candidates": {
+   "results_tuned/sic2004": 8.262846093323871
+  }
+ },
+ {
+  "model": "DeepKrigingPaper",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.936645034442826,
+  "candidates": {
+   "results_tuned/sic2004": 8.936645034442826
+  }
+ },
+ {
+  "model": "DeepKrigingPaperCoordsOnly",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.838683505690385,
+  "candidates": {
+   "results_tuned/sic2004": 8.838683505690385
+  }
+ },
+ {
+  "model": "DeepSpat",
+  "chosen": "results_dspilot/sic2004f",
+  "inner": 9.040644635979149,
+  "candidates": {
+   "results_tuned_lr0.1/sic2004": 9.732633255294152,
+   "results_tuned_lr0.1/sic2004f": 10.38845696871127,
+   "results_tuned_lr1/sic2004": 9.596798011548145,
+   "results_tuned_lr1/sic2004f": 9.77174671704255,
+   "results_dspilot/sic2004": 9.37824741767682,
+   "results_dspilot/sic2004f": 9.040644635979149
+  }
+ },
+ {
+  "model": "Diffusion",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.402324943795985,
+  "candidates": {
+   "results_tuned/sic2004": 8.402324943795985
+  }
+ },
+ {
+  "model": "FlowMatching",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.392875910633888,
+  "candidates": {
+   "results_tuned/sic2004": 8.392875910633888
+  }
+ },
+ {
+  "model": "GCN",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.03736398326216,
+  "candidates": {
+   "results_tuned/sic2004": 8.03736398326216
+  }
+ },
+ {
+  "model": "GCNLabel",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.168442422050296,
+  "candidates": {
+   "results_tuned/sic2004": 8.168442422050296
+  }
+ },
+ {
+  "model": "GaussianProcess",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.295955127589767,
+  "candidates": {
+   "results_tuned/sic2004": 8.295955127589767
+  }
+ },
+ {
+  "model": "GradientBoosting",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.63952616850919,
+  "candidates": {
+   "results_tuned/sic2004": 8.63952616850919
+  }
+ },
+ {
+  "model": "IDW",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.997441719909663,
+  "candidates": {
+   "results_tuned/sic2004": 8.997441719909663
+  }
+ },
+ {
+  "model": "LinearTrend",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.283413931292559,
+  "candidates": {
+   "results_tuned/sic2004": 8.283413931292559
+  }
+ },
+ {
+  "model": "NNGLS",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.304483689212839,
+  "candidates": {
+   "results_tuned/sic2004": 8.304483689212839
+  }
+ },
+ {
+  "model": "NeuralProcess",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.340134502753177,
+  "candidates": {
+   "results_tuned/sic2004": 8.340134502753177
+  }
+ },
+ {
+  "model": "OrdinaryKriging",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.318946559278093,
+  "candidates": {
+   "results_tuned/sic2004": 8.318946559278093
+  }
+ },
+ {
+  "model": "RFResidualKriging",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.380615043990703,
+  "candidates": {
+   "results_tuned/sic2004": 8.380615043990703
+  }
+ },
+ {
+  "model": "RFsp",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.241847868337155,
+  "candidates": {
+   "results_tuned/sic2004": 8.241847868337155
+  }
+ },
+ {
+  "model": "RandomForest",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.38276101441291,
+  "candidates": {
+   "results_tuned/sic2004": 8.38276101441291
+  }
+ },
+ {
+  "model": "RegressionKriging",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.28284654827709,
+  "candidates": {
+   "results_tuned/sic2004": 8.28284654827709
+  }
+ },
+ {
+  "model": "TabICL",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.688869941711426,
+  "candidates": {
+   "results_tuned/sic2004": 8.688869941711426
+  }
+ },
+ {
+  "model": "TabPFN",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.326960720536263,
+  "candidates": {
+   "results_tuned/sic2004": 8.326960720536263
+  }
+ },
+ {
+  "model": "TabPFN35",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.552490022453686,
+  "candidates": {
+   "results_tuned/sic2004": 8.552490022453686
+  }
+ },
+ {
+  "model": "TrendCoordMLP",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.193448174502317,
+  "candidates": {
+   "results_tuned/sic2004": 8.193448174502317
+  }
+ },
+ {
+  "model": "TrendDeepKriging",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.047365435066114,
+  "candidates": {
+   "results_tuned/sic2004": 8.047365435066114
+  }
+ },
+ {
+  "model": "TrendDeepKrigingPaper",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.24937143298573,
+  "candidates": {
+   "results_tuned/sic2004": 8.24937143298573
+  }
+ },
+ {
+  "model": "UniversalKriging",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.278934011243093,
+  "candidates": {
+   "results_tuned/sic2004": 8.278934011243093
+  }
+ },
+ {
+  "model": "VecchiaGP",
+  "chosen": "results_tuned/sic2004",
+  "inner": 8.28815826353107,
+  "candidates": {
+   "results_tuned/sic2004": 8.28815826353107
+  }
+ }
+]

@@ -1,0 +1,6 @@
+leaderboard,model,vs_winner,lo,hi
+MODIS (MAE),GCN-L,-1.27,-11.26,9.79
+MODIS (MAE),TabICL,1.4,-9.26,13.21
+MODIS (MAE),KED,3.35,-8.7,17.15
+MODIS,TabICL,-3.07,-13.65,7.92
+MODIS,Regression kriging,8.02,-10.4,25.76

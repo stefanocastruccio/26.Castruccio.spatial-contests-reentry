@@ -1,0 +1,1 @@
+kaust3b2z2f: deepspat failed: "MatrixInverse not invertible" at learning-rate scale x0.1, so every prediction is NaN (the NaN row in metrics.csv); no score. Not retried (protocol.yaml supplementary_leaderboards).

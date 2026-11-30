@@ -1,0 +1,15 @@
+dataset,model,context,settings,test_rmse,secs
+heaton,TabICL,random,default,1.95855,4173.2
+heaton,TabPFN,random,default,2.03697,1254.6
+kaust1a1,TabICL,random,default,0.109576,641.27
+kaust1a1,TabPFN,random,default,0.115209,359.69
+kaust1a2,TabICL,random,default,0.129447,620.96
+kaust1a2,TabPFN,random,default,0.183117,364.6
+kaust3a1z1,TabICL,random,default,0.257392,692.58
+kaust3a1z1,TabPFN,random,default,0.350475,340.67
+kaust3a1z2,TabICL,random,default,0.0373563,618.5
+kaust3a1z2,TabPFN,random,default,0.0829568,327.5
+kaust3a2z1,TabICL,random,default,0.324926,608.54
+kaust3a2z1,TabPFN,random,default,0.326848,326.54
+kaust3a2z2,TabICL,random,default,0.663605,613.97
+kaust3a2z2,TabPFN,random,default,0.664312,319.18

@@ -1,0 +1,3 @@
+# DeepSpat per-fold learning-rate record. Columns: fold, lr_scale used (or 'failed').
+# holdout fold failed at lr x1 and at x0.1 (MatrixInverse: Input is not invertible); no prediction, cache removed. Job <JOB> (first attempt <JOB>).
+holdout_0_0	failed

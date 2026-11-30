@@ -1,0 +1,4 @@
+A30 archive days 10957
+sparse2 {'sk_shrink': 0.01, 'sk_val_rmse': 4.732462557036594, 'eof_K': 400, 'eof_lambda': 1, 'eof_val_rmse': 4.762886643342883}
+sparse05 {'sk_shrink': 0.01, 'sk_val_rmse': 7.014694623589674, 'eof_K': 200, 'eof_lambda': 1, 'eof_val_rmse': 6.987070619094634}
+done

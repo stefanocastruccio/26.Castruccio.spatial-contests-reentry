@@ -1,0 +1,33 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{The methods and their labels. Each gives one predictor, except the neural network (NN, NN-cov, Trend + NN: on the coordinates, with the covariates and on trend residuals) and DeepKriging (the same three inputs, with our coarser basis or the authors', DeepKriging-P). All are entered on the twenty-nine leaderboards, except deepspat (eighteen; it failed on the others), the three predictors with covariates (the seven leaderboards with a covariate) and GeoCLIP and SatCLIP, which need real longitudes and latitudes (MODIS and its simulated version).\label{tab:methods}}
+\begin{tabular*}{0.8\textwidth}{@{\extracolsep\fill}lll@{}}\toprule
+Family & Label & Method \\ \midrule
+Baselines & IDW & inverse distance weighting \\
+ & Linear trend & linear trend by least squares \\ \midrule
+Kriging and GPs & Ordinary kriging & ordinary kriging \\
+ & Regression kriging & least-squares trend, kriged residuals \\
+ & KED & kriging with external drift \\
+ & GP & Gaussian process, anisotropic Mat\'ern \\
+ & Vecchia GP & Gaussian process, Vecchia approximation \\
+ & deepspat & deep compositional spatial model (deepspat) \\ \midrule
+Tree-based & Random forest & random forest \\
+ & RFsp & random forest on distances to the data \\
+ & RF + kriging & random forest, kriged residuals \\
+ & Gradient boosting & gradient-boosted trees (LightGBM) \\ \midrule
+Neural networks & NN & fully connected neural network (3 predictors) \\
+ & DeepKriging & DeepKriging (6 predictors) \\
+ & NN-GLS & network mean, nearest-neighbor GP covariance \\
+ & Neural process & local transformer neural process \\ \midrule
+Generative & Diffusion & conditional denoising diffusion \\
+ & Flow matching & conditional flow matching \\ \midrule
+Graph NNs & GCN & graph convolutional network \\
+ & GCN-L & GCN with masked observed values as input \\ \midrule
+Foundation models & TabPFN & TabPFN v2 \\
+ & TabPFN-3.5 & TabPFN-3.5 \\
+ & TabICL & TabICL v2 \\
+ & GeoCLIP & GeoCLIP encoder + network \\
+ & SatCLIP & SatCLIP encoder + network \\
+\midrule
+\multicolumn{3}{l}{Total: 25 methods, 32 predictors} \\ \bottomrule
+\end{tabular*}
+\end{table}

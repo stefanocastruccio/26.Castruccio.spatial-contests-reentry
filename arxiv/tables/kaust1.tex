@@ -1,0 +1,25 @@
+\begin{table}[!t]\centering\footnotesize\setlength{\tabcolsep}{1.8pt}
+\caption{First KAUST competition \citep{huang2021}: the sixteen Gaussian fields of 1b (31 submissions) and the two non-Gaussian fields of 2a (23 submissions), 90{,}000 training and 10{,}000 test locations each. Columns, relative to the original winner's RMSE (the lowest-RMSE submission on each field): the organizers' prediction with the true model and parameters (1b), our best entry, our best kriging or Gaussian process entry and our best entry of any other family (baselines excluded), with the rank among the submissions (`=' marks a tie, main text Section~3). Field parameters of 1b (organizers' design; variance 1.5): Mat\'ern smoothness $\nu$, effective range (distance at which the correlation falls to 5\%) and nugget variance. Team names are shortened to the part before any parenthesis. The score of every predictor is in \texttt{results\_best/<key>/metrics.csv} in the repository.}
+\label{tab:kaust1}
+\begin{tabular}{lrrr>{\raggedright\arraybackslash}p{2.3cm}rlrrrr}\toprule
+ & \multicolumn{3}{c}{Field} & Original & True & \multicolumn{3}{c}{Our best entry} & Best kriging/GP & Best other \\ \cmidrule(lr){2-4}\cmidrule(lr){7-9}
+Leaderboard & $\nu$ & Range & Nugget & winner & model & Model & vs winner & Rank & vs winner & vs winner \\ \midrule
+G1 & 2.3 & 0.1 & 0 & RESSTE & +0.02\% & Vecchia GP & +0.44\% & 6/32 & +0.44\% & +104.9\% \\
+G2 & 1.5 & 0.1 & 0 & UNL-\allowbreak{}Stats & +0.02\% & Vecchia GP & +0.02\% & 2/32 & +0.02\% & +21.9\% \\
+G3 & 0.6 & 0.1 & 0 & Team-\allowbreak{}MS & +0.006\% & Regression kriging & +0.25\% & 16/32 & +0.25\% & +0.26\% \\
+G4 & 2.3 & 0.3 & 0 & HCHISS & +0.11\% & Vecchia GP & +3.7\% & 7/32 & +3.7\% & +253.9\% \\
+G5 & 1.5 & 0.3 & 0 & ExtStat & +0.02\% & KED & +0.02\% & 4/32 & +0.02\% & +35.5\% \\
+G6 & 0.6 & 0.3 & 0 & AppStatUZH & +0.03\% & KED & +0.16\% & 15/32 & +0.16\% & +0.18\% \\
+G7 & 1.5 & 0.8 & 0 & GpGp & +0.02\% & Regression kriging & +0.05\% & 6/32 & +0.05\% & +36.5\% \\
+G8 & 0.6 & 0.8 & 0 & RESSTE & +0.01\% & NN-GLS & +0.15\% & 15/32 & +0.15\% & +0.15\% \\
+G9 & 2.3 & 0.1 & 0.27 & RESSTE & $-$0.0001\% & GP & +0.02\% & 7/32 & +0.02\% & +0.47\% \\
+G10 & 1.5 & 0.1 & 0.27 & Team-\allowbreak{}MS & +0.004\% & GP & +0.004\% & 2/32 & +0.004\% & +0.44\% \\
+G11 & 0.6 & 0.1 & 0.27 & AppStatUZH & +0.001\% & Vecchia GP & +0.03\% & 8/32 & +0.03\% & +0.13\% \\
+G12 & 2.3 & 0.3 & 0.27 & SpatStat-\allowbreak{}Fans & +0.01\% & Trend + DeepKriging & +0.11\% & 12/32 & +0.17\% & +0.11\% \\
+G13 & 1.5 & 0.3 & 0.27 & RESSTE & +0.006\% & GP & +0.10\% & 10/32 & +0.10\% & +0.19\% \\
+G14 & 0.6 & 0.3 & 0.27 & HCHISS & $-$0.005\% & Regression kriging & $-$0.000005\% & =1/32 & $-$0.000005\% & +0.08\% \\
+G15 & 1.5 & 0.8 & 0.27 & ExtStat & +0.02\% & TabPFN-3.5 & +0.03\% & 5/32 & +0.05\% & +0.03\% \\
+G16 & 0.6 & 0.8 & 0.27 & Among-\allowbreak{}Stats & +0.04\% & GP & $-$0.003\% & =1/32 & $-$0.003\% & +0.08\% \\
+NG1 & -- & -- & -- & RESSTE & -- & Vecchia GP & +2.7\% & 10/24 & +2.7\% & +6.7\% \\
+NG2 & -- & -- & -- & HMatrix & -- & Vecchia GP & +0.65\% & 2/24 & +0.65\% & +23.1\% \\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,29 @@
+{
+ "alps": {
+  "land_frac": 0.8858858858858859
+ },
+ "carpathians": {
+  "row0": 45,
+  "col0": 34,
+  "land_frac": 0.9998844998844999,
+  "w1_orography_m": 563.3884475397967,
+  "n_candidates": 5418,
+  "threshold": 0.8358858858858859,
+  "crop_shape": [
+   159,
+   179
+  ]
+ },
+ "pyrenees": {
+  "row0": 0,
+  "col0": 0,
+  "land_frac": 0.8541233541233542,
+  "w1_orography_m": 313.0301021779929,
+  "n_candidates": 76,
+  "threshold": 0.8358858858858859,
+  "crop_shape": [
+   105,
+   157
+  ]
+ }
+}

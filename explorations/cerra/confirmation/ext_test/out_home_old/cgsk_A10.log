@@ -1,0 +1,23 @@
+A10 archive days 3652 min wet days per cell 765
+correlation done 32s
+sparse2 0.01 {'crps': 1.8650092847948034, 'rmse': 5.558887917073366} 52s
+sparse2 0.03 {'crps': 1.8961789279819645, 'rmse': 5.607967095346382} 72s
+sparse2 0.1 {'crps': 2.0094377424070915, 'rmse': 5.816121636987716} 91s
+sparse2 0.3 {'crps': 2.311253640006288, 'rmse': 6.5064947846084396} 110s
+sparse2 0.6 {'crps': 2.7507552187636204, 'rmse': 7.835565327648647} 128s
+sparse2 test done 752s
+sparse05 0.01 {'crps': 2.64364865384466, 'rmse': 7.909542471833096} 768s
+sparse05 0.03 {'crps': 2.6667257425281186, 'rmse': 7.968733868379164} 784s
+sparse05 0.1 {'crps': 2.752414069689919, 'rmse': 8.191201559630693} 799s
+sparse05 0.3 {'crps': 3.006637105137611, 'rmse': 8.901597618271056} 814s
+sparse05 0.6 {'crps': 3.4360175354039586, 'rmse': 10.297783848945084} 828s
+Traceback (most recent call last):
+  File "<REPO>/ext_test/cgsk.py", line 74, in <module>
+    save_obj(f"{OUT}/pred_cgsk_{name}_{task}.npy", [p for p, _, _ in res]); save_obj(f"{OUT}/members_cgsk_{name}_{task}.npy", [mm for _, mm, _ in res])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<REPO>/full_test/../sparse_test/common_sparse.py", line 26, in save_obj
+    np.save(path, a, allow_pickle=True)
+  File "<CONDA_ENV>/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 570, in save
+    with file_ctx as fid:
+         ^^^^^^^^
+OSError: [Errno 28] No space left on device

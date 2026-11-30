@@ -1,0 +1,239 @@
+# Machine-readable description of the evaluation protocol of
+# "Re-entering Thirty Years of Spatial Prediction Contests and Designing the Next" (S. Castruccio).
+#
+# This file describes what was done, including what was changed after test scores had been seen. It is read by
+# verify_claims.py (entrant names, families, leaderboards), which also checks that the search spaces below are identical
+# to tune.py SPACE and that the bootstrap constants match paper/make_bootstrap.py. If you change the protocol in code,
+# change it here too and run `make verify`.
+#
+# Nothing in this study was pre-registered. The field `added` records when an entrant or protocol choice entered the
+# study relative to the first scoring of the test sets:
+#   initial              in the first set of entrants scored on the test sets
+#   after_first_scoring  added after first test scores had been seen
+#   after_freeze         added after the set of entrants had been fixed
+# Kept as a record; the paper carries no per-entrant marks: every reported entry is selected blind.
+
+version: 1
+paper: paper/main.tex
+supplement: paper/supplement.tex
+
+# ----------------------------------------------------------------------------------------------------------------------
+leaderboards:            # the twenty-nine leaderboards re-entered (ten from the first four competitions, eighteen from KAUST1: sixteen 1b fields and two 2a fields, and the simulated MODIS dataset); `dataset` is the key used in results*/ and models.load()
+  - {id: sic97,      dataset: sic97,      label: "SIC97",                     metric: RMSE, unit: "0.1 mm (paper shows mm)", display_scale: 0.1, published_precision: 2, n_train: 100,    n_test: 367,   entries: 15, published: "data/sic97/entries.csv (when == 1997, column RMSE, in 0.1 mm)", truth: "data/classic/sic97_test.csv"}
+  - {id: sic2004,    dataset: sic2004,    label: "SIC2004 routine",           metric: MAE,  unit: nSv/h, display_scale: 1, published_precision: 2, n_train: 200,    n_test: 808,   entries: 31, published: "data/sic2004/table4_results.csv (MAE1)", truth: "data/sic2004/sic_test.csv (dayx)"}
+  - {id: sic2004e,   dataset: sic2004e,   label: "SIC2004 emergency",         metric: MAE,  unit: nSv/h, display_scale: 1, published_precision: 2, n_train: 200,    n_test: 808,   entries: 31, published: "data/sic2004/table4_results.csv (MAE2)", truth: "data/sic2004/sic_test.csv (joker)"}
+  - {id: heaton,     dataset: heaton,     label: "MODIS (Heaton et al. 2019)", metric: RMSE, unit: "deg C", display_scale: 1, published_precision: 2, n_train: 105569, n_test: 42740, entries: 12, published: "paper/make_tables_data.py HEATON (Heaton et al. 2019, Table 3)", truth: "data/heaton/all_sat_temps.csv (TrueTemp where MaskTemp is missing)"}
+  - {id: kaust1a1,   dataset: kaust1a1,   label: "KAUST 1a-1",                metric: RMSE, unit: "-", display_scale: 1, published_precision: 6, n_train: 90000, n_test: 10000, entries: 11, published: "data/kaust/leaderboard_1a.csv (1a1)", truth: "data/kaust/1a-solutions.csv (z1)"}
+  - {id: kaust1a2,   dataset: kaust1a2,   label: "KAUST 1a-2",                metric: RMSE, unit: "-", display_scale: 1, published_precision: 6, n_train: 90000, n_test: 10000, entries: 11, published: "data/kaust/leaderboard_1a.csv (1a2)", truth: "data/kaust/1a-solutions.csv (z2)"}
+  - {id: kaust3a1z1, dataset: kaust3a1z1, label: "KAUST 3a-1 Z1",             metric: RMSE, unit: "-", display_scale: 1, published_precision: 6, n_train: 45000, n_test: 5000,  entries: 6,  published: "data/kaust/leaderboard_3a.csv (3a1z1)", truth: "data/kaust/3a-solutions.csv (z1)", true_model_rmse: 0.184510}
+  - {id: kaust3a1z2, dataset: kaust3a1z2, label: "KAUST 3a-1 Z2",             metric: RMSE, unit: "-", display_scale: 1, published_precision: 6, n_train: 45000, n_test: 5000,  entries: 6,  published: "data/kaust/leaderboard_3a.csv (3a1z2)", truth: "data/kaust/3a-solutions.csv (z2)", true_model_rmse: 0.016385}
+  - {id: kaust3a2z1, dataset: kaust3a2z1, label: "KAUST 3a-2 Z1",             metric: RMSE, unit: "-", display_scale: 1, published_precision: 6, n_train: 45000, n_test: 5000,  entries: 6,  published: "data/kaust/leaderboard_3a.csv (3a2z1)", truth: "data/kaust/3a-solutions.csv (z3)", true_model_rmse: 0.320763}
+  - {id: kaust3a2z2, dataset: kaust3a2z2, label: "KAUST 3a-2 Z2",             metric: RMSE, unit: "-", display_scale: 1, published_precision: 6, n_train: 45000, n_test: 5000,  entries: 6,  published: "data/kaust/leaderboard_3a.csv (3a2z2)", truth: "data/kaust/3a-solutions.csv (z4)", true_model_rmse: 0.663966}
+  - {id: kaust21ng1, dataset: kaust21ng1, label: "KAUST1 2a NG1", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 23, published: "data/kaust2021/leaderboard_2a.csv (dataset01)", truth: "data/kaust2021/2a_NG1_test.csv (values)", competition: KAUST1}
+  - {id: kaust21ng2, dataset: kaust21ng2, label: "KAUST1 2a NG2", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 23, published: "data/kaust2021/leaderboard_2a.csv (dataset02)", truth: "data/kaust2021/2a_NG2_test.csv (values)", competition: KAUST1}
+  - {id: kaust21g03, dataset: kaust21g03, label: "KAUST1 1b G3", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset03)", truth: "data/kaust2021/1b_G03_test.csv (values)", true_model_rmse: 0.227324, competition: KAUST1}
+  - {id: kaust21g08, dataset: kaust21g08, label: "KAUST1 1b G8", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset08)", truth: "data/kaust2021/1b_G08_test.csv (values)", true_model_rmse: 0.065787, competition: KAUST1}
+  - {id: kaust21g11, dataset: kaust21g11, label: "KAUST1 1b G11", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset11)", truth: "data/kaust2021/1b_G11_test.csv (values)", true_model_rmse: 0.616091, competition: KAUST1}
+  - {id: kaust21g16, dataset: kaust21g16, label: "KAUST1 1b G16", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset16)", truth: "data/kaust2021/1b_G16_test.csv (values)", true_model_rmse: 0.537745, competition: KAUST1}
+  - {id: kaust21g01, dataset: kaust21g01, label: "KAUST1 1b G1", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset01)", truth: "data/kaust2021/1b_G01_test.csv (values)", true_model_rmse: 0.003959355, competition: KAUST1}
+  - {id: kaust21g05, dataset: kaust21g05, label: "KAUST1 1b G5", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset05)", truth: "data/kaust2021/1b_G05_test.csv (values)", true_model_rmse: 0.004655799, competition: KAUST1}
+  - {id: kaust21g07, dataset: kaust21g07, label: "KAUST1 1b G7", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset07)", truth: "data/kaust2021/1b_G07_test.csv (values)", true_model_rmse: 0.001075397, competition: KAUST1}
+  - {id: kaust21g10, dataset: kaust21g10, label: "KAUST1 1b G10", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset10)", truth: "data/kaust2021/1b_G10_test.csv (values)", true_model_rmse: 0.5479437, competition: KAUST1}
+  - {id: kaust21g06, dataset: kaust21g06, label: "KAUST1 1b G6", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset06)", truth: "data/kaust2021/1b_G06_test.csv (values)", true_model_rmse: 0.1183191, competition: KAUST1}
+  - {id: kaust21g12, dataset: kaust21g12, label: "KAUST1 1b G12", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset12)", truth: "data/kaust2021/1b_G12_test.csv (values)", true_model_rmse: 0.5242739, competition: KAUST1}
+  - {id: kaust21g02, dataset: kaust21g02, label: "KAUST1 1b G2", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset02)", truth: "data/kaust2021/1b_G02_test.csv (values)", true_model_rmse: 0.02428112, competition: KAUST1}
+  - {id: kaust21g04, dataset: kaust21g04, label: "KAUST1 1b G4", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset04)", truth: "data/kaust2021/1b_G04_test.csv (values)", true_model_rmse: 0.0003185318, competition: KAUST1}
+  - {id: kaust21g09, dataset: kaust21g09, label: "KAUST1 1b G9", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset09)", truth: "data/kaust2021/1b_G09_test.csv (values)", true_model_rmse: 0.5269039, competition: KAUST1}
+  - {id: kaust21g13, dataset: kaust21g13, label: "KAUST1 1b G13", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset13)", truth: "data/kaust2021/1b_G13_test.csv (values)", true_model_rmse: 0.5257707, competition: KAUST1}
+  - {id: kaust21g14, dataset: kaust21g14, label: "KAUST1 1b G14", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset14)", truth: "data/kaust2021/1b_G14_test.csv (values)", true_model_rmse: 0.559105, competition: KAUST1}
+  - {id: kaust21g15, dataset: kaust21g15, label: "KAUST1 1b G15", metric: RMSE, unit: "-", display_scale: 1, published_precision: 8, n_train: 90000, n_test: 10000, entries: 31, published: "data/kaust2021/leaderboard_1b.csv (dataset15)", truth: "data/kaust2021/1b_G15_test.csv (values)", true_model_rmse: 0.5239287, competition: KAUST1}
+  - {id: heatonsim, dataset: heatonsim, label: "MODIS simulated (Heaton et al. 2019)", metric: RMSE, unit: "deg C", display_scale: 1, published_precision: 2, n_train: 105569, n_test: 44431, entries: 12, published: "data/heaton_sim/leaderboard.csv (journal Table 2)", truth: "data/heaton_sim/all_sim_temps.csv (TrueTemp)", inner_folds: "cloud-mask (fold rule: random 0.84, k-means 8.22, cloud-mask 0.12)", note: "same grid, mask and entrants as MODIS", competition: MODIS-sim}
+
+pending_leaderboards: []
+supplementary_leaderboards:  # KAUST 2022 sub-competitions 1b and 3b (Abdulah et al. 2022): Supporting Information only, NOT among the twenty-nine
+  decision: "A check of the 1a/3a results at ten times the training size: default configurations only (no tuning, no blind choices), reported in the Supporting Information and never mixed with the tuned results of the twenty-nine leaderboards. Fixed before any fit on these data."
+  data: "doi:10.25781/KAUST-4ADYZ (CC0), the same release as 1a/3a; files in data/kaust/ named as for 1a/3a (1b_{1,2}_{train,test}.csv, 1b-solutions.csv, 3b_{1,2,3}_{train,test}.csv, 3b-solutions.csv), values unchanged; too large for git (see DATA.md)"
+  loading: "models.load, the 1a/3a branch unchanged: unit square scaled by 100; 1b: lz = z (train), solution column z<k> (test); 3b: each variable predicted separately, solution column z<2(k-1)+v>"
+  covariate: "3b as 3a: the other variable of the pair at the training locations is the optional covariate (models.FULL, aux rebuilt at every fit). With defaults only there is no blind with/without choice, so the 3b entries are the full-information keys kaust3b<k>z<v>f, as the untuned 3a entrants used their full-information default run. 1b: coordinates only."
+  entrants: "every predictor that applies to the matching 1a/3a key (models.applies), at its default configuration; deepspat is entered on 1b (its 1a exclusion records a failure on those data, not a rule). Large-data settings as on KAUST (GPU for GCN, GCN-L; DeepKriging-P ensemble members as separate jobs). A fit still running after 20 hours on 16 cores (or its GPU) or failing is reported as not completed or failed, not retried with other settings."
+  metric: "RMSE on each dataset and variable, ranked against that column of the published table: rank = 1 + number of teams strictly better; tie = equal at the published precision (6 decimals). Abdulah et al. (2022) supplementary Table S3 lists the square roots of the 1b RMSEs (squared, they match the 1b-2 RMSEs quoted in the paper's text, and its MCRMSE column becomes the mean RMSE), so data/kaust/leaderboard_1b.csv stores the squared values; on 1b a tie is equality of the square root of our RMSE with the published Abdulah et al. (2022) supplementary Table S3 entry at 6 decimals. The published MCRMSE column is not used; the ranks of their supplementary Table S11 do not follow it. No true-model reference is published for 1b or 3b."
+  caveats: "3b datasets 2 and 3 are not independent replicates: their solution columns correlate row by row (0.91, 0.96) although their locations differ (likely a shared noise seed). Each is scored against its own column."
+  keys:
+    - {dataset: kaust1b1,    label: "KAUST 1b-1",    metric: RMSE, published_precision: 6, n_train: 900000, n_test: 100000, entries: 10, published: "data/kaust/leaderboard_1b.csv (1b1; Abdulah et al. 2022 supplementary Table S3 entries squared)", truth: "data/kaust/1b-solutions.csv (z1)"}
+    - {dataset: kaust1b2,    label: "KAUST 1b-2",    metric: RMSE, published_precision: 6, n_train: 900000, n_test: 100000, entries: 10, published: "data/kaust/leaderboard_1b.csv (1b2; Abdulah et al. 2022 supplementary Table S3 entries squared)", truth: "data/kaust/1b-solutions.csv (z2)"}
+    - {dataset: kaust3b1z1f, label: "KAUST 3b-1 Z1", metric: RMSE, published_precision: 6, n_train: 450000, n_test: 50000, entries: 6, published: "data/kaust/leaderboard_3b.csv (3b1z1)", truth: "data/kaust/3b-solutions.csv (z1)"}
+    - {dataset: kaust3b1z2f, label: "KAUST 3b-1 Z2", metric: RMSE, published_precision: 6, n_train: 450000, n_test: 50000, entries: 6, published: "data/kaust/leaderboard_3b.csv (3b1z2)", truth: "data/kaust/3b-solutions.csv (z2)"}
+    - {dataset: kaust3b2z1f, label: "KAUST 3b-2 Z1", metric: RMSE, published_precision: 6, n_train: 450000, n_test: 50000, entries: 6, published: "data/kaust/leaderboard_3b.csv (3b2z1)", truth: "data/kaust/3b-solutions.csv (z3)"}
+    - {dataset: kaust3b2z2f, label: "KAUST 3b-2 Z2", metric: RMSE, published_precision: 6, n_train: 450000, n_test: 50000, entries: 6, published: "data/kaust/leaderboard_3b.csv (3b2z2)", truth: "data/kaust/3b-solutions.csv (z4)"}
+    - {dataset: kaust3b3z1f, label: "KAUST 3b-3 Z1", metric: RMSE, published_precision: 6, n_train: 450000, n_test: 50000, entries: 6, published: "data/kaust/leaderboard_3b.csv (3b3z1)", truth: "data/kaust/3b-solutions.csv (z5)"}
+    - {dataset: kaust3b3z2f, label: "KAUST 3b-3 Z2", metric: RMSE, published_precision: 6, n_train: 450000, n_test: 50000, entries: 6, published: "data/kaust/leaderboard_3b.csv (3b3z2)", truth: "data/kaust/3b-solutions.csv (z6)"}
+
+blind_choices:           # choices that would otherwise be made by looking at test scores, made on locations or training data
+  inner_folds: "Inner folds replicate the test geometry: among random folds, k-means blocks and (MODIS) folds shaped like the released cloud mask, the design whose held-out-to-nearest-fitting-point distances best match the test-to-nearest-training distances (Wasserstein-1, relative) is used. Locations only (tools/fold_match.py): random folds on the SIC and KAUST leaderboards, cloud-mask folds on MODIS."
+  context: "TabPFN, TabPFN-3.5 and TabICL where the training set exceeds the context (MODIS, KAUST): local (nearest rows) or random context, chosen per model by inner CV over the union of both tunings (results_tuned and results_tuned_ctxrandom)."
+  deepspat_learning_rate: "Scale of the package's learning rates chosen by inner CV: x1 or x0.1 on SIC97 and SIC2004, x0.1 or x0.03 on MODIS and KAUST (results_tuned_lr<rate>); previously x1 on small data was set on the SIC97 test set. Checks: on MODIS x0.1 did not complete (fold 2 hit the 20-hour cap), so x0.03 is the only valid candidate and the full tuning at x0.03 is the entry; on 3a-2 Z1 inner CV picks x0.03 (0.32573 against 0.32579 for x0.1), so the full tuning was rerun at x0.03 (same selected configuration, inner 0.32566, test RMSE 0.324366 against 0.324453 at x0.1) and is the entry; the x0.1 tuning is kept in results_alternatives/kaust3a2z1/dspilot_lr0.1."
+  field_diffusion: "Tried during development on MODIS; five versions were scored on the MODIS test set (the last RMSE 4.41, worse than every reported entry) and the model was dropped. Disclosed in the Supporting Information, Section S2; its code and predictions are not included."
+
+full_information:        # same information as the original participants (models.FULL; cluster/submit_fullinfo.sh)
+  rule: "Each entrant receives the information the original participants had. Where that exceeds the coordinates (and SIC97 station elevation), the extra information enters as one covariate, aux, rebuilt at every fit from the rows the model is fitted on (leave-one-out kriging at those rows, kriging from them elsewhere), so that in inner cross-validation the held-out rows' own extra information is never used, as at the test locations; test values are never used. (A first version built aux once from all training rows; its inner cross-validation was optimistic, e.g. Gaussian process MAE 4.75 against 8.77, because the held-out stations' earlier days entered their neighbours' covariate. It was replaced before any full run.) Whether an entrant uses aux is decided blind: its tuned configuration with aux against its tuned configuration without, by inner cross-validation score."
+  datasets:
+    - {dataset: sic2004f,    base: sic2004,    aux: "mean of the ten earlier days at the 200 stations (data/sic2004/sic_train.csv)"}
+    - {dataset: sic2004ef,   base: sic2004e,   aux: "mean of the ten earlier days at the 200 stations (data/sic2004/sic_train.csv)"}
+    - {dataset: kaust3a1z1f, base: kaust3a1z1, aux: "Z2 of dataset 3a-1 at the training locations"}
+    - {dataset: kaust3a1z2f, base: kaust3a1z2, aux: "Z1 of dataset 3a-1 at the training locations"}
+    - {dataset: kaust3a2z1f, base: kaust3a2z1, aux: "Z2 of dataset 3a-2 at the training locations"}
+    - {dataset: kaust3a2z2f, base: kaust3a2z2, aux: "Z1 of dataset 3a-2 at the training locations"}
+  same_as_participants: "SIC97: the participants' digital elevation model adds nothing at the stations beyond station elevation, which all entrants use. MODIS and KAUST 1a: coordinates only, as for the participants."
+  seen_before: "Test-day-only results on all ten leaderboards; a check with three models at default settings on SIC2004 (earlier days helped the random forest and TabPFN on the routine day and kriging in the emergency; no model beat the winners)."
+
+# ----------------------------------------------------------------------------------------------------------------------
+scoring:
+  rule: "Each entrant is fitted on the released training data and predicts the released test locations; scored against the published truth with the organisers' metric (RMSE; MAE for SIC2004, as ranked by its organisers)."
+  rank: "1 + number of original entries with a strictly better published score; our unrounded score is compared with the published (rounded) scores."
+  tie_published_precision: "If our score, rounded to the published precision (two decimals for SIC2004 and MODIS and SIC97 in mm), equals a published score, it is a tie with that entry."
+  uncertainty: "Each method's own (native) predictive quantiles at 19 levels (0.05..0.95); coverage of central 90% intervals (q05, q95); CRPS approximated by twice the mean pinball loss over the 19 levels (run_benchmark.crps_quantiles)."
+
+bootstrap:               # paper/make_bootstrap.py (Figure S9), make_bootblocks_all.py (Table S4), paper/make_diagnostics.py (Table S5, bootblocks), make_gapdist_fig.py (Figure 3, k-means with n_init=4) and make_kaust_b_bootstrap.py (Table S3); k-means blocks stored in paper/tables/blocks/ (bootblocks_io.py)
+  method: "spatial block bootstrap of the test locations"
+  blocks: 50             # KMeans(50, n_init=3, random_state=0) on the test coordinates
+  resamples: 10000       # blocks drawn with replacement, rng = numpy default_rng(0)
+  interval: "percentile, 95% (2.5, 97.5)"
+  marginal: "ratio of an entry's bootstrap score to the winner's published score (the winner's variability is not included; not a bound)"
+  paired: "ratio of two 2026 entries' scores on the same resamples"
+  sensitivity_blocks: [10, 25, 50, 100]   # Table S5 (MODIS); every leaderboard with 25, 50, 100 blocks and 100,000 resamples in Table S4 (make_bootblocks_all.py), tables/bootblocks.tex
+  monte_carlo_error: "at most 1.17 percentage points on interval limits"
+resolution_rule: "A difference between a 2026 entry and a published score is resolved only if the marginal 95% interval of the ratio excludes one."
+tie_rule: "A tie if our score, rounded to the published precision, equals the published score, or, where the winner already scores below the organisers' prediction with the true model and parameters (KAUST1 1b, KAUST2 3a-2), if the difference is smaller than the winner's distance below that prediction. A tie is not counted as a win, even where it gives rank 1."
+
+# ----------------------------------------------------------------------------------------------------------------------
+selection:
+  primary: "blind: every model is represented by the configuration selected by inner cross-validation on the training data (the default for models that are not tuned). Built by `MODE=blind python make_best.py` into results_best/."
+  sensitivity_better_of: "every model represented by the better of its default and tuned configuration ON THE TEST SET (uses the test set; sensitivity only). Built by `python make_best.py` with OUT=results_bestof."
+  best_entry: "Our best entry on a leaderboard is the best model on the test set (read from the test set, as is the best published entry)."
+  single_blind_submission: "The tuned model with the lowest inner cross-validation score of its selected configuration (paper/make_leaderboard_fig.py, Supporting Information Figure S2)."
+  forbidden: "Configurations are never chosen on test data. Any new entrant or protocol change must be recorded here, with its `added` stage."
+
+tuning:                  # tune.py
+  configurations: "the default plus 19 distinct random draws from SPACE (seeded by crc32 of 'dataset|model|scheme|rep|fold'); 20 in total, 13 for the tabular foundation models whose space has 12 points (the default plus all 12)"
+  inner_folds: 5
+  metric: "competition metric (MAE for SIC2004, RMSE otherwise)"
+  refit: "the selected configuration is refitted on all training data and predicts the test set"
+  large_data: "MODIS and KAUST: every configuration scored by 5-fold CV on all training points, as on the small leaderboards"
+  tuned_on: [sic97, sic2004, sic2004e, heaton, heatonsim, kaust1a1, kaust1a2, kaust3a1z1, kaust3a1z2, kaust3a2z1, kaust3a2z2, kaust21g03, kaust21g08, kaust21g11, kaust21g16, kaust21g01, kaust21g05, kaust21g07, kaust21g10, kaust21g06, kaust21g12, kaust21g02, kaust21g04, kaust21g09, kaust21g13, kaust21g14, kaust21g15, kaust21ng1, kaust21ng2]
+  not_tuned: []  # DeepSpat: tuned on the cluster (results_dspilot; 20 configurations at the learning-rate scale chosen per key), chosen against the learning-rate-only records by inner CV (tools/merge_choices.py); the three coarser DeepKriging entrants are tuned as every other entrant
+  single_configuration: [LinearTrend]
+  time_cap: "Every tuning configuration still running after 20 hours on its 16 cores is recorded as not completed (score inf) and left out of selection; the final refit uses the best completed configuration. Applies to all tuned models and all results directories; in practice DeepKriging-P, the neural process, deepspat and, on G3, TabPFN-3.5 reached it. In the study a watcher applied it to the CPU tuning jobs and `timeout 20h` to the GPU pools (cluster/record/README.md); cluster/tune_cfg.sh now applies it itself. Replayed on the 556 DeepKriging-P configurations finished before the rule (34 exceed 20 h), it changes no selection. Earlier, configuration 18 of DeepKriging-P on MODIS was stopped after 49 hours in the same way."
+  inner_cv_scheme:
+    sic97: {folds: random, added: initial}
+    sic2004: {folds: random, added: initial}
+    sic2004e: {folds: random, added: initial}
+    kaust: {folds: random, added: initial, note: "test locations are scattered across the domain"}
+    heaton:
+      folds: cloud_mask
+      added: after_first_scoring
+      description: "in each of 5 folds, the training pixels under a copy of the full missing-pixel mask of the released image, shifted at random (np.roll) and flipped at random along each axis, are held out; copies holding out <10% or >50% are redrawn (19-34% held out). tune.cloud_folds, CLOUD_FOLDS=1."
+      superseded: "5 k-means blocks of the training coordinates (first round; summarised in results_archive/heaton_kmeans_tuning.csv)"
+      exceptions: "none: the DeepKriging-P entrants (DeepKrigingPaperCoordsOnly, TrendDeepKrigingPaper) were re-tuned on the cloud-mask folds"
+  search_spaces:          # must equal tune.py SPACE (checked by verify_claims.py)
+    _shared:
+      MLP: {hidden: [[32, 32], [64, 64], [64, 64, 32], [128, 64], [128, 128, 64], [256, 128, 64], [128, 128, 128, 128], [256, 256, 256, 256], [512, 256, 128], [64, 64, 64, 64, 64], [128, 128, 128, 128, 128, 128], [256, 256, 128, 64, 32]], dropout: [0.0, 0.05, 0.1, 0.2, 0.3], wd: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1], lr: [3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2], lr_large: [3.0e-4, 1.0e-3, 3.0e-3]}
+      DK: {width: [50, 100, 200, 400], depth: [2, 3, 4, 5], dropout: [0.0, 0.1, 0.2, 0.5], lr: [3.0e-4, 1.0e-3, 3.0e-3], batch: [32, 64, 256], epochs: [100, 200, 400], min_levels: [1, 2, 3], max_levels: [3, 4, 5]}
+      DKB: {res_override: [null, [3, 6, 9], [5, 10, 15], [8, 16, 32], [4, 8, 16, 32]], theta_mult: [1.5, 2.5, 4.0]}
+      VGM: {vmodel: [sph, exp, gau, mat], n_lags: [10, 15, 20, 30], cutoff_frac: [0.25, 0.3333333333333333, 0.5, 0.7], nmax: [16, 32, 64, 128]}
+      RF: {min_leaf: [1, 2, 5, 10, 20], max_feat: [0.2, 0.33, 0.5, 0.75, 1.0], tree_mult: [0.5, 1.0, 2.0]}
+      GEN: {hidden: [64, 128, 256], gen_depth: [2, 3, 4, 5], drop: [0.0, 0.1, 0.2], wd: [1.0e-4, 1.0e-3, 1.0e-2], gen_lr: [3.0e-4, 1.0e-3, 3.0e-3], steps_small: [250, 500, 1000, 2000], steps_large: [10000, 20000, 40000]}
+      GCN: {hidden: [16, 32, 64], layers: [2, 3, 4, 6], hops: [2, 3, 5, 8], dropout: [0.0, 0.1, 0.2], wd: [1.0e-4, 1.0e-3, 1.0e-2], lr: [1.0e-3, 3.0e-3, 1.0e-2]}
+    note_kriging_large: "On MODIS and KAUST (n > 1000) the empirical variogram uses fixed log-spaced lags and a fixed cutoff, so n_lags and cutoff_frac are inert there: kriging is effectively tuned over vmodel and nmax."
+    note_tabicl: "TabICL's n_estimators has no measurable effect on the inner CV scores (configurations differing only in it agree to within 0.025% in relative terms on MODIS and KAUST2): effectively tuned over the context size."
+    IDW: {power: [1.0, 1.5, 2.0, 2.5, 3.0, 4.0], k_large: [8, 16, 32, 64]}
+    LinearTrend: {}
+    OrdinaryKriging: VGM
+    RegressionKriging: VGM
+    UniversalKriging: VGM
+    GaussianProcess: {nu: [0.5, 1.5, 2.5], n_sub: [500, 1000, 2000], k_nn: [32, 64, 128, 256]}
+    VecchiaGP: {nu: [0.5, 1.5, 2.5], m: [10, 20, 30, 50], m_pred: [30, 60, 120], trend: [true, false]}
+    RandomForest: RF
+    RFsp: "RF + {n_ref: [50, 100, 200]}"
+    RFResidualKriging: "RF + {vmodel: VGM.vmodel}"
+    GradientBoosting: {n_estimators: [200, 500, 1000], learning_rate: [0.02, 0.05, 0.1], num_leaves: [15, 31, 63, 127], min_child: [5, 10, 20, 50], feat_frac: [0.6, 0.8, 1.0], rot: [1, 4, 8]}
+    CoordMLP: MLP
+    CoordCovMLP: MLP
+    TrendCoordMLP: MLP
+    DeepKrigingCoordsOnly: "MLP + DKB"
+    DeepKriging: "MLP + DKB"
+    TrendDeepKriging: "MLP + DKB"
+    DeepKrigingPaperCoordsOnly: DK
+    DeepKrigingPaper: DK
+    TrendDeepKrigingPaper: DK
+    NNGLS: {hidden: [[16], [32, 16], [64, 32], [64, 64, 32]], lr: [1.0e-3, 3.0e-3, 1.0e-2], wd: [1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1], m_nn: [10, 15, 30], rounds: [1, 2, 3]}
+    DeepSpat: {arch: [full, nolft, rbf2], r: [25, 50, 100], m: [15, 25], nsteps: [150, 300]}   # tuned on the cluster (results_dspilot): default + 19 draws, at the learning-rate scale chosen per key by inner CV
+    NeuralProcess: {k: [16, 32, 64], d_model: [32, 64, 128], n_layers: [1, 2, 3], lr: [3.0e-4, 1.0e-3, 3.0e-3], steps: [2000, 4000, 8000]}
+    Diffusion: "DKB + GEN"
+    FlowMatching: "DKB + GEN + {ode_steps: [10, 20, 50]}"
+    GCN: GCN
+    GCNLabel: GCN
+    GeoCLIPOnly: "MLP + {n_pca: [8, 16, 32, 64]}"
+    SatCLIPMLP: "MLP + {n_pca: [8, 16, 32, 64]}"
+    TabPFN: {n_estimators: [4, 8, 16, 32], context: [2000, 5000, 10000]}
+    TabICL: {n_estimators: [4, 8, 16, 32], context: [5000, 10000, 20000]}
+    TabPFN35: {n_estimators: [4, 8, 16, 32], context: [10000, 25000, 50000]}
+
+local_context:           # models._local_groups / _tab_fit_predict; applies when the training set exceeds the context (MODIS, KAUST)
+  added: after_first_scoring
+  description: "test points split by k-means into spatially compact groups of about 4,000 points; each group predicted from the `context` training points nearest to any of its members; one in-context fit per group"
+  group_size: 4000
+  default_context: {TabPFN: 10000, TabPFN35: 50000, TabICL: 20000}
+  superseded: "random subsample of `context` training rows (first round; results_archive/round1_random_context.csv)"
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Entrants. `class` = models.py class name (file names in results*/<ds>/cache/<class>__<scheme>_<rep>_<fold>.csv);
+# `name` = the model column in metrics.csv; `display` = label in the paper's tables; `family` = paper family.
+# `scope`: datasets where it is run (default: every leaderboard); `excluded`: datasets
+# where it is not run or failed (as models.EXCLUDE). verify_claims.py uses both, so they must match models.applies().
+entrants:
+  - {class: IDW,                        name: "IDW (p=2)",                                       display: "IDW",                     family: Baselines,         added: initial, tuned: true}
+  - {class: LinearTrend,                name: "Linear trend only",                               display: "Linear trend",            family: Baselines,         added: initial, tuned: false, note: "single configuration (empty search space)"}
+  - {class: OrdinaryKriging,            name: "Ordinary kriging",                                display: "Ordinary kriging",        family: "Kriging & GPs",   added: initial, tuned: true}
+  - {class: RegressionKriging,          name: "Trend + OK (regression kriging)",                 display: "Regression kriging",      family: "Kriging & GPs",   added: initial, tuned: true}
+  - {class: UniversalKriging,           name: "Universal kriging (KED)",                         display: "KED",                     family: "Kriging & GPs",   added: initial, tuned: true}
+  - {class: GaussianProcess,            name: "Gaussian process (ARD Matern)",                   display: "GP",                      family: "Kriging & GPs",   added: initial, tuned: true}
+  - {class: VecchiaGP,                  name: "Vecchia GP (Matern, full-data likelihood)",       display: "Vecchia GP",              family: "Kriging & GPs",   added: after_first_scoring, tuned: true}
+  - {class: DeepSpat,                   name: "Deep compositional spatial model (deepspat)",     display: "deepspat",   family: "Kriging & GPs",   added: after_freeze, tuned: true,
+     excluded: [sic2004e, kaust1a1, kaust1a2, kaust3a1z2, kaust21ng1, kaust21ng2, kaust21g01, kaust21g02, kaust21g04, kaust21g05, kaust21g07],
+     note: "R package deepspat 0.3.5 (cluster/deepspat_fit.R); failed to fit where excluded (results2/<ds>/deepspat_failed.txt, results2/sic2004e/deepspat_fallback.txt)",
+     learning_rate_rule: "Package defaults except the scale of the learning rates, chosen by inner CV between x1 and x0.1 on SIC97 and SIC2004 and between x0.1 and x0.03 on MODIS and KAUST (results_tuned_lr<rate>; tools/merge_choices.py). Earlier the x1 rule for small data had been set on the SIC97 test holdout; the blind choice selects x1 there too. Failures (a fit that errors at every rate) are reported, not patched."}
+  - {class: RandomForest,               name: "Random forest (x, y + covariates)",               display: "Random forest",           family: Tree-based,        added: initial, tuned: true}
+  - {class: RFsp,                       name: "RFsp (buffer distances + covariates)",            display: "RFsp",                    family: Tree-based,        added: initial, tuned: true}
+  - {class: RFResidualKriging,          name: "RF + residual kriging",                           display: "RF + kriging",            family: Tree-based,        added: initial, tuned: true}
+  - {class: GradientBoosting,           name: "Gradient boosting (LightGBM)",                    display: "Gradient boosting",       family: Tree-based,        added: after_first_scoring, tuned: true}
+  - {class: CoordMLP,                   name: "Coordinate NN (x, y)",                            display: "NN",               family: Neural networks,   added: initial, tuned: true}
+  - {class: CoordCovMLP,                name: "Coordinate NN (x, y + covariates)",               display: "NN-cov",         family: Neural networks,   added: initial, tuned: true, scope: [sic97, sic2004, sic2004e, kaust3a1z1, kaust3a1z2, kaust3a2z1, kaust3a2z2], note: "needs covariates (SIC97; the full-information SIC2004 and KAUST2 3a); elsewhere it would duplicate NN"}
+  - {class: TrendCoordMLP,              name: "Trend + coordinate NN (residuals)",               display: "Trend + NN",              family: Neural networks,   added: initial, tuned: true}
+  - {class: DeepKrigingCoordsOnly,      name: "DeepKriging (RBF basis only)",                    display: "DeepKriging",      family: Neural networks,   added: initial, tuned: true, note: "coarser basis"}
+  - {class: DeepKriging,                name: "DeepKriging (RBF basis + covariates)",            display: "DeepKriging-cov",      family: Neural networks,   added: initial, tuned: true, scope: [sic97, sic2004, sic2004e, kaust3a1z1, kaust3a1z2, kaust3a2z1, kaust3a2z2]}
+  - {class: TrendDeepKriging,           name: "Trend + DeepKriging (residuals)",                 display: "Trend + DeepKriging",     family: Neural networks,   added: initial, tuned: true}
+  - {class: DeepKrigingPaperCoordsOnly, name: "DeepKriging, paper default (basis only)",         display: "DeepKriging-P",    family: Neural networks,   added: initial, tuned: true, note: "MODIS: re-tuned on the cloud-mask folds (one configuration stopped after 49 h)"}
+  - {class: DeepKrigingPaper,           name: "DeepKriging, paper default (basis + covariates)", display: "DeepKriging-P-cov",    family: Neural networks,   added: initial, tuned: true, scope: [sic97, sic2004, sic2004e, kaust3a1z1, kaust3a1z2, kaust3a2z1, kaust3a2z2]}
+  - {class: TrendDeepKrigingPaper,      name: "Trend + DeepKriging, paper default (residuals)",  display: "Trend + DeepKriging-P",   family: Neural networks,   added: initial, tuned: true, note: "MODIS: re-tuned on the cloud-mask folds (one configuration stopped after 49 h)"}
+  - {class: NNGLS,                      name: "NN-GLS (network mean, NNGP errors)",              display: "NN-GLS",                  family: Neural networks,   added: after_first_scoring, tuned: true, note: "hybrid: kriges its network residuals; not counted as evidence for methods without a covariance model"}
+  - {class: NeuralProcess,              name: "Neural process (local attentive)",                display: "Neural process",          family: Neural networks,   added: after_first_scoring, tuned: true}
+  - {class: Diffusion,                  name: "Diffusion (conditional DDPM)",                    display: "Diffusion",               family: Generative,        added: initial, tuned: true}
+  - {class: FlowMatching,               name: "Flow matching (conditional)",                     display: "Flow matching",           family: Generative,        added: initial, tuned: true}
+  - {class: GCN,                        name: "GCN (node features only)",                        display: "GCN",                     family: Graph NNs,         added: initial, tuned: true, note: "full-graph training; > 1 h per fit on MODIS on CPU: the large datasets were run on GPUs (GPU option at the end of models.py; run record in cluster/gcn_gpu/; added after the other results were known)"}
+  - {class: GCNLabel,                   name: "GCN + masked-label input",                        display: "GCN-L",            family: Graph NNs,         added: initial, tuned: true, note: "large datasets run on GPUs (added after the other results were known)"}
+  - {class: TabPFN,                     name: "TabPFN v2 (tabular foundation model)",            display: "TabPFN",                  family: Foundation models, added: initial, tuned: true, licence: "Prior Labs License 1.1 (Built with TabPFN)", note: "local context added after first scoring (see local_context)"}
+  - {class: TabICL,                     name: "TabICL v2 (tabular foundation model)",            display: "TabICL",                  family: Foundation models, added: initial, tuned: true, licence: "BSD-3", note: "local context added after first scoring"}
+  - {class: TabPFN35,                   name: "TabPFN-3.5 (tabular foundation model)",           display: "TabPFN-3.5",              family: Foundation models, added: after_freeze, tuned: true, licence: "Prior Labs TABPFN-3.5 License v1.0 (non-commercial); weights not redistributed; needs TABPFN_TOKEN", hardware: "one GPU"}
+  - {class: GeoCLIPOnly,                name: "GeoCLIP embedding only (MLP)",                    display: "GeoCLIP",                 family: Foundation models, added: initial, tuned: true, scope: [heaton, heatonsim]}
+  - {class: SatCLIPMLP,                 name: "SatCLIP embedding + covariates (MLP)",            display: "SatCLIP",                 family: Foundation models, added: initial, tuned: true, scope: [heaton, heatonsim]}
+
+not_entrants:
+  - {class: FieldDiffusion, note: "Field-level diffusion inpainting on MODIS, tried during development and dropped (five versions had been scored on the MODIS test set; blind_choices.field_diffusion). Its code and predictions are not included."}
+
+protocol_changes_after_first_scoring:   # record of the development phase
+  - "Gradient boosting, NN-GLS, the neural process and the Vecchia GP added"
+  - "local context for TabPFN and TabICL (was a random context)"
+  - "cloud-mask inner folds on MODIS (were 5 k-means blocks)"
+  - "field-level diffusion: five versions scored on the MODIS test set"
+  - "after the set of entrants had been fixed: TabPFN-3.5 and deepspat (both tuned)"
+  - "deepspat learning-rate rule x1 for small n chosen on the SIC97 test holdout"

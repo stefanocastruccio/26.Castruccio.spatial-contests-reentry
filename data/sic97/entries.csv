@@ -1,0 +1,21 @@
+label,cite,family,when,RMSE,MAE,source
+Multiquadric functions (MQ2),thieken2003,Radial basis functions,1997,53.1,36.7,Thieken Table 6
+Thin-plate smoothing spline,hutchinson2003a,Splines,1997,56.0,39.0,Hutchinson I Table 3 (5.60 / 3.9 mm)
+Neural-network residual kriging,demyanov2003,NN + kriging,1997,56.34,39.38,Demyanov et al. Table 6
+Class kriging,allard2003,Geostatistics,1997,57.4,42.1,Allard text Sec. results
+Ordinary kriging,atkinson2003,Geostatistics,1997,59.7,41.0,Atkinson & Lloyd text (5.97 / 4.1 mm)
+Indicator kriging,atkinson2003,Geostatistics,1997,60.0,42.6,Atkinson & Lloyd text (6 / 4.26 mm)
+Robust variogram + kriging,genton2003b,Geostatistics,1997,62.0,32.0,Genton & Furrer (robust) text and Table 1
+Anisotropic IDW,tomczak1998,IDW,1997,63.2,44.0,Tomczak Table 1
+Multidimensional smoothing splines,wendelberger2003,Splines,1997,65.21,47.8,Wendelberger text
+Fuzzy reasoning + GA,huang1998,Fuzzy logic,1997,67.3,48.9,Huang & Wong Table 4
+Trend decomposition + relative-variogram kriging,raty2003,Geostatistics,1997,68.6,50.8,Raty & Gilbert Table 3
+Simple good sense (by eye),genton2003,Expert judgement,1997,72.0,50.0,Genton & Furrer Table 1 and p. 48
+Neural fuzzy (SOM + BPNN),wong2003,Neural networks,1997,72.95,53.86,Wong et al. Table 4
+Spline with topographic dependence,hutchinson2003b,Splines,1997,81.4,57.0,Hutchinson II Table 6 (8.14 / 5.7 mm)
+Maximum entropy estimator,lee2003,Other,1997,96.58,70.62,Lee text table
+Mixture of experts,gilardi2003,Machine learning,2003,53.2,38.6,Gilardi & Bengio Table 1
+Mixture of four ML models,gilardi2003,Machine learning,2003,51.8,38.3,Gilardi & Bengio Table 1
+Local SVR,gilardi2003,Machine learning,2003,57.1,41.9,Gilardi & Bengio Table 1
+Multilayer perceptron,gilardi2003,Machine learning,2003,59.0,45.8,Gilardi & Bengio Table 1
+Support vector regression,gilardi2003,Machine learning,2003,63.4,45.9,Gilardi & Bengio Table 1
